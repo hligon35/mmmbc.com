@@ -141,3 +141,11 @@ body.ws-active #app.app{padding:0!important;margin:0!important}
 @media(max-width:800px){.ws-training-open .ws-canvas{padding-right:16px;padding-bottom:50vh}.ws-training-open .ws-training{left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:42vh}.ws-training{max-width:calc(100vw - 32px)}}
 
 .ws-training h4{font-size:.9rem;margin:12px 0 4px}.ws-training ol{padding-left:22px;font-size:.9rem;line-height:1.5}.ws-training li{margin-bottom:8px}
+
+@media(min-width:801px){
+  .ws-training-open .ws-training{box-sizing:border-box;width:clamp(360px,36vw,520px);max-width:none;padding:20px;max-height:80vh}
+  .ws-training-open .ws-canvas{padding-right:calc(clamp(360px,36vw,520px) + 48px)}
+  .ws-training p,.ws-training ol{font-size:1rem;line-height:1.65}
+  .ws-training h4{font-size:1rem;margin-top:16px}
+  .ws-training li{margin-bottom:12px}
+}
