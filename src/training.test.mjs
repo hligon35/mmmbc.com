@@ -70,3 +70,10 @@ test('authenticated progress is per learner; failed checks do not advance; role 
  assert.equal((await request('c@example.com','/check',{lesson:'mail',step:0})).status,403);
  DB.db.close();
 });
+
+test('every lesson step explains location, numbered actions and expected outcome',()=>{
+ for(const lesson of trainingLessons(session,['submissions.manage','directory.manage','newsletter.manage','photos.manage'])) {
+  assert.equal(lesson.guides.length,lesson.steps.length);
+  for(const guide of lesson.guides){assert.ok(guide.where);assert.ok(guide.how.length>=4);assert.ok(guide.target);}
+ }
+});

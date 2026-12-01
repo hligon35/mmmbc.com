@@ -1,6 +1,6 @@
 # Interactive preview training
 
-The preview admin offers **Start / Resume Training** in a compact persistent panel. Prepare practice records once, select a lesson, open its normal admin screen, follow the task, and select **Check My Work**. Failed checks provide corrective feedback; hints explain the control. Correct the record and select **Try Again / Check My Work**. Pause hides the panel without deleting saved progress. Reload saved progress synchronizes another tab.
+The preview admin offers **Start / Resume Training** in a compact persistent panel. Prepare practice records once, select a lesson, open its normal admin screen, follow the task, and select **Check My Work**. Failed checks provide corrective feedback; hints explain the control. Correct the record and select **Try Again / Check My Work**. Minimize training collapses the wizard to a small Reopen training button without changing the selected lesson, step, feedback, or saved progress. Reopen training restores the panel; users can continue operating the admin while it is minimized. Reload saved progress synchronizes another tab.
 
 ## Initial lessons
 

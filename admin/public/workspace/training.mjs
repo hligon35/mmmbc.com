@@ -3,7 +3,7 @@ export async function mountTraining(shell,ctx) {
  let data;
  try{data=await api('/api/admin/training');}catch{return;}
  if(!data.enabled)return;
- let expanded=false,busy=false,lessonId='',feedback='',error=false;
+ let expanded=false,opened=false,busy=false,lessonId='',feedback='',error=false;
  const panel=el('aside',{class:'ws-training', 'aria-label':'Guided practice'});
  shell.append(panel);
  const clearTarget=()=>document.querySelectorAll('.ws-training-target').forEach(n=>n.classList.remove('ws-training-target'));
@@ -11,9 +11,9 @@ export async function mountTraining(shell,ctx) {
  async function action(work){if(busy)return;busy=true;draw();try{await work();}catch(e){feedback=e.message;error=true;}finally{busy=false;draw();}}
  function draw(){
   panel.replaceChildren();
-  const toggle=button(expanded?'Pause training':'Start / Resume Training',()=>{if(expanded)close();else{expanded=true;shell.classList.add('ws-training-open');draw();}},{symbol:'school','aria-expanded':String(expanded)});
+  const toggle=button(expanded?'Minimize training':opened?'Reopen training':'Start / Resume Training',()=>{if(expanded)close();else{expanded=true;opened=true;shell.classList.add('ws-training-open');draw();}},{symbol:expanded?'minimize':'school','aria-expanded':String(expanded),'aria-controls':'trainingContent'});
   panel.append(toggle);if(!expanded)return;
-  panel.append(el('h2',{text:'Guided practice'}),el('p',{class:'ws-muted',text:'Preview only · fictional records · no real email or payments'}));
+  panel.append(el('h2',{id:'trainingContent',text:'Guided practice'}),el('p',{class:'ws-muted',text:'Preview only · fictional records · no real email or payments'}));
   if(!data.session){panel.append(el('p',{text:'Prepare your personal practice records to begin. This does not change real learner accounts.'}),button('Prepare practice records',()=>action(async()=>{data=await api('/api/admin/training/start',{method:'POST',body:'{}'});feedback='Your practice records are ready.';error=false;}),{disabled:busy?'':null}));}
   else {
    const lessons=data.lessons||[];
@@ -33,6 +33,10 @@ export async function mountTraining(shell,ctx) {
     }else{
      const step=lesson.steps[index];
      panel.append(el('h3',{text:step[0]}),el('p',{text:step[1]}));
+     const guide=lesson.guides?.[index];
+     if(guide){
+      panel.append(el('h4',{text:'Where to find it'}),el('p',{text:guide.where}),el('h4',{text:'How to do it'}),el('ol',{},...guide.how.map(text=>el('li',{text}))),el('h4',{text:'What you should see'}),el('p',{text:guide.target}));
+     }
      panel.append(button('Open practice screen',()=>action(async()=>{
       await ctx.navigate(lesson.module,lesson.key||'');clearTarget();
       const selectors={mail:'.ws-reader-toolbar',draft:'.ws-reader-toolbar',directory:'#directoryContactsSearch',rental:'.ws-rental-actions',newsletter:'#newsletterSubject',photos:'#photoUploadForm'};

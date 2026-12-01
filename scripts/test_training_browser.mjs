@@ -34,8 +34,9 @@ try{
  assert.match(await page.locator('.ws-training').innerText(),/Step 1 of 3/);
  await page.getByRole('button',{name:'Try Again / Check My Work'}).click();
  await page.getByRole('heading',{name:'Archive the inquiry'}).waitFor();
- await page.getByRole('button',{name:'Pause training'}).click();
- await page.getByRole('button',{name:'Start / Resume Training'}).click();
+ await page.getByRole('button',{name:'Minimize training'}).click();
+ assert.equal(await page.getByRole('heading',{name:'Archive the inquiry'}).count(),0);
+ await page.getByRole('button',{name:'Reopen training'}).click();
  await page.getByRole('heading',{name:'Archive the inquiry'}).waitFor();
  await page.setViewportSize({width:390,height:844});
  const box=await page.locator('.ws-training').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=390&&box.height<=844*.43);
