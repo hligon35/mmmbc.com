@@ -77,3 +77,7 @@ test('giving on workers.dev publishes the primary-domain canonical URL', async (
   assert.equal(response.status, 200);
   assert.match(await response.text(), /rel="canonical" href="https:\/\/mmmbc\.com\/give"/);
 });
+
+test('canonical redirects never send preview or unrelated Worker admins to production',()=>{
+ for(const host of ['mmmbc-preview.hligon.workers.dev','another.hligon.workers.dev'])assert.equal(canonicalAdminRedirect(new Request('https://'+host+'/admin'),{CANONICAL_HOST:'mmmbc.com'}),null);
+});

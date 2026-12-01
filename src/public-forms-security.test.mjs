@@ -91,7 +91,7 @@ function mockSiteDb({ oldSchema = false } = {}) {
 
 test('contact and rental forms save on the original site schema', async () => {
   const db = mockSiteDb({ oldSchema: true });
-  const env = { ENVIRONMENT: 'preview', DEMO_MODE: 'true', SITE_DB: db, DB: db };
+  const env = { ENVIRONMENT: 'preview', CANONICAL_HOST: 'mmmbc-preview.hligon.workers.dev', DEMO_MODE: 'true', SITE_DB: db, DB: db };
   const contact = await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/api/public/contact-message', {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ firstName: 'Ada', lastName: 'Church', email: 'ada@example.com', message: 'Please call me.' })
@@ -145,7 +145,7 @@ test('contact form reports a failed auto-reply while keeping the saved submissio
       : Response.json({ id: 'email-123' });
   };
   try {
-    const response = await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/api/public/contact-message', {
+    const response = await worker.fetch(new Request('http://localhost/api/public/contact-message', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ firstName: 'Ada', lastName: 'Church', email: 'visitor@example.com', message: 'Please call me.' })
     }), { ENVIRONMENT: 'development', SITE_DB: db, RESEND_API_KEY: 'test-key', RESEND_FROM_EMAIL: 'no-reply@mmmbc.com', SUPPORT_TO_EMAIL: 'team@example.com' }, {});
@@ -163,7 +163,7 @@ test('contact form reports a failed auto-reply while keeping the saved submissio
 
 test('newsletter signup stores first and last name with its email', async () => {
   const db = mockSiteDb();
-  const env = { ENVIRONMENT: 'preview', DEMO_MODE: 'true', SITE_DB: db, DB: db };
+  const env = { ENVIRONMENT: 'preview', CANONICAL_HOST: 'mmmbc-preview.hligon.workers.dev', DEMO_MODE: 'true', SITE_DB: db, DB: db };
   const response = await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/api/public/newsletter/subscribe', {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ firstName: 'Ada', lastName: 'Church', email: 'ada@example.com' })
@@ -188,7 +188,7 @@ test('contact save failures return JSON rather than a Worker exception', async (
     const response = await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/api/public/contact-message', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: 'Ada Church', email: 'ada@example.com', message: 'Please call me.' })
-    }), { ENVIRONMENT: 'preview', DEMO_MODE: 'true', SITE_DB: db }, {});
+    }), { ENVIRONMENT: 'preview', CANONICAL_HOST: 'mmmbc-preview.hligon.workers.dev', DEMO_MODE: 'true', SITE_DB: db }, {});
     assert.equal(response.status, 503);
     assert.match(response.headers.get('content-type'), /application\/json/);
   } finally {
@@ -198,7 +198,7 @@ test('contact save failures return JSON rather than a Worker exception', async (
 
 test('preview demo mode stores public submissions without invoking email or anti-abuse checks', async () => {
   const db = mockSiteDb();
-  const env = { ENVIRONMENT: 'preview', DEMO_MODE: 'true', SITE_DB: db };
+  const env = { ENVIRONMENT: 'preview', CANONICAL_HOST: 'mmmbc-preview.hligon.workers.dev', DEMO_MODE: 'true', SITE_DB: db };
   const contact = await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/api/public/contact-message', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -226,7 +226,7 @@ test('preview demo mode stores public submissions without invoking email or anti
 
 test('public form endpoints reject malformed contact details before persistence', async () => {
   const db = mockSiteDb();
-  const env = { ENVIRONMENT: 'preview', DEMO_MODE: 'true', SITE_DB: db };
+  const env = { ENVIRONMENT: 'preview', CANONICAL_HOST: 'mmmbc-preview.hligon.workers.dev', DEMO_MODE: 'true', SITE_DB: db };
   const response = await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/api/public/contact-message', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

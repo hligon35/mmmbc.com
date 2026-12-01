@@ -17,7 +17,7 @@ test('preview isolates both database bindings, media, origins and schedules',()=
  assert.throws(()=>previewConfig(production,'11111111-1111-4111-8111-111111111111',''));
 });
 test('training blocks payment routes and production hosts and requests no indexing',()=>{
- const env={ENVIRONMENT:'preview'};
+ const env={ENVIRONMENT:'preview',CANONICAL_HOST:'mmmbc-preview.hligon.workers.dev'};
  assert.equal(previewResponse(new Request('https://mmmbc.com/admin'),env).status,503);
  assert.equal(previewResponse(new Request('https://mmmbc.hligon.workers.dev/admin'),env).status,503);
  assert.equal(previewResponse(new Request('https://mmmbc-preview.hligon.workers.dev/give'),env).status,403);
@@ -30,4 +30,12 @@ test('preview never sends email even with inherited provider secrets',async()=>{
  assert.equal((await sendResendEmail(env,{to:'test@example.com'})).ok,false);
  assert.equal((await sendResendBatch(env,{recipients:['test@example.com']})).ok,false);
  }finally{globalThis.fetch=original;}
+});
+
+test('preview origin fails closed for production or mismatched canonical configuration',()=>{
+ const request=new Request('https://mmmbc-preview.hligon.workers.dev/admin');
+ for(const env of [{ENVIRONMENT:'production',CANONICAL_HOST:'mmmbc.com'},{ENVIRONMENT:'preview',CANONICAL_HOST:'mmmbc.com'}]){
+  const response=previewResponse(request,env);assert.equal(response.status,503);assert.equal(response.headers.get('Location'),null);
+ }
+ assert.equal(previewResponse(request,{ENVIRONMENT:'preview',CANONICAL_HOST:'mmmbc-preview.hligon.workers.dev'}),null);
 });

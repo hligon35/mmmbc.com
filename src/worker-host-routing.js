@@ -3,7 +3,7 @@ export function canonicalAdminRedirect(request, env = {}) {
   const url = new URL(request.url);
   const canonical = String(env.CANONICAL_HOST || '').trim().toLowerCase();
   const adminPath = url.pathname === '/admin' || url.pathname.startsWith('/admin/');
-  if (!canonical || canonical === url.hostname || !url.hostname.endsWith('.workers.dev')
+  if (!canonical || canonical === url.hostname || url.hostname !== 'mmmbc.hligon.workers.dev'
       || !adminPath || !['GET', 'HEAD'].includes(request.method)) return null;
 
   url.hostname = canonical;
