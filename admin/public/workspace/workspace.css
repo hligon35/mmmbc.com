@@ -130,3 +130,12 @@ body.ws-active #app.app{padding:0!important;margin:0!important}
   .ws-drawer{top:56px}
   .ws-drawer-open .ws-backdrop{inset:56px 0 0 min(286px,86vw)}
 }
+
+/* Guided practice stays outside module roots, so lessons survive navigation. */
+.ws-training{position:fixed;right:16px;bottom:16px;z-index:120;background:var(--surface,#fff);color:var(--text,#18212a);border:1px solid #8a969f;border-radius:12px;padding:12px;box-shadow:0 6px 24px #0002;max-width:340px}
+.ws-training-open .ws-training{width:320px;max-height:75vh;overflow:auto}
+.ws-training-open .ws-canvas{padding-right:364px}
+.ws-training h2{font-size:1.2rem;margin:12px 0}.ws-training h3{font-size:1rem}.ws-training p{font-size:.9rem;line-height:1.5}
+.ws-training button{margin:4px 4px 4px 0}.ws-training select{width:100%;padding:8px}.ws-training a{display:block;margin-top:10px}
+.ws-training-target{outline:3px solid #3869ba;outline-offset:4px}
+@media(max-width:800px){.ws-training-open .ws-canvas{padding-right:16px;padding-bottom:50vh}.ws-training-open .ws-training{left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:42vh}.ws-training{max-width:calc(100vw - 32px)}}

@@ -1,3 +1,4 @@
+import {mountTraining} from './training.mjs';
 import {modules,canOpen,resolveRoute,routeUrl,legacyRoutes} from './modules.mjs';
 import {el,icon,button,api,showError} from './shared.mjs';
 import {Mailbox} from './mailbox.mjs';
@@ -112,6 +113,7 @@ async function start(session) {
   });
   const route=resolveRoute(location.pathname,location.hash)||{module:'mail',key:''};
   await navigate(route.module,route.key,Object.fromEntries(new URLSearchParams(location.search)),'replace');
+  await mountTraining(shell,ctx);
   if('serviceWorker'in navigator)navigator.serviceWorker.register('/admin/service-worker.js',{scope:'/admin/'}).catch(error=>notice('App support could not be initialized: '+error.message,true));
 }
 window.addEventListener('admin:authenticated',e=>start(e.detail));

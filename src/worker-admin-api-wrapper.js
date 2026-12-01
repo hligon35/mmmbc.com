@@ -1,3 +1,4 @@
+import {handleTrainingRequest} from './worker-training.js';
 import {previewResponse,previewHeaders} from './preview-safety.js';
 import { handleMediaImport } from './worker-media-import.js';
 import { canonicalAdminRedirect } from './worker-host-routing.js';
@@ -859,6 +860,8 @@ const applicationWorker = {
       });
     }
 
+    const trainingResponse = await handleTrainingRequest(request, env);
+    if (trainingResponse) return trainingResponse;
     const workspaceResponse = await handleWorkspaceRequest(request, env);
     if (workspaceResponse) return workspaceResponse;
     const shellRoute = resolveRoute(url.pathname, url.hash);
