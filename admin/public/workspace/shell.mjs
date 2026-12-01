@@ -26,7 +26,7 @@ async function start(session) {
     if(undo)toast.append(button('Undo',async()=>{try{await undo();toast.hidden=true;}catch(e){notice(e.message,true);}}));
     toast.append(button('Dismiss',()=>toast.hidden=true,{symbol:'close'}));
   }
-  const ctx={permissions,user:session.user,navigate,notice,badge:count=>{
+  const ctx={permissions,user:session.user,navigate,notice,getActiveModule:()=>active?.module,badge:count=>{
     if('setAppBadge'in navigator)Promise.resolve(count?navigator.setAppBadge(count):navigator.clearAppBadge()).catch(()=>{});
   },mailCounts:count=>{const n=drawer.querySelector('[data-unread-count]');if(n)n.textContent=count?String(count):'';},legacyEvents:()=>navigate('calendar','',{editEvents:true})};
   const mailbox=permissions.includes('submissions.view')?new Mailbox(ctx):null;
@@ -94,7 +94,7 @@ async function start(session) {
         }
         await instance.open(route);
       }
-      if(seq===navSequence){document.title=module.label+' · Mount Moriah';canvas.focus({preventScroll:true});}
+      if(seq===navSequence){document.title=module.label+' · Mount Moriah';canvas.focus({preventScroll:true});window.dispatchEvent(new CustomEvent('workspace:navigated',{detail:{module:module.id}}));}
     } catch(error){notice(error.message,true);}
     finally{if(seq===navSequence)routing=false;}
   }

@@ -42,5 +42,15 @@ try{
  const box=await page.locator('.ws-training').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=390&&box.height<=844*.43);
  await page.reload();await page.getByRole('button',{name:'Start / Resume Training'}).click();
  await page.getByRole('heading',{name:'Archive the inquiry'}).waitFor();
+
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('workspace:navigated',{detail:{module:'rentals'}})));
+ await page.getByRole('heading',{name:'Check the schedule and decline a conflict'}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Minimize training'}).getAttribute('title'),'Minimize training');
+ await page.getByRole('button',{name:'Minimize training'}).click();
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('workspace:navigated',{detail:{module:'mail'}})));
+ await page.getByRole('button',{name:'Reopen training'}).click();
+ await page.getByRole('heading',{name:'Archive the inquiry'}).waitFor();
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('workspace:navigated',{detail:{module:'reports'}})));
+ await page.getByText('There is no starter lesson for this page yet.',{exact:false}).waitFor();
  assert.deepEqual(errors,[]);console.log('Training panel: role-filtered lessons, corrective feedback, progression, pause/resume, reload persistence, and mobile bounds passed.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

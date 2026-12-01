@@ -77,3 +77,15 @@ test('every lesson step explains location, numbered actions and expected outcome
   for(const guide of lesson.guides){assert.ok(guide.where);assert.ok(guide.how.length>=4);assert.ok(guide.target);}
  }
 });
+
+test('training follows the active module without losing the current mail task or related rental calendar',async()=>{
+ const {lessonForModule}=await import('../admin/public/workspace/training-lessons.mjs');
+ const lessons=trainingLessons(session,['submissions.manage','directory.manage','newsletter.manage','photos.manage']);
+ assert.equal(lessonForModule(lessons,{},'rentals','mail').id,'rental');
+ assert.equal(lessonForModule(lessons,{},'directory','rental').id,'directory');
+ assert.equal(lessonForModule(lessons,{},'mail','draft').id,'draft');
+ assert.equal(lessonForModule(lessons,{mail:3},'mail').id,'draft');
+ assert.equal(lessonForModule(lessons,{},'calendar','rental').id,'rental');
+ assert.equal(lessonForModule(lessons,{},'reports','mail'),null);
+ assert.equal(lessonForModule(lessons,{},'photos').id,'photos');
+});

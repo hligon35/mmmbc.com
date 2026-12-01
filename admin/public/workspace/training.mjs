@@ -1,34 +1,49 @@
+import {lessonForModule} from './training-lessons.mjs';
 import {el,button,api} from './shared.mjs';
 export async function mountTraining(shell,ctx) {
  let data;
  try{data=await api('/api/admin/training');}catch{return;}
  if(!data.enabled)return;
  let expanded=false,opened=false,busy=false,lessonId='',feedback='',error=false;
+ let activeModule=ctx.getActiveModule?.()||location.pathname.split('/')[2]||'mail';
  const panel=el('aside',{class:'ws-training', 'aria-label':'Guided practice'});
  shell.append(panel);
  const clearTarget=()=>document.querySelectorAll('.ws-training-target').forEach(n=>n.classList.remove('ws-training-target'));
  function close(){expanded=false;clearTarget();shell.classList.remove('ws-training-open');draw();}
  async function action(work){if(busy)return;busy=true;draw();try{await work();}catch(e){feedback=e.message;error=true;}finally{busy=false;draw();}}
+ function followModule(){
+  const match=lessonForModule(data.lessons||[],data.progress||{},activeModule,lessonId);
+  lessonId=match?.id||'';
+ }
+ window.addEventListener('workspace:navigated',event=>{
+  activeModule=event.detail.module;feedback='';error=false;clearTarget();followModule();draw();
+ });
  function draw(){
   panel.replaceChildren();
-  const toggle=button(expanded?'Minimize training':opened?'Reopen training':'Start / Resume Training',()=>{if(expanded)close();else{expanded=true;opened=true;shell.classList.add('ws-training-open');draw();}},{symbol:expanded?'minimize':'school','aria-expanded':String(expanded),'aria-controls':'trainingContent'});
-  panel.append(toggle);if(!expanded)return;
-  panel.append(el('h2',{id:'trainingContent',text:'Guided practice'}),el('p',{class:'ws-muted',text:'Preview only · fictional records · no real email or payments'}));
+  if(!expanded){
+   panel.append(button(opened?'Reopen training':'Start / Resume Training',()=>{expanded=true;opened=true;followModule();shell.classList.add('ws-training-open');draw();},{symbol:'school','aria-expanded':'false','aria-controls':'trainingContent'}));return;
+  }
+  const minimize=button('',close,{symbol:'minimize',class:'ws-button ws-training-minimize','aria-label':'Minimize training',title:'Minimize training','aria-expanded':'true','aria-controls':'trainingContent'});
+  panel.append(el('header',{class:'ws-training-header'},el('div',{},el('span',{class:'ws-training-eyebrow',text:'LEARN BY DOING'}),el('h2',{id:'trainingContent',text:'Guided practice'})),minimize),el('p',{class:'ws-training-safety',text:'Preview practice · no real email or payments'}));
   if(!data.session){panel.append(el('p',{text:'Prepare your personal practice records to begin. This does not change real learner accounts.'}),button('Prepare practice records',()=>action(async()=>{data=await api('/api/admin/training/start',{method:'POST',body:'{}'});feedback='Your practice records are ready.';error=false;}),{disabled:busy?'':null}));}
   else {
    const lessons=data.lessons||[];
    if(!lessons.length)panel.append(el('p',{text:'No starter lessons match your current permissions. Ask your trainer about the workbook for your role.'}));
    else {
-    if(!lessons.some(l=>l.id===lessonId))lessonId=lessons.find(l=>(data.progress[l.id]||0)<l.steps.length)?.id||lessons[0].id;
-    const lesson=lessons.find(l=>l.id===lessonId),index=data.progress[lesson.id]||0;
+    if(!lessons.some(l=>l.id===lessonId))followModule();
+    const lesson=lessons.find(l=>l.id===lessonId),index=lesson?(data.progress[lesson.id]||0):0;
     const choice=el('select',{'aria-label':'Choose training lesson',disabled:busy?'':null});
+    if(!lesson)choice.append(el('option',{value:'',text:'Choose a lesson to visit its module',selected:''}));
     for(const l of lessons)choice.append(el('option',{value:l.id,text:((data.progress[l.id]||0)>=l.steps.length?'✓ ':'')+l.title,selected:l.id===lessonId?'':null}));
-    choice.addEventListener('change',()=>{lessonId=choice.value;feedback='';clearTarget();draw();});
-    panel.append(choice,el('p',{text:'Workbook section '+lesson.workbook+' · Step '+Math.min(index+1,lesson.steps.length)+' of '+lesson.steps.length}));
+    choice.addEventListener('change',()=>{lessonId=choice.value;feedback='';clearTarget();const selected=lessons.find(l=>l.id===lessonId);if(selected)action(()=>ctx.navigate(selected.module,selected.key||''));else draw();});
+    panel.append(choice);
+    if(!lesson)panel.append(el('p',{class:'ws-training-empty',text:'There is no starter lesson for this page yet. Choose a lesson above to open its module.'}));
+    else {
+    panel.append(el('div',{class:'ws-training-progress'},el('span',{text:'Workbook '+lesson.workbook}),el('span',{text:'Step '+Math.min(index+1,lesson.steps.length)+' of '+lesson.steps.length})),el('progress',{max:lesson.steps.length,value:index,'aria-label':'Completed lesson steps'}));
     if(index>=lesson.steps.length){
      panel.append(el('p',{role:'status',text:'Lesson complete: saved results verified. Your trainer can assess independent performance separately.'}));
      const next=lessons.find(l=>(data.progress[l.id]||0)<l.steps.length);
-     if(next)panel.append(button('Continue to next lesson',()=>{lessonId=next.id;feedback='';draw();}));
+     if(next)panel.append(button('Continue to next lesson',()=>{lessonId=next.id;feedback='';action(()=>ctx.navigate(next.module,next.key||''));}));
      else panel.append(el('p',{text:'All starter lessons complete. Review your workbook questions with your trainer.'}));
     }else{
      const step=lesson.steps[index];
@@ -49,6 +64,7 @@ export async function mountTraining(shell,ctx) {
       data.progress=result.progress;feedback=result.message;error=!result.ok;clearTarget();
      }),{primary:true,disabled:busy?'':null}));
     }
+    }
     panel.append(button('Reload saved progress',()=>action(async()=>{data=await api('/api/admin/training');feedback='Progress reloaded.';error=false;}),{disabled:busy?'':null}));
    }
   }
@@ -56,5 +72,6 @@ export async function mountTraining(shell,ctx) {
   if(feedback)panel.append(el('p',{class:error?'ws-error':'',role:error?'alert':'status',text:feedback}));
   panel.append(el('a',{href:'https://docs.google.com/document/d/1UmPujYlPNyBsrCGfdBlruUfNwV2MW0ROo4Z941mDj9s/edit',target:'_blank',rel:'noopener',text:'Open Administrator workbook'}));
  }
+ followModule();
  draw();
 }

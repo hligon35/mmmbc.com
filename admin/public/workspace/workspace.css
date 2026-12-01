@@ -149,3 +149,21 @@ body.ws-active #app.app{padding:0!important;margin:0!important}
   .ws-training h4{font-size:1rem;margin-top:16px}
   .ws-training li{margin-bottom:12px}
 }
+
+/* A compact lesson workspace with clear orientation, instructions, and actions. */
+.ws-training{background:#fffdf9;border-color:#dfd3c6;box-shadow:0 12px 36px #33241a26}
+.ws-training-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid #eadfd3;padding-bottom:12px;margin-bottom:12px}
+.ws-training-header h2{margin:4px 0 0;font-size:1.35rem;color:#38291f}
+.ws-training-eyebrow{font-size:.7rem;letter-spacing:.1em;font-weight:700;color:#92502b}
+.ws-training .ws-training-minimize{margin:0 0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:8px;border-radius:10px;flex:0 0 auto;background:#f3ebe3;color:#593f2a}
+.ws-training .ws-training-minimize>span:empty{display:none}
+.ws-training-safety{color:#67594d;background:#f3eee7;border-radius:8px;padding:8px 10px;font-size:.8rem!important}
+.ws-training select{border:1px solid #cfbfae;border-radius:8px;background:#fff;min-height:44px;color:#38291f}
+.ws-training-progress{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:.8rem;color:#6c594b}
+.ws-training progress{width:100%;height:7px;margin:6px 0 12px;accent-color:#9d4e24}
+.ws-training h3{font-size:1.15rem;line-height:1.4;color:#38291f;margin:8px 0}
+.ws-training h4{color:#8a431e}
+.ws-training ol{background:#f7f2ec;border:1px solid #ece1d6;border-radius:10px;padding:14px 16px 6px 36px}
+.ws-training .ws-primary{background:#93451e;color:#fff;border-color:#93451e}
+.ws-training-empty{padding:12px;border-left:3px solid #ae7047;background:#f7f2ec}
+@media(prefers-reduced-motion:reduce){.ws-training-target{scroll-behavior:auto}}
