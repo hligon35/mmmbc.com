@@ -84,9 +84,12 @@ export async function mountTraining(shell,ctx) {
     panel.append(button('Reload saved progress',()=>action(async()=>{data=await api('/api/admin/training');feedback='Progress reloaded.';error=false;}),{disabled:busy?'':null}));
    }
   }
+  const actions=el('div',{class:'ws-training-actions',role:'toolbar','aria-label':'Training actions'});
+  for(const control of [...panel.querySelectorAll(':scope > button')])actions.append(control);
+  actions.append(el('a',{href:'https://docs.google.com/document/d/1UmPujYlPNyBsrCGfdBlruUfNwV2MW0ROo4Z941mDj9s/edit',target:'_blank',rel:'noopener',title:'Open the Administrator workbook in a new tab','aria-label':'Open Administrator workbook in a new tab',class:'ws-training-workbook-link'},icon('menu_book')));
+  panel.append(actions);
   if(busy)panel.append(el('p',{role:'status',text:'Working…'}));
   if(feedback)panel.append(el('div',{class:'ws-training-feedback '+(error?'ws-training-feedback-error':'ws-training-feedback-success'),role:error?'alert':'status'},icon(error?'info_outline':'check_circle_outline'),directions('p',feedback)));
-  panel.append(el('a',{href:'https://docs.google.com/document/d/1UmPujYlPNyBsrCGfdBlruUfNwV2MW0ROo4Z941mDj9s/edit',target:'_blank',rel:'noopener',title:'Open the Administrator workbook in a new tab','aria-label':'Open Administrator workbook in a new tab',class:'ws-training-workbook-link'},icon('menu_book')));
  }
  followModule();
  draw();
