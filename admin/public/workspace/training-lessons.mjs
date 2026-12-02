@@ -1,3 +1,4 @@
+import {configurationLessons} from './training-curriculum.mjs';
 export function trainingLessons(session, permissions) {
   const prefix='TRAINING '+session.id.slice(0,8), id='train-'+session.id;
   const lessons = [
@@ -16,7 +17,7 @@ export function trainingLessons(session, permissions) {
       steps:[['Save and inspect a draft','Set Subject line to “'+prefix+' Weekly Update”. Put “Practice welcome” in Welcome. Choose Save Draft, then View Records > Drafts and reopen your draft. Do not send or schedule.','Use the unique subject exactly. External delivery stays blocked.','newsletter']]},
     {id:'photos',module:'photos',permission:'photos.manage',title:'Upload a gallery photo',workbook:9,
       steps:[['Upload and verify a photo','Upload an approved synthetic image to Album name “'+prefix+' Photos” with Caption “Practice photo”. Open the saved photo to inspect it.','Use a JPG, PNG, GIF, or WebP up to 10 MB. Never upload private member information.','photo']]}
-  ].filter(lesson=>permissions.includes(lesson.permission));
+  ].concat(configurationLessons(session)).filter(lesson=>Array.isArray(lesson.permission)?lesson.permission.some(p=>permissions.includes(p)):permissions.includes(lesson.permission));
   const guides = {
     star: {where:'Menu → Mailbox → your practice inquiry', how:[
       'Select Open practice screen below. It opens your assigned inquiry directly.',
@@ -74,7 +75,7 @@ export function trainingLessons(session, permissions) {
       'Use Filter Album to find your album if needed. Open the uploaded thumbnail to inspect the image, then choose Check My Work.'
     ], target:'The image exists in storage and its gallery record has the assigned album and caption.'}
   };
-  return lessons.map(lesson=>({...lesson,guides:lesson.steps.map(step=>guides[step[3]])}));
+  return lessons.map(lesson=>({...lesson,guides:lesson.guides||lesson.steps.map(step=>guides[step[3]]),requires:({'finance-edit':['finance-income'],'finance-void':['finance-edit'],'access-restore':['access-change']})[lesson.id]||[]}));
 }
 export function progressAfterCheck(progress, lesson, result) {
   if(!result.ok)return progress;

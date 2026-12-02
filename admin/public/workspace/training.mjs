@@ -1,7 +1,7 @@
 import {trainingTextParts} from './training-text.mjs';
 import {lessonForModule,lessonsForModule} from './training-lessons.mjs';
 import {el,button as baseButton,icon,api} from './shared.mjs';
-const actionIcons={'Prepare practice records':'playlist_add','Continue to next lesson':'arrow_forward','Open practice screen':'open_in_new','Show hint':'lightbulb_outline','Hide hint':'lightbulb','Check my work':'fact_check','Try again':'refresh','Reload saved progress':'sync'};
+const actionIcons={'Prepare practice records':'playlist_add','Continue to next lesson':'arrow_forward','Open practice screen':'open_in_new','Show hint':'lightbulb_outline','Hide hint':'lightbulb','Check my work':'fact_check','Try again':'refresh','Reload saved progress':'sync','Prepare additional practice records':'playlist_add','Check answer':'quiz'};
 function button(label,action,options={}){
  const accessible=options['aria-label']||label;
  return baseButton('',action,{symbol:actionIcons[label]||'school',title:accessible,'aria-label':accessible,...options,class:(options.class||'ws-button')+' ws-training-icon-button'});
@@ -52,12 +52,13 @@ export async function mountTraining(shell,ctx) {
     else {
     panel.append(el('div',{class:'ws-training-progress'},el('span',{text:'Workbook '+lesson.workbook}),el('span',{text:'Step '+Math.min(index+1,lesson.steps.length)+' of '+lesson.steps.length})),el('progress',{max:lesson.steps.length,value:index,'aria-label':'Completed lesson steps'}));
     if(index>=lesson.steps.length){
-     panel.append(el('p',{role:'status',text:'Lesson complete: saved results verified. Your trainer can assess independent performance separately.'}));
+     panel.append(el('p',{role:'status',text:'Lesson complete. Saved-state checks verify records; knowledge checks verify answers. Your trainer assesses independent performance separately.'}));
      const next=lessons.find(l=>(data.progress[l.id]||0)<l.steps.length);
      if(next)panel.append(button('Continue to next lesson',()=>{lessonId=next.id;feedback='';hint='';action(()=>ctx.navigate(next.module,next.key||''));}));
      else panel.append(el('p',{text:'All starter lessons complete. Review your workbook questions with your trainer.'}));
     }else{
      const step=lesson.steps[index];
+     const answer=step[3]==='knowledge'?el('select',{'aria-label':step[4].question},el('option',{value:'',text:'Choose an answer…'}),...step[4].options.map((text,i)=>el('option',{value:String(i),text}))):null;
      panel.append(el('h3',{text:step[0]}),directions('p',step[1]));
      const guide=lesson.guides?.[index];
      if(guide){
@@ -72,12 +73,14 @@ export async function mountTraining(shell,ctx) {
       if(target){target.classList.add('ws-training-target');target.scrollIntoView({block:'nearest',behavior:'smooth'});}
      }),{symbol:'open_in_new',disabled:busy?'':null}));
      panel.append(button(hint?'Hide hint':'Show hint',()=>{hint=hint?'':step[2];draw();},{disabled:busy?'':null,'aria-expanded':String(Boolean(hint)),'aria-controls':'trainingHint'}));
-     panel.append(button(error?'Try again':'Check my work',()=>action(async()=>{
-      const result=await api('/api/admin/training/check',{method:'POST',body:JSON.stringify({lesson:lesson.id,step:index})});
+     if(answer)panel.append(el('label',{class:'ws-training-question'},el('strong',{text:'Knowledge check: '+step[4].question}),answer));
+     panel.append(button(error?'Try again':answer?'Check answer':'Check my work',()=>action(async()=>{
+      const result=await api('/api/admin/training/check',{method:'POST',body:JSON.stringify({lesson:lesson.id,step:index,...(answer&&answer.value!==''?{answer:Number(answer.value)}:{})})});
       data.progress=result.progress;hint='';feedback=result.message;error=!result.ok;clearTarget();
      }),{primary:true,disabled:busy?'':null}));
     }
     }
+    panel.append(button('Prepare additional practice records',()=>action(async()=>{data=await api('/api/admin/training/start',{method:'POST',body:'{}'});feedback='Missing practice fixtures are prepared. Existing work was preserved.';error=false;}),{disabled:busy?'':null}));
     panel.append(button('Reload saved progress',()=>action(async()=>{data=await api('/api/admin/training');feedback='Progress reloaded.';error=false;}),{disabled:busy?'':null}));
    }
   }

@@ -16,8 +16,8 @@ test('training requires preview hostname and explicit feature flag; roles receiv
  assert.equal(trainingEnabled(new Request(origin),{ENVIRONMENT:'production',TRAINING_ENABLED:'true'}),false);
  assert.equal(trainingEnabled(new Request('https://mmmbc.com'),{ENVIRONMENT:'preview',TRAINING_ENABLED:'true'}),false);
  assert.equal(trainingEnabled(new Request(origin),{ENVIRONMENT:'preview'}),false);
- assert.equal(trainingLessons(session,['support.send']).length,0);
- assert.deepEqual(trainingLessons(session,['directory.manage']).map(l=>l.id),['directory']);
+ assert.deepEqual(trainingLessons(session,['support.send']).map(l=>l.module),['settings']);
+ assert.ok(trainingLessons(session,['directory.manage']).every(l=>l.module==='directory'));
 });
 test('fixtures apply to real migrated schema, are idempotent and retain edits; check saved states and R2',async()=>{
  const DB=d1(),env={DB,SITE_DB:DB,GALLERY_BUCKET:{head:async()=>null}};
@@ -61,6 +61,10 @@ test('authenticated progress is per learner; failed checks do not advance; role 
  assert.equal((await handleTrainingRequest(new Request(origin+'/api/admin/training'),env)).status,401);
  const a=await (await request('a@example.com','/start',{})).json(),b=await (await request('b@example.com','/start',{})).json();
  assert.notEqual(a.session.id,b.session.id);
+ assert.ok(a.lessons.find(l=>l.id==='mail-controls').steps[0][4].question);
+ assert.equal(a.lessons.find(l=>l.id==='mail-controls').steps[0][4].answer,undefined);
+ assert.equal((await(await request('a@example.com','/check',{lesson:'mail-controls',step:0,answer:0})).json()).ok,false);
+ assert.equal((await(await request('a@example.com','/check',{lesson:'mail-controls',step:0,answer:1})).json()).ok,true);
  let r=await (await request('a@example.com','/check',{lesson:'mail',step:0})).json();assert.equal(r.ok,false);assert.equal(r.progress.mail,undefined);
  DB.db.prepare('INSERT INTO mailbox_state(item_key,starred,updated_at,updated_by) VALUES(?,1,?,?)').run('contact:train-'+a.session.id+'-inquiry',session.started_at,'a@example.com');
  r=await(await request('a@example.com','/check',{lesson:'mail',step:0})).json();assert.equal(r.ok,true);assert.equal(r.progress.mail,1);
@@ -95,6 +99,41 @@ test('lesson dropdown choices are restricted to the active page',async()=>{
  const lessons=trainingLessons(session,['submissions.manage','directory.manage','photos.manage']);
  assert.deepEqual(lessonsForModule(lessons,'mail').map(l=>l.id),['mail','draft']);
  assert.deepEqual(lessonsForModule(lessons,'rentals').map(l=>l.id),['rental']);
- assert.deepEqual(lessonsForModule(lessons,'directory').map(l=>l.id),['directory']);
+ assert.ok(lessonsForModule(lessons,'directory').every(l=>l.module==='directory'));
+ assert.ok(lessonsForModule(lessons,'directory').length>1);
  assert.deepEqual(lessonsForModule(lessons,'reports'),[]);
+});
+
+test('every visible module has role-appropriate lessons and every knowledge step has a valid answer key',async()=>{
+ const {modules,canOpen}=await import('../admin/public/workspace/modules.mjs');
+ const {ROLES}=await import('./admin-rbac.js');
+ for(const role of Object.values(ROLES)){
+  const lessons=trainingLessons(session,role.permissions);
+  for(const module of modules.filter(m=>canOpen(m,role.permissions)))assert.ok(lessons.some(l=>l.module===module.id),role.key+': '+module.id);
+  for(const l of lessons)for(const step of l.steps)if(step[3]==='knowledge')assert.ok(Number.isInteger(step[4].answer)&&step[4].options[step[4].answer]);
+ }
+});
+test('new configuration checks use real migrated tables for content, membership, finance and disposable accounts',async()=>{
+ const DB=d1(),env={DB,SITE_DB:DB,GALLERY_BUCKET:{head:async()=>({size:1})}},actor='learner@example.com',prefix='TRAINING 11111111',id='train-'+session.id,time=session.started_at;
+ await seedTrainingSession(env,actor,session);
+ for(const check of ['event-create','announcement-create','bulletin-create','group-create','list-create','finance-income','finance-expense','finance-edit','finance-void','access-change'])assert.equal((await checkTrainingStep(env,actor,session,check)).ok,false,check);
+ DB.db.prepare('INSERT INTO events(id,title,event_date,event_time,created_at,updated_at) VALUES(?,?,?,?,?,?)').run('event',prefix+' Planning Meeting','2026-12-15','10:00',time,time);
+ DB.db.prepare('INSERT INTO announcements(id,title,body,created_at) VALUES(?,?,?,?)').run('announcement',prefix+' Welcome','Practice announcement',time);
+ DB.db.prepare('INSERT INTO bulletins(id,title,file_key,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?)').run('bulletin',prefix+' Bulletin','practice.pdf',time,'2026-12-02T12:00:00Z',time);
+ DB.db.prepare('INSERT INTO directory_groups(id,name,created_at,updated_at) VALUES(?,?,?,?)').run('group',prefix+' Group',time,time);
+ DB.db.prepare('INSERT INTO directory_group_members(id,group_id,contact_id,joined_at) VALUES(?,?,?,?)').run('member','group',id+'-visitor',time);
+ DB.db.prepare('INSERT INTO newsletter_lists(id,name,created_at,updated_at) VALUES(?,?,?,?)').run('list',prefix+' List',time,time);
+ DB.db.prepare('INSERT INTO newsletter_list_members(id,list_id,subscriber_id,added_at) VALUES(?,?,?,?)').run('list-member','list',id+'-subscriber',time);
+ DB.db.prepare('INSERT INTO finance_entries(id,entry_date,type,party,amount_cents,created_at,updated_at) VALUES(?,?,?,?,?,?,?)').run('income','2026-12-01','income',prefix+' Income',2500,time,time);
+ DB.db.prepare('INSERT INTO finance_entries(id,entry_date,type,party,amount_cents,created_at,updated_at) VALUES(?,?,?,?,?,?,?)').run('expense','2026-12-01','expense',prefix+' Expense',1000,time,time);
+ for(const check of ['event-create','announcement-create','bulletin-create','group-create','list-create','finance-income','finance-expense'])assert.equal((await checkTrainingStep(env,actor,session,check)).ok,true,check);
+ DB.db.prepare('UPDATE finance_entries SET amount_cents=3000 WHERE id=?').run('income');
+ assert.equal((await checkTrainingStep(env,actor,session,'finance-edit')).ok,true);
+ DB.db.prepare('INSERT INTO finance_entry_state(entry_id,status,void_reason,updated_at) VALUES(?,?,?,?)').run('income','voided','Training cleanup',time);
+ assert.equal((await checkTrainingStep(env,actor,session,'finance-void')).ok,true);
+ DB.db.prepare('UPDATE admin_users SET role=?,status=? WHERE id=?').run('website_editor','suspended',id+'-account');
+ assert.equal((await checkTrainingStep(env,actor,session,'access-change')).ok,true);
+ DB.db.prepare('UPDATE admin_users SET role=? WHERE id=?').run('auditor',id+'-account');
+ assert.equal((await checkTrainingStep(env,actor,session,'access-restore')).ok,true);
+ DB.db.close();
 });

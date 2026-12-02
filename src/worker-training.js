@@ -22,7 +22,11 @@ export async function seedTrainingSession(env,actor,session) {
  await env.SITE_DB.batch(site);
  await env.DB.batch([
   env.DB.prepare(`INSERT OR IGNORE INTO directory_contacts(id,first_name,last_name,contact_type,status,primary_email,notes,created_by,updated_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
-   .bind(id+'-visitor',prefix,'Visitor','visitor','active','visitor-'+session.id+'@example.com','Fictional training record',actor,actor,time,time)
+   .bind(id+'-visitor',prefix,'Visitor','visitor','active','visitor-'+session.id+'@example.com','Fictional training record',actor,actor,time,time),
+  env.DB.prepare(`INSERT OR IGNORE INTO newsletter_subscribers(id,contact_id,email,status,consent_source,consent_date,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)`)
+   .bind(id+'-subscriber',id+'-visitor','visitor-'+session.id+'@example.com','active','training-fixture',time,time,time),
+  env.DB.prepare(`INSERT OR IGNORE INTO admin_users(id,email,full_name,role,status,invited_by,invited_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)`)
+   .bind(id+'-account','practice-'+session.id+'@example.com',prefix+' Disposable Account','auditor','pending',actor,time,time,time)
  ]);
 }
 // Only fixed, session-derived identifiers are checked. Request bodies cannot choose another learner's record.
@@ -54,6 +58,40 @@ export async function checkTrainingStep(env,actor,session,check) {
   const row=await env.DB.prepare('SELECT file_key FROM gallery_items WHERE album=? AND label=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Photos','Practice photo').first();
   const ok=Boolean(row && await env.GALLERY_BUCKET.head(row.file_key));return {ok,message:ok?'Your captioned gallery record and stored image both exist. Open the photo to verify its appearance.':'We could not find the assigned album, caption, and stored image together. Check the upload result and exact fields.'};
  }
+
+ if(check==='event-create') {
+  const row=await env.DB.prepare('SELECT event_date,event_time FROM events WHERE title=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Planning Meeting').first();
+  const ok=Boolean(row?.event_date && /^10:00(?::00)?$/.test(row.event_time));return {ok,message:ok?'Your event is stored with its date and time. Inspect the correct calendar month.':'Create the event with the exact assigned title, date, and time, then save.'};
+ }
+ if(check==='announcement-create') {
+  const row=await env.DB.prepare('SELECT body FROM announcements WHERE title=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Welcome').first();
+  const ok=/practice announcement/i.test(row?.body||'');return {ok,message:ok?'Your practice announcement is saved. Verify its public preview and expiration.':'Post the assigned announcement title and practice message before checking.'};
+ }
+ if(check==='bulletin-create') {
+  const row=await env.DB.prepare('SELECT file_key,starts_at,ends_at FROM bulletins WHERE title=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Bulletin').first();
+  const ok=Boolean(row && Date.parse(row.ends_at)>Date.parse(row.starts_at) && await env.GALLERY_BUCKET.head(row.file_key));
+  return {ok,message:ok?'Your bulletin window and stored file are verified.':'Check the exact title, valid Show from/until window, and successful file upload.'};
+ }
+ if(check==='group-create') {
+  const row=await env.DB.prepare(`SELECT g.id FROM directory_groups g JOIN directory_group_members m ON m.group_id=g.id WHERE g.name=? AND m.contact_id=? AND m.ended_at IS NULL`).bind(prefix+' Group',id+'-visitor').first();
+  return {ok:Boolean(row),message:row?'Your group includes your assigned Visitor.':'Save the uniquely named group and add your assigned Visitor using membership controls.'};
+ }
+ if(check==='list-create') {
+  const row=await env.DB.prepare(`SELECT l.id FROM newsletter_lists l JOIN newsletter_list_members m ON m.list_id=l.id JOIN newsletter_subscribers s ON s.id=m.subscriber_id WHERE l.name=? AND s.email=? AND m.removed_at IS NULL`).bind(prefix+' List','visitor-'+session.id+'@example.com').first();
+  return {ok:Boolean(row),message:row?'Your list includes the fictional training subscriber.':'Prepare additional practice records, then add your fictional subscriber to the named training list.'};
+ }
+ if(check.startsWith('finance-')) {
+  const expense=check==='finance-expense';
+  const rows=(await env.DB.prepare(`SELECT e.*,COALESCE(s.status,'posted') AS status,s.void_reason FROM finance_entries e LEFT JOIN finance_entry_state s ON s.entry_id=e.id WHERE e.party=?`).bind(prefix+(expense?' Expense':' Income')).all()).results;
+  const row=rows.length===1?rows[0]:null;
+  const ok=Boolean(row && row.type===(expense?'expense':'income') && (check==='finance-void'?row.status==='voided' && /training cleanup/i.test(row.void_reason||''):row.status==='posted' && row.amount_cents===(expense?1000:check==='finance-edit'?3000:2500)));
+  return {ok,message:ok?'Your saved transaction matches the task. Review its status and receipt.':'Check direction, exact From / To, amount, posted/voided status, and reason. There should be exactly one assigned entry; inspect possible duplicates before retrying a save.'};
+ }
+ if(check==='access-change' || check==='access-restore') {
+  const row=await env.DB.prepare('SELECT role,status FROM admin_users WHERE id=? AND email=?').bind(id+'-account','practice-'+session.id+'@example.com').first();
+  const ok=check==='access-change'?row?.role==='website_editor' && row?.status==='suspended':row?.role==='auditor' && ['pending','suspended'].includes(row?.status);
+  return {ok,message:ok?'The disposable account has the expected non-active role/status. Review its audit trail.':'Prepare additional practice records, locate the exact disposable email, and apply only the assigned role/status changes.'};
+ }
  throw new Error('Unknown training check.');
 }
 export async function handleTrainingRequest(request,env) {
@@ -82,7 +120,11 @@ export async function handleTrainingRequest(request,env) {
    const index=progress[lesson.id]||0;
    if(body.step!==index)return json({error:'Progress changed. Resume training and try again.'},409);
    if(index>=lesson.steps.length)return json({ok:true,message:'Lesson already complete.',progress});
-   const result=await checkTrainingStep(env,actor,session,lesson.steps[index][3]);
+   if(lesson.requires?.some(id=>(progress[id]||0)<lessons.find(l=>l.id===id)?.steps.length))return json({error:'Complete the prerequisite practice lesson before this check.'},409);
+   const step=lesson.steps[index];
+   const result=step[3]==='knowledge'
+    ? {ok:Number.isInteger(body.answer)&&body.answer===step[4].answer,message:body.answer===step[4].answer?'Knowledge check correct. This confirms your answer, not an external delivery or every on-screen interaction.':'Review the directions and hint, then choose the best answer.',assessment:'knowledge'}
+    : await checkTrainingStep(env,actor,session,step[3]);
    const updated=progressAfterCheck(progress,lesson,result);
    if(result.ok){
     // Optimistic concurrency prevents simultaneous tabs from losing completed steps.
@@ -92,7 +134,7 @@ export async function handleTrainingRequest(request,env) {
    }
    return json({...result,progress:updated});
   }
-  return json({enabled:true,session:{id:session.id,started_at:session.started_at},progress,lessons});
+  return json({enabled:true,session:{id:session.id,started_at:session.started_at},progress,lessons:lessons.map(l=>({...l,steps:l.steps.map(s=>s[4]?s.slice(0,4).concat([{question:s[4].question,options:s[4].options}]):s)}))});
  }catch(error){
   if(error.name==='AdminAuthError')return authErrorResponse(error);
   if(error instanceof SyntaxError)return json({error:'Invalid training request.'},400);

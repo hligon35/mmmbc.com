@@ -13,7 +13,17 @@ The preview admin offers **Start / Resume Training** in a compact persistent pan
 | Prepare a newsletter draft | newsletter.manage | 7 | Session subject, draft status and practice text |
 | Upload a gallery photo | photos.manage | 9 | Session album/caption plus actual R2 object |
 
-The panel is a first release, not the entire workbook. Finance and account-management lessons are not yet included. Roles without a matching starter lesson see an explanatory message rather than receiving additional permissions. Checks validate stored outcomes, not whether a learner actually reopened a record, visually inspected a photo, or reasoned independently; the facilitator assesses those behaviors.
+The expanded curriculum contains 32 lessons (40 steps) for Administrator, covering all 11 visible navigation modules. Each role receives the subset allowed by its permissions. Existing lesson IDs/progress remain valid.
+
+Additional coverage includes mailbox filters/delivery, rental decisions, calendar navigation/event creation/editing, full directory fields/consent/groups/lists/import/export, newsletter sections/schedules/records, announcements/bulletins/expiry, photo sorting/display/storage, finance entry/edit/void/lists/printing/export/Zeffy, operational reports, disposable account changes, and support/diagnostics.
+
+Assessment has two explicit modes:
+- **Saved-state checks** validate practice records and storage. New checks cover events, announcement content, bulletin window plus R2 object, group/list membership, financial entry amounts/direction/corrections/void reasons, and disposable account roles/statuses.
+- **Knowledge checks** follow configuration walkthroughs, validate a selected answer server-side, and explain mistakes. They verify understanding, not every screen interaction, an actual downloaded file, an email delivery, or a completed external synchronization. Independent performance still requires trainer observation.
+
+Returning users should select the icon labeled **Prepare additional practice records** once. This idempotently creates their fictional subscriber and disposable pending account without changing existing learner work. Use only the unique email and record names in the task. Never alter real trainee accounts.
+
+Finance corrections require completing the sample income lesson first; voiding requires the correction lesson. Restoring a disposable account requires the change lesson. Complete saved-state checks before cleanup lessons, so deleting a practice record does not prevent verification.
 
 ## Deploy
 
