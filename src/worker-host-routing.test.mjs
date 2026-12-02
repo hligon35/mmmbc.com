@@ -81,3 +81,9 @@ test('giving on workers.dev publishes the primary-domain canonical URL', async (
 test('canonical redirects never send preview or unrelated Worker admins to production',()=>{
  for(const host of ['mmmbc-preview.hligon.workers.dev','another.hligon.workers.dev'])assert.equal(canonicalAdminRedirect(new Request('https://'+host+'/admin'),{CANONICAL_HOST:'mmmbc.com'}),null);
 });
+
+test('protected preview routes do not manufacture a local Access login URL',async()=>{
+ const response=await worker.fetch(new Request('https://mmmbc-preview.hligon.workers.dev/admin/mail'),{...env,ENVIRONMENT:'preview',CANONICAL_HOST:'mmmbc-preview.hligon.workers.dev'},{});
+ assert.equal(response.status,401);
+ assert.equal(response.headers.get('Location'),null);
+});

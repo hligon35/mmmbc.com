@@ -872,9 +872,9 @@ const applicationWorker = {
         if (error.status !== 401) return authErrorResponse(error);
         // Access only guards /admin/*, so send bare /admin there to reach its login.
         if (url.pathname === '/admin') return new Response(null, { status: 302, headers: { Location: '/admin/' + url.search, 'Cache-Control': 'no-store' } });
-        const login = new URL('/cdn-cgi/access/login', url.origin);
-        login.searchParams.set('redirect_url', url.href);
-        return new Response(null, { status: 302, headers: { Location: login.href, 'Cache-Control': 'no-store' } });
+        // The Access edge handles sign-in on protected URLs. If a JWT reaches the
+        // Worker but fails verification, return that failure instead of a login loop.
+        return authErrorResponse(error);
       }
       if (legacyRoutes[url.pathname]) return new Response(null, { status: 302,
         headers: { Location: '/admin/' + shellRoute.module, 'Cache-Control': 'no-store' } });

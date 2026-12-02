@@ -20,9 +20,8 @@ export const button = (text,action,{symbol='',primary=false,...attrs}={}) => el(
 export const time = value => value ? new Date(value).toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'}) : '';
 export const statusLabel = value => ({accepted:'Accepted by email service',sent:'Accepted by email service',uncertain:'Send status uncertain',email_failed:'Notification failed',emailed:'Notification accepted'})[value] || String(value || 'Pending').replaceAll('_',' ');
 export function sessionExpired() {
-  const dest=new URL('/cdn-cgi/access/login',location.origin);
-  dest.searchParams.set('redirect_url',location.href);
-  location.assign(dest.href);
+  // Reload the protected application URL; the Access edge supplies its own login URL.
+  location.reload();
 }
 export async function api(path,options={}) {
   const response=await fetch(path,{credentials:'same-origin',...options,headers:{...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...options.headers}});
