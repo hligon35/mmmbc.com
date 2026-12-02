@@ -59,16 +59,17 @@ export async function mountTraining(shell,ctx) {
      panel.append(el('h3',{text:step[0]}),directions('p',step[1]));
      const guide=lesson.guides?.[index];
      if(guide){
-      panel.append(el('h4',{text:'Where to find it'}),directions('p',guide.where.endsWith('.')?guide.where:guide.where+'.'),el('h4',{text:'How to do it'}),el('ol',{},...guide.how.map(text=>directions('li',text))),el('h4',{text:'What you should see'}),directions('p',guide.target));
+      panel.append(el('h4',{text:'Where to find it'}),directions('p',guide.where.endsWith('.')?guide.where:guide.where+'.'),el('h4',{text:'How to do it'}),el('ol',{},...guide.how.map(text=>directions('li',text))));
      }
+     panel.append(button(hint?'Hide hint':'Show hint',()=>{hint=hint?'':step[2];draw();},{disabled:busy?'':null,'aria-expanded':String(Boolean(hint)),'aria-controls':'trainingHint'}));
+     if(hint)panel.append(el('section',{id:'trainingHint',class:'ws-training-hint','aria-label':'Training hint'},el('div',{class:'ws-training-hint-heading'},icon('lightbulb'),el('strong',{text:'Helpful hint'})),directions('p',hint,{role:'status'})));
+     if(guide)panel.append(el('h4',{text:'What you should see'}),directions('p',guide.target));
      panel.append(button('Open practice screen',()=>action(async()=>{
       await ctx.navigate(lesson.module,lesson.key||'');clearTarget();
       const selectors={mail:'.ws-reader-toolbar',draft:'.ws-reader-toolbar',directory:'#directoryContactsSearch',rental:'.ws-rental-actions',newsletter:'#newsletterSubject',photos:'#photoUploadForm'};
       const target=[...document.querySelectorAll(selectors[lesson.id]||'#workspaceCanvas h1')].find(n=>n.getClientRects().length)||[...document.querySelectorAll('#workspaceCanvas h1, #workspaceCanvas .sectionHeader__title')].find(n=>n.getClientRects().length);
       if(target){target.classList.add('ws-training-target');target.scrollIntoView({block:'nearest',behavior:'smooth'});}
      }),{symbol:'open_in_new',disabled:busy?'':null}));
-     panel.append(button(hint?'Hide hint':'Show hint',()=>{hint=hint?'':step[2];draw();},{disabled:busy?'':null,'aria-expanded':String(Boolean(hint)),'aria-controls':'trainingHint'}));
-     if(hint)panel.append(el('section',{id:'trainingHint',class:'ws-training-hint','aria-label':'Training hint'},el('div',{class:'ws-training-hint-heading'},icon('lightbulb'),el('strong',{text:'Helpful hint'})),directions('p',hint,{role:'status'})));
      panel.append(button(error?'Try again':'Check my work',()=>action(async()=>{
       const result=await api('/api/admin/training/check',{method:'POST',body:JSON.stringify({lesson:lesson.id,step:index})});
       data.progress=result.progress;hint='';feedback=result.message;error=!result.ok;clearTarget();
