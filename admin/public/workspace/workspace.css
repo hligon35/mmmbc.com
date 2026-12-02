@@ -167,3 +167,9 @@ body.ws-active #app.app{padding:0!important;margin:0!important}
 .ws-training .ws-primary{background:#93451e;color:#fff;border-color:#93451e}
 .ws-training-empty{padding:12px;border-left:3px solid #ae7047;background:#f7f2ec}
 @media(prefers-reduced-motion:reduce){.ws-training-target{scroll-behavior:auto}}
+
+.ws-training-hint{background:#fff4d6;border:1px solid #dec180;border-left:4px solid #ac7920;border-radius:10px;padding:14px 16px;margin:12px 0;color:#553c15}
+.ws-training-hint-heading{display:flex;align-items:center;gap:8px;font-size:.95rem}.ws-training-hint p{margin:8px 0 0;color:inherit}
+.ws-training-feedback{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:10px;margin:12px 0}.ws-training-feedback p{margin:0;color:inherit}.ws-training-feedback .ws-icon{margin-top:4px}
+.ws-training-feedback-success{background:#edf5ec;border:1px solid #bdcfbb;color:#294e2c}.ws-training-feedback-error{background:#fff0e7;border:1px solid #e1baa1;color:#713819}
+.ws-training button:focus-visible,.ws-training a:focus-visible{outline:3px solid #3869ba;outline-offset:3px}

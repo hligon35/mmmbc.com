@@ -29,10 +29,14 @@ try{
  await page.getByRole('button',{name:'Start / Resume Training'}).click();
  assert.equal(await page.getByRole('option').count(),3);
  await page.getByRole('button',{name:'Open practice screen'}).click();assert.equal(await page.evaluate(()=>window.opened),true);
- await page.getByRole('button',{name:'Check My Work',exact:true}).click();
+ await page.getByRole('button',{name:'Show hint'}).click();
+ await page.getByRole('region',{name:'Training hint'}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Hide hint'}).getAttribute('title'),'Hide hint');
+ await page.getByRole('button',{name:'Hide hint'}).click();
+ await page.getByRole('button',{name:'Check my work',exact:true}).click();
  await page.getByRole('alert').filter({hasText:'not starred'}).waitFor();
  assert.match(await page.locator('.ws-training').innerText(),/Step 1 of 3/);
- await page.getByRole('button',{name:'Try Again / Check My Work'}).click();
+ await page.getByRole('button',{name:'Try again'}).click();
  await page.getByRole('heading',{name:'Archive the inquiry'}).waitFor();
  await page.getByRole('button',{name:'Minimize training'}).click();
  assert.equal(await page.getByRole('heading',{name:'Archive the inquiry'}).count(),0);

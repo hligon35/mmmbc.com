@@ -9,7 +9,7 @@ export function trainingLessons(session, permissions) {
     {id:'draft',module:'mail',key:'contact:'+id+'-inquiry',permission:'submissions.manage',title:'Save a reply draft',workbook:3,
       steps:[['Write and save a reply','Reply to your inquiry. Keep avery.morgan@example.com as To. Include “Practice reply” in the body. Wait for Draft saved, close, and reopen the reply. Do not send.','Check recipient and draft status; Close saves the draft.','draft']]},
     {id:'directory',module:'directory',permission:'directory.manage',title:'Correct a contact',workbook:6,
-      steps:[['Update your practice visitor','Search for '+prefix+' Visitor. Edit Preferred name to Avery, save, then reopen the contact.','Search by your unique prefix so you do not edit another learner’s record.','contact']]},
+      steps:[['Update your practice visitor','Search for '+prefix+' Visitor. Edit Preferred name to “Avery”, save, then reopen the contact.','Search by your unique prefix so you do not edit another learner’s record.','contact']]},
     {id:'rental',module:'rentals',key:'facility_rental:'+id+'-rental',permission:'submissions.manage',title:'Review a rental conflict',workbook:4,
       steps:[['Check the schedule and decline a conflict','Open '+prefix+' rental, choose View Schedule, and compare it with your approved booking for the same room and times. Return to the request and choose Decline.','An approved booking already occupies this practice room. A decision does not send an email.','rental']]},
     {id:'newsletter',module:'newsletter',permission:'newsletter.manage',title:'Prepare a newsletter draft',workbook:7,
@@ -39,7 +39,7 @@ export function trainingLessons(session, permissions) {
     draft: {where:'Your inquiry → Reply → To, Subject, and Message', how:[
       'Select Open practice screen, then choose Reply in the action bar above your inquiry.',
       'In the reply window, check To is avery.morgan@example.com. Leave the reply subject in place.',
-      'Click the Message field and type Practice reply, followed by a short sample response.',
+      'Click the Message field and type “Practice reply”, followed by a short sample response.',
       'Wait until the status beneath the fields says Draft saved. Choose Close at the top of the reply window.',
       'Choose Reply again and inspect the restored text. Do not choose Send. Use Check My Work when ready.'
     ], target:'A saved reply draft contains Practice reply and the assigned recipient.'},
@@ -47,7 +47,7 @@ export function trainingLessons(session, permissions) {
       'Select Open practice screen and choose Contacts if another directory tab is selected.',
       'Find the directory Search field and enter your unique TRAINING prefix from this task. Clear unrelated filters if no result appears.',
       'Open your Visitor record, then select Edit contact (the pencil icon at the top of the details window).',
-      'Under Basic Information, find Preferred name and enter Avery. Leave the other contact fields unchanged.',
+      'Under Basic Information, find Preferred name and enter “Avery”. Leave the other contact fields unchanged.',
       'Use the form’s save button. Reopen the contact to verify Preferred name, then choose Check My Work.'
     ], target:'Your assigned Visitor has Preferred name Avery.'},
     rental: {where:'Menu → Facility Rentals → your request → rental decision controls', how:[
@@ -60,7 +60,7 @@ export function trainingLessons(session, permissions) {
     newsletter: {where:'Menu → Newsletter → Step 2: Write Newsletter → View Records', how:[
       'Select Open practice screen. Under Step 2: Write Newsletter, find Subject line.',
       'Copy the exact subject from this task into Subject line, including your unique TRAINING prefix.',
-      'Find 02. Welcome (left-aligned body) and enter Practice welcome. Leave real recipients and delivery controls alone.',
+      'Find 02. Welcome (left-aligned body) and enter “Practice welcome”. Leave real recipients and delivery controls alone.',
       'Scroll to Step 3: Review and Send and choose Save Draft, not Send Now or Schedule for Later. Confirm the save if asked.',
       'Below the editor, expand View Records and choose Drafts. Open your saved draft using its displayed record action and inspect the restored content.',
       'Choose Check My Work. This verifies saved draft content, not email delivery.'
@@ -68,7 +68,7 @@ export function trainingLessons(session, permissions) {
     photo: {where:'Menu → Photos → upload fields → Add Photos', how:[
       'Have an approved synthetic practice image ready on your device. Select Open practice screen.',
       'In the upload form, find Album name and copy the exact album name from this task.',
-      'In Caption, enter Practice photo. Tags are optional for this exercise.',
+      'In Caption, enter “Practice photo”. Tags are optional for this exercise.',
       'Choose photos opens your device’s file picker. Select a JPG, PNG, GIF, or WebP no larger than 10 MB.',
       'Choose Add Photos near the top of the Photos section and wait for the upload result.',
       'Use Filter Album to find your album if needed. Open the uploaded thumbnail to inspect the image, then choose Check My Work.'
