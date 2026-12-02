@@ -1,9 +1,13 @@
+import {trainingTextParts} from './training-text.mjs';
 import {lessonForModule} from './training-lessons.mjs';
 import {el,button as baseButton,icon,api} from './shared.mjs';
 const actionIcons={'Prepare practice records':'playlist_add','Continue to next lesson':'arrow_forward','Open practice screen':'open_in_new','Show hint':'lightbulb_outline','Hide hint':'lightbulb','Check my work':'fact_check','Try again':'refresh','Reload saved progress':'sync'};
 function button(label,action,options={}){
  const accessible=options['aria-label']||label;
- return baseButton(label,action,{symbol:actionIcons[label]||'school',title:accessible,'aria-label':accessible,...options});
+ return baseButton('',action,{symbol:actionIcons[label]||'school',title:accessible,'aria-label':accessible,...options,class:(options.class||'ws-button')+' ws-training-icon-button'});
+}
+function directions(tag,text,attrs={}){
+ return el(tag,attrs,...trainingTextParts(text).map(part=>part.kind==='text'?document.createTextNode(part.text):el(part.kind==='control'?'strong':'code',{text:part.text})));
 }
 export async function mountTraining(shell,ctx) {
  let data;
@@ -52,10 +56,10 @@ export async function mountTraining(shell,ctx) {
      else panel.append(el('p',{text:'All starter lessons complete. Review your workbook questions with your trainer.'}));
     }else{
      const step=lesson.steps[index];
-     panel.append(el('h3',{text:step[0]}),el('p',{text:step[1]}));
+     panel.append(el('h3',{text:step[0]}),directions('p',step[1]));
      const guide=lesson.guides?.[index];
      if(guide){
-      panel.append(el('h4',{text:'Where to find it'}),el('p',{text:guide.where.endsWith('.')?guide.where:guide.where+'.'}),el('h4',{text:'How to do it'}),el('ol',{},...guide.how.map(text=>el('li',{text}))),el('h4',{text:'What you should see'}),el('p',{text:guide.target}));
+      panel.append(el('h4',{text:'Where to find it'}),directions('p',guide.where.endsWith('.')?guide.where:guide.where+'.'),el('h4',{text:'How to do it'}),el('ol',{},...guide.how.map(text=>directions('li',text))),el('h4',{text:'What you should see'}),directions('p',guide.target));
      }
      panel.append(button('Open practice screen',()=>action(async()=>{
       await ctx.navigate(lesson.module,lesson.key||'');clearTarget();
@@ -64,7 +68,7 @@ export async function mountTraining(shell,ctx) {
       if(target){target.classList.add('ws-training-target');target.scrollIntoView({block:'nearest',behavior:'smooth'});}
      }),{symbol:'open_in_new',disabled:busy?'':null}));
      panel.append(button(hint?'Hide hint':'Show hint',()=>{hint=hint?'':step[2];draw();},{disabled:busy?'':null,'aria-expanded':String(Boolean(hint)),'aria-controls':'trainingHint'}));
-     if(hint)panel.append(el('section',{id:'trainingHint',class:'ws-training-hint','aria-label':'Training hint'},el('div',{class:'ws-training-hint-heading'},icon('lightbulb'),el('strong',{text:'Helpful hint'})),el('p',{text:hint,role:'status'})));
+     if(hint)panel.append(el('section',{id:'trainingHint',class:'ws-training-hint','aria-label':'Training hint'},el('div',{class:'ws-training-hint-heading'},icon('lightbulb'),el('strong',{text:'Helpful hint'})),directions('p',hint,{role:'status'})));
      panel.append(button(error?'Try again':'Check my work',()=>action(async()=>{
       const result=await api('/api/admin/training/check',{method:'POST',body:JSON.stringify({lesson:lesson.id,step:index})});
       data.progress=result.progress;hint='';feedback=result.message;error=!result.ok;clearTarget();
@@ -75,8 +79,8 @@ export async function mountTraining(shell,ctx) {
    }
   }
   if(busy)panel.append(el('p',{role:'status',text:'Working…'}));
-  if(feedback)panel.append(el('div',{class:'ws-training-feedback '+(error?'ws-training-feedback-error':'ws-training-feedback-success'),role:error?'alert':'status'},icon(error?'info_outline':'check_circle_outline'),el('p',{text:feedback})));
-  panel.append(el('a',{href:'https://docs.google.com/document/d/1UmPujYlPNyBsrCGfdBlruUfNwV2MW0ROo4Z941mDj9s/edit',target:'_blank',rel:'noopener',title:'Open the Administrator workbook in a new tab','aria-label':'Open Administrator workbook in a new tab',text:'Open Administrator workbook'}));
+  if(feedback)panel.append(el('div',{class:'ws-training-feedback '+(error?'ws-training-feedback-error':'ws-training-feedback-success'),role:error?'alert':'status'},icon(error?'info_outline':'check_circle_outline'),directions('p',feedback)));
+  panel.append(el('a',{href:'https://docs.google.com/document/d/1UmPujYlPNyBsrCGfdBlruUfNwV2MW0ROo4Z941mDj9s/edit',target:'_blank',rel:'noopener',title:'Open the Administrator workbook in a new tab','aria-label':'Open Administrator workbook in a new tab',class:'ws-training-workbook-link'},icon('menu_book')));
  }
  followModule();
  draw();

@@ -173,3 +173,8 @@ body.ws-active #app.app{padding:0!important;margin:0!important}
 .ws-training-feedback{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:10px;margin:12px 0}.ws-training-feedback p{margin:0;color:inherit}.ws-training-feedback .ws-icon{margin-top:4px}
 .ws-training-feedback-success{background:#edf5ec;border:1px solid #bdcfbb;color:#294e2c}.ws-training-feedback-error{background:#fff0e7;border:1px solid #e1baa1;color:#713819}
 .ws-training button:focus-visible,.ws-training a:focus-visible{outline:3px solid #3869ba;outline-offset:3px}
+
+.ws-training .ws-training-icon-button{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:10px;margin:6px 6px 6px 0;border-radius:10px}
+.ws-training .ws-training-icon-button>span:empty{display:none}.ws-training .ws-training-icon-button .ws-icon{font-size:22px;width:22px;height:22px;flex-basis:22px}
+.ws-training strong{font-weight:700;color:inherit}.ws-training code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#f1ede7;border:1px solid #dfd7cc;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.ws-training .ws-training-workbook-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #dfd3c6;border-radius:10px;color:#87401f}
