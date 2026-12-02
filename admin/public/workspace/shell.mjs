@@ -63,7 +63,7 @@ async function start(session) {
     const route={module:module.id,key,params};const seq=++navSequence;
     const url=routeUrl(module.id,key),query=new URLSearchParams(params);
     if(historyMode!=='none')history[historyMode==='replace'?'replaceState':'pushState']({workspace:route},'',url+(query.size?'?'+query:''));
-    active=route;routing=true;
+    active=route;routing=true;window.dispatchEvent(new CustomEvent('workspace:navigated',{detail:{module:module.id}}));
     try {
       drawer.querySelectorAll('[data-module]').forEach(a=>{a.setAttribute('aria-current',a.dataset.module===(module.parent||module.id)?'page':'false');});
       drawer.querySelectorAll('[data-folder]').forEach(b=>b.setAttribute('aria-pressed',String(module.id==='mail'&&b.dataset.folder===(params.folder||mailbox?.folder))));
@@ -94,7 +94,7 @@ async function start(session) {
         }
         await instance.open(route);
       }
-      if(seq===navSequence){document.title=module.label+' · Mount Moriah';canvas.focus({preventScroll:true});window.dispatchEvent(new CustomEvent('workspace:navigated',{detail:{module:module.id}}));}
+      if(seq===navSequence){document.title=module.label+' · Mount Moriah';canvas.focus({preventScroll:true});}
     } catch(error){notice(error.message,true);}
     finally{if(seq===navSequence)routing=false;}
   }

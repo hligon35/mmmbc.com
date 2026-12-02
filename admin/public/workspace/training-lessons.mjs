@@ -82,10 +82,15 @@ export function progressAfterCheck(progress, lesson, result) {
   return {...progress,[lesson.id]:Math.min(current+1,lesson.steps.length)};
 }
 
+export function lessonsForModule(lessons,module,currentId='') {
+ const current=lessons.find(l=>l.id===currentId);
+ if(module==='calendar' && current?.module==='rentals')return [current];
+ return lessons.filter(l=>l.module===module);
+}
 // Keep a rental lesson active while its task opens the related calendar.
 export function lessonForModule(lessons,progress,module,currentId='') {
  const current=lessons.find(l=>l.id===currentId);
  if(module==='calendar' && current?.module==='rentals')return current;
- const matches=lessons.filter(l=>l.module===module);
+ const matches=lessonsForModule(lessons,module,currentId);
  return matches.find(l=>l.id===currentId)||matches.find(l=>(progress[l.id]||0)<l.steps.length)||matches[0]||null;
 }

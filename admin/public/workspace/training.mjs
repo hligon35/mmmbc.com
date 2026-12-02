@@ -1,5 +1,5 @@
 import {trainingTextParts} from './training-text.mjs';
-import {lessonForModule} from './training-lessons.mjs';
+import {lessonForModule,lessonsForModule} from './training-lessons.mjs';
 import {el,button as baseButton,icon,api} from './shared.mjs';
 const actionIcons={'Prepare practice records':'playlist_add','Continue to next lesson':'arrow_forward','Open practice screen':'open_in_new','Show hint':'lightbulb_outline','Hide hint':'lightbulb','Check my work':'fact_check','Try again':'refresh','Reload saved progress':'sync'};
 function button(label,action,options={}){
@@ -16,9 +16,9 @@ export async function mountTraining(shell,ctx) {
  let expanded=false,opened=false,busy=false,lessonId='',feedback='',hint='',error=false;
  let activeModule=ctx.getActiveModule?.()||location.pathname.split('/')[2]||'mail';
  const panel=el('aside',{class:'ws-training', 'aria-label':'Guided practice'});
- shell.append(panel);
+ document.body.append(panel);
  const clearTarget=()=>document.querySelectorAll('.ws-training-target').forEach(n=>n.classList.remove('ws-training-target'));
- function close(){expanded=false;clearTarget();shell.classList.remove('ws-training-open');draw();}
+ function close(){expanded=false;clearTarget();shell.classList.remove('ws-training-open');document.body.classList.remove('ws-training-open');draw();}
  async function action(work){if(busy)return;busy=true;draw();try{await work();}catch(e){feedback=e.message;error=true;}finally{busy=false;draw();}}
  function followModule(){
   const match=lessonForModule(data.lessons||[],data.progress||{},activeModule,lessonId);
@@ -28,9 +28,11 @@ export async function mountTraining(shell,ctx) {
   activeModule=event.detail.module;feedback='';hint='';error=false;clearTarget();followModule();draw();
  });
  function draw(){
+  activeModule=ctx.getActiveModule?.()||activeModule;
+  followModule();
   panel.replaceChildren();
   if(!expanded){
-   panel.append(button(opened?'Reopen training':'Start / Resume Training',()=>{expanded=true;opened=true;followModule();shell.classList.add('ws-training-open');draw();},{symbol:'school','aria-expanded':'false','aria-controls':'trainingContent'}));return;
+   panel.append(button(opened?'Reopen training':'Start / Resume Training',()=>{expanded=true;opened=true;followModule();shell.classList.add('ws-training-open');document.body.classList.add('ws-training-open');draw();},{symbol:'school','aria-expanded':'false','aria-controls':'trainingContent'}));return;
   }
   const minimize=button('',close,{symbol:'minimize',class:'ws-button ws-training-minimize','aria-label':'Minimize training',title:'Minimize training','aria-expanded':'true','aria-controls':'trainingContent'});
   panel.append(el('header',{class:'ws-training-header'},el('div',{},el('span',{class:'ws-training-eyebrow',text:'LEARN BY DOING'}),el('h2',{id:'trainingContent',text:'Guided practice'})),minimize),el('p',{class:'ws-training-safety',text:'Preview practice only. No real email or payments.'}));
@@ -42,11 +44,11 @@ export async function mountTraining(shell,ctx) {
     if(!lessons.some(l=>l.id===lessonId))followModule();
     const lesson=lessons.find(l=>l.id===lessonId),index=lesson?(data.progress[lesson.id]||0):0;
     const choice=el('select',{'aria-label':'Choose training lesson',disabled:busy?'':null});
-    if(!lesson)choice.append(el('option',{value:'',text:'Choose a lesson to visit its module',selected:''}));
-    for(const l of lessons)choice.append(el('option',{value:l.id,text:((data.progress[l.id]||0)>=l.steps.length?'✓ ':'')+l.title,selected:l.id===lessonId?'':null}));
+    if(!lesson){choice.disabled=true;choice.append(el('option',{value:'',text:'No starter lesson for this page',selected:''}));}
+    for(const l of lessonsForModule(lessons,activeModule,lessonId))choice.append(el('option',{value:l.id,text:((data.progress[l.id]||0)>=l.steps.length?'✓ ':'')+l.title,selected:l.id===lessonId?'':null}));
     choice.addEventListener('change',()=>{lessonId=choice.value;feedback='';hint='';clearTarget();const selected=lessons.find(l=>l.id===lessonId);if(selected)action(()=>ctx.navigate(selected.module,selected.key||''));else draw();});
     panel.append(choice);
-    if(!lesson)panel.append(el('p',{class:'ws-training-empty',text:'There is no starter lesson for this page yet. Choose a lesson above to open its module.'}));
+    if(!lesson)panel.append(el('p',{class:'ws-training-empty',text:'There is no starter lesson for this page yet. Navigate to Mailbox, Church Directory, Facility Rentals, Newsletter, or Photos to see the lessons available for your role.'}));
     else {
     panel.append(el('div',{class:'ws-training-progress'},el('span',{text:'Workbook '+lesson.workbook}),el('span',{text:'Step '+Math.min(index+1,lesson.steps.length)+' of '+lesson.steps.length})),el('progress',{max:lesson.steps.length,value:index,'aria-label':'Completed lesson steps'}));
     if(index>=lesson.steps.length){

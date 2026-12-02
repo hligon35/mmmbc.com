@@ -89,3 +89,12 @@ test('training follows the active module without losing the current mail task or
  assert.equal(lessonForModule(lessons,{},'reports','mail'),null);
  assert.equal(lessonForModule(lessons,{},'photos').id,'photos');
 });
+
+test('lesson dropdown choices are restricted to the active page',async()=>{
+ const {lessonsForModule}=await import('../admin/public/workspace/training-lessons.mjs');
+ const lessons=trainingLessons(session,['submissions.manage','directory.manage','photos.manage']);
+ assert.deepEqual(lessonsForModule(lessons,'mail').map(l=>l.id),['mail','draft']);
+ assert.deepEqual(lessonsForModule(lessons,'rentals').map(l=>l.id),['rental']);
+ assert.deepEqual(lessonsForModule(lessons,'directory').map(l=>l.id),['directory']);
+ assert.deepEqual(lessonsForModule(lessons,'reports'),[]);
+});

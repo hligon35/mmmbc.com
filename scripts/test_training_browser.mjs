@@ -27,7 +27,7 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:'+server.address().port);
  await page.getByRole('button',{name:'Start / Resume Training'}).click();
- assert.equal(await page.getByRole('option').count(),3);
+ assert.equal(await page.getByRole('option').count(),2);
  await page.getByRole('button',{name:'Open practice screen'}).click();assert.equal(await page.evaluate(()=>window.opened),true);
  await page.getByRole('button',{name:'Show hint'}).click();
  await page.getByRole('region',{name:'Training hint'}).waitFor();

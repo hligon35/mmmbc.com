@@ -44,4 +44,6 @@ These are separate practice copies in a shared sandbox, not an authorization bou
 
 UI smoke test: `node scripts/test_training_browser.mjs` requires an installed Playwright Chromium; optionally set `BROWSER_EXECUTABLE_PATH` to a working local Chromium. It uses synthetic API responses to check panel progression, feedback, pause/resume, reload, and mobile bounds. It is not a substitute for live preview verification. Browser execution was blocked in the implementation environment because no working Chromium was available and the download was denied.
 
-The panel follows successful workspace navigation, including while minimized. Opening on Facility Rentals selects its rental lesson. A rental lesson stays active during its related Calendar visit. Module pages without a starter lesson show an explanation and a lesson picker; choosing a different lesson navigates to its module. Minimize is an accessible icon-only control at the top right.
+The panel follows workspace navigation immediately, including while minimized. Opening on Facility Rentals selects its rental lesson. A rental lesson stays active during its related Calendar visit. The dropdown lists only lessons for the active page. Module pages without a starter lesson show an explanation; navigate to another module to see its lessons. Minimize is an accessible icon-only control at the top right.
+
+The wizard is mounted directly on the document body with a high stacking order. Opening it no longer reserves space in or changes the width of the admin canvas.
