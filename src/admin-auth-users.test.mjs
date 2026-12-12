@@ -87,10 +87,21 @@ async function json(response) {
   return response.json();
 }
 
-test('RBAC preserves directory access and removes all financial permissions', () => {
+test('RBAC scopes the restored finance workflow by role and preserves directory access', () => {
   assert.equal(roleHasPermission('administrator', PERMISSIONS.USERS_MANAGE), true);
   assert.equal(roleHasPermission('website_editor', PERMISSIONS.USERS_MANAGE), false);
-  for(const role of ['administrator','website_editor','treasurer','finance_entry','auditor']) assert.equal(permissionsForRole(role).some(p=>p.startsWith('finance.')),false);
+  const financePermissions={
+    administrator:['finance.view','finance.record','finance.edit_void','finance.export','finance.manage_lists'],
+    website_editor:[],
+    treasurer:['finance.view','finance.record','finance.edit_void','finance.export','finance.manage_lists'],
+    finance_entry:['finance.view','finance.record'],
+    auditor:[]
+  };
+  for(const [role,expected] of Object.entries(financePermissions)) {
+    assert.deepEqual(new Set(permissionsForRole(role).filter(p=>p.startsWith('finance.'))),new Set(expected),role);
+    assert.equal(roleHasPermission(role,PERMISSIONS.GIVING_SYNC),['administrator','treasurer'].includes(role),role);
+  }
+  assert.deepEqual(permissionsForRole('auditor'),['support.send']);
   assert.equal(roleHasPermission('treasurer',PERMISSIONS.DIRECTORY_MANAGE),true);
   assert.equal(roleHasPermission('finance_entry',PERMISSIONS.DIRECTORY_MANAGE),true);
   assert.equal(roleHasPermission('auditor',PERMISSIONS.DIRECTORY_MANAGE),false);
@@ -149,7 +160,8 @@ test('/api/me returns stored fields, permissions and capabilities and throttles 
   assert.equal(state.user.status, 'active');
   assert.equal(state.user.developer, true);
   assert.equal(state.permissions.includes(PERMISSIONS.USERS_MANAGE), true);
-  assert.equal(state.capabilities.permissions['finance.view'], undefined);
+  assert.equal(state.capabilities.permissions['finance.view'], true);
+  assert.deepEqual(state.capabilities.permissions,Object.fromEntries(state.permissions.map(permission=>[permission,true])));
 
   const firstLogin = DB.database.prepare('SELECT last_login_at FROM admin_users WHERE id = ?').get('admin-1').last_login_at;
   assert.ok(firstLogin);

@@ -154,9 +154,17 @@ test('deep links resolve modules and legacy routes without resurrecting retired 
   assert.equal(modules.some(m=>m.id==='giving'),false);
   assert.equal(resolveRoute('/admin','#submissions').module,'mail');
 });
-test('unauthenticated shell deep links redirect to Access and never return admin HTML',async()=>{
-  const response=await worker.fetch(new Request('https://church.example/admin/mail/thread/contact%3Aone'),{},{});
-  assert.equal(response.status,302);assert.match(response.headers.get('location'),/cdn-cgi\/access\/login/);assert.equal(await response.text(),'');
+test('unauthenticated shell deep links fail closed without manufacturing an Access redirect or returning admin HTML',async()=>{
+  let assetFetches=0;const env={ASSETS:{fetch:async()=>{assetFetches++;return new Response('<html>Private admin</html>');}}};
+  for(const method of ['GET','HEAD'])for(const path of ['/admin/','/admin/mail/thread/contact%3Aone','/admin/rentals/record/rent-a']) {
+    const response=await worker.fetch(new Request('https://church.example'+path,{method}),env,{});
+    assert.equal(response.status,401,path);
+    assert.equal(response.headers.get('Location'),null,path);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    if(method==='GET')assert.equal((await response.json()).error.code,'AUTH_REQUIRED');
+    else assert.doesNotMatch(await response.text(),/Private admin|<html/i);
+  }
+  assert.equal(assetFetches,0,'Private admin assets must not be fetched before authentication.');
 });
 
 test('public site routes are not treated as admin shell routes',async()=>{

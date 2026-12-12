@@ -26,7 +26,7 @@ function captureEmails(t, fail = () => false) {
   return messages;
 }
 function submit(path, body, env) {
-  return worker.fetch(new Request('https://mmmbc.com/api/public/' + path, { method: 'POST',
+  return worker.fetch(new Request(new URL('/api/public/' + path,env.PUBLIC_SITE_URL || 'https://mmmbc.com'), { method: 'POST',
     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env, {});
 }
 const contact = { firstName: 'Ada', lastName: 'Church', email: 'visitor@example.com', message: 'A private pastoral question.' };
@@ -172,8 +172,13 @@ test('templates escape visitor content and do not turn requested facilities into
 test('preview, invalid, and suppressed newsletter submissions send no confirmation', async t => {
   const env = environment();
   const emails = captureEmails(t);
-  assert.equal((await submit('newsletter/subscribe', { firstName: 'Ada', lastName: 'Church', email: 'demo@example.com' },
-    { ...env, ENVIRONMENT: 'preview', DEMO_MODE: 'true' })).status, 200);
+  const previewOrigin='https://mmmbc-preview.hligon.workers.dev';
+  const preview={...env,ENVIRONMENT:'preview',DEMO_MODE:'true',CANONICAL_HOST:new URL(previewOrigin).hostname,PUBLIC_SITE_URL:previewOrigin};
+  const signup={firstName:'Ada',lastName:'Church',email:'demo@example.com'};
+  assert.equal((await submit('newsletter/subscribe',signup,{...preview,PUBLIC_SITE_URL:'https://mmmbc.com'})).status,503);
+  assert.equal((await submit('newsletter/subscribe',signup,preview)).status,200);
+  assert.equal(env.DB.sqlite.prepare('SELECT status FROM subscribers WHERE email=?').get(signup.email).status,'active');
+  assert.equal(env.DB.sqlite.prepare('SELECT status FROM newsletter_subscribers WHERE email=?').get(signup.email).status,'active');
   assert.equal((await submit('contact-message', { ...contact, email: 'invalid' }, env)).status, 400);
   env.DB.sqlite.prepare("INSERT INTO newsletter_suppressions(email,reason,created_at) VALUES('suppressed@example.com','unsubscribed','2026-10-11')").run();
   assert.equal((await submit('newsletter/subscribe', { firstName: 'Ada', lastName: 'Church', email: 'suppressed@example.com' }, env)).status, 409);

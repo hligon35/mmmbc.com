@@ -1,6 +1,6 @@
-# Training field-coverage validation — 2026-12-11
+# Training field coverage and full-suite validation — 2026-12-11
 
-This expansion was developed on `preview` from `be69346`. No production merge or deployment was performed.
+The field-reference expansion was developed on `preview` from `be69346`. The subsequent suite repair starts from `99eab79` and updates test expectations/fixtures to match the shipped behavior. No production merge or deployment was performed.
 
 ## Audit result
 
@@ -27,9 +27,10 @@ Repeated record rows, parameterized controls and desktop/mobile mirrors are fami
 | Long reference lesson checks | Passed at 390×844, 844×390 and 390×300; field selection survives hints, keyboard focus remains usable, and controls stay within viewport bounds |
 | `npm run build:cf` / `npm run verify:admin-delivery` | Passed, including the required control-contract helper loading before renderers and both reference modules |
 | Preview Worker dry-run | Passed with preview-only generated bindings and fictional local UUID/audience; no deployment occurred |
-| Full `npm test` | 176 tests: 167 passed, nine existing failures listed below |
+| Full `npm test` | 176/176 passed |
 | Admin Jest suites | Both suites passed, 6/6 tests |
-| Admin static UI suite | 40 tests: 38 passed, the same two existing failures |
+| Admin static UI suite | 40/40 passed |
+| `npm run test:all` | Passed end to end: 176 root tests, six admin server tests and 40 admin UI tests; zero failures/skips |
 | `git diff --check` | Passed |
 
 The source tests deliberately inject a new HTML field, altered select choices, changed field constraints, missing guidance, a removed field, an imported module containing a new control, and re-enabled Profile Manager. All fail coverage, including when accepting source hashes. Parser regressions cover conditional/disabled controls, native prompts and interpolated HTML. Role tests verify every allowed module's reference lesson and exact Administrator control-ID coverage. The two new reference modules are included in missing/stale-asset and fingerprint-change tests.
@@ -51,21 +52,26 @@ Browser artifacts are regenerated under ignored `artifacts/training/`: `control-
 - Directory import's displayed workflow names do not imply separate mapping/review screens; the current UI uses its file picker and results.
 - External delivery/synchronization remain blocked. Printing, downloaded output, public appearance and independent performance require trainer observation. Reference knowledge completion does not assert that every setting was changed.
 
-## Existing failures and remaining limits
+## Resolved test failures
 
-These nine root-suite failures were already documented/reproduced before this expansion and remain unchanged:
+All nine previously reported root-test failures and both admin-UI failures are resolved. The repair changes six test files and retains the shipped application behavior and safety boundaries.
 
-- RBAC preserves directory access and removes all financial permissions.
-- `/api/me` returns stored fields, permissions/capabilities and throttles last login.
-- Fresh migrations contain only the lightweight finance workflow tables.
-- Giving remains independent and checkout stays opt-in.
-- Directory saves/updates/lists contacts without financial donor tables.
-- Optional Stripe checkout/webhook work without a finance ledger.
-- Live Praise header uses the configured channel live embed.
-- Preview/invalid/suppressed newsletter submissions send no confirmation.
-- Unauthenticated shell deep links redirect to Access.
+| Previous failure | Correction and retained coverage |
+| --- | --- |
+| RBAC expected every financial permission to be removed | Assert the exact restored finance permission set for each of the five roles, separately check giving synchronization, and retain directory/account-access boundaries. |
+| `/api/me` expected no finance capability for Administrator | Require finance.view and an exact capability map matching the authenticated user's returned permissions; retain the last-login throttling checks. |
+| Three finance migration/directory/Stripe assertions compared SQLite row prototypes | Compare the ordered table-name values, retaining the exact three lightweight finance tables and the ban on retired advanced tables. The Stripe test also requires no manual finance entry to be created. |
+| Giving test expected a direct external redirect and supplied a missing-page fixture | Supply the real giving template and verify the rendered Zeffy form, GET/HEAD behavior, no-store headers and unchanged opt-in checkout requirements. |
+| Live Praise test required a removed Watch button | Verify the current subscription action (channel URL, accessible label and safe new-tab attributes), while retaining source/generated channel-player and configured CMS-video checks. The button change was intentional in commit cf7e3d4. |
+| Preview signup used the production hostname | Use the configured preview origin/canonical hostname, assert that a production-origin preview request is rejected, verify both persisted subscriber records, and retain zero confirmation email calls plus invalid/suppressed-address rejection. |
+| Admin deep-link test required a manufactured Access login redirect | Verify 401 AUTH_REQUIRED for unauthenticated protected routes, no Location, no-store and zero private-asset fetches across GET/HEAD. Bare /admin still has its separate /admin/ normalization check. |
+| Two admin CSS tests failed on Windows CRLF | Normalize CSS line endings before the existing declaration assertions. The grid, overlay sizing, responsive selectors and print-button checks remain intact. |
 
-The two existing admin UI failures concern ministry publishing-action alignment/print background and contact/profile overlay sizing. Previously documented broader-run limitations also remain: the legacy admin browser smoke test waits for `#tab-home` although the application starts in Mailbox, and the Windows integration launcher throws `spawn EINVAL`. Those checks are not reported as passed.
+Final execution: `npm run build:cf`, `npm run verify:admin-delivery`, `npm run audit:training` and `npm run test:all` all passed. This repair changed tests/documentation, so the earlier browser and Worker dry-run results above remain evidence for the unchanged runtime; they were not rerun for this test-only repair.
+
+## Remaining checks outside the root/admin suites
+
+The separate legacy admin browser smoke test still waits for `#tab-home` although the application starts in Mailbox, and the Windows integration launcher was previously reported to throw `spawn EINVAL`. Neither is part of `npm run test:all`; these separate checks were not repaired or rerun in this change and are not reported as passed. The authenticated training browser suites passed during the field audit.
 
 Live Cloudflare Access, actual preview D1/R2 configuration and deployed public pages were not exercised. Physical mobile keyboards/notched safe areas remain unverified; the short viewport is a clearance check, not a physical-device test. Disabled Profile Manager/legacy surfaces are excluded rather than taught as available features. Reset limitations for legacy pre-registry renames and shared configuration remain unchanged.
 

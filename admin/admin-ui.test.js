@@ -25,7 +25,10 @@ function expect(actual) {
   };
 }
 
-const staticCss = fs.readFileSync(path.join(__dirname, '..', 'static-style.css'), 'utf8');
+// Git may check CSS out with CRLF on Windows. Keep the declaration checks
+// identical across platforms without changing the delivered styles.
+const readCss=(...segments)=>fs.readFileSync(path.join(__dirname,...segments),'utf8').replace(/\r\n?/g,'\n');
+const staticCss = readCss('..','static-style.css');
 
 describe('Admin layout delivery', () => {
   const indexHtml = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
@@ -54,7 +57,7 @@ describe('Admin accessibility redesign guards', () => {
   const indexHtml = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
   const cloudflareIndexHtml = fs.readFileSync(path.join(__dirname, '..', 'cf_site', 'admin', 'index.html'), 'utf8');
   const adminJs = fs.readFileSync(path.join(__dirname, 'public', 'admin.js'), 'utf8');
-  const adminCss = fs.readFileSync(path.join(__dirname, 'public', 'admin-style.css'), 'utf8');
+  const adminCss = readCss('public','admin-style.css');
   const overrideJs = fs.readFileSync(path.join(__dirname, 'public', 'admin-structure-overrides.js'), 'utf8');
   const workerJs = fs.readFileSync(path.join(__dirname, '..', 'src', 'worker.js'), 'utf8');
   const adminAuthJs = fs.readFileSync(path.join(__dirname, '..', 'src', 'admin-auth.js'), 'utf8');
@@ -260,7 +263,7 @@ describe('Admin accessibility redesign guards', () => {
 describe('Users and roles settings', () => {
   const indexHtml = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
   const adminJs = fs.readFileSync(path.join(__dirname, 'public', 'admin.js'), 'utf8');
-  const adminCss = fs.readFileSync(path.join(__dirname, 'public', 'admin-style.css'), 'utf8');
+  const adminCss = readCss('public','admin-style.css');
 
   test('Settings navigation and administrator list expose the required structure', () => {
     expect(indexHtml).toContain('id="tabBtn-settings"');
@@ -326,7 +329,7 @@ describe('Users and roles settings', () => {
 describe('Event printing and responsive layout', () => {
   const indexHtml = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
   const adminJs = fs.readFileSync(path.join(__dirname, 'public', 'admin.js'), 'utf8');
-  const adminCss = fs.readFileSync(path.join(__dirname, 'public', 'admin-style.css'), 'utf8');
+  const adminCss = readCss('public','admin-style.css');
   const serverJs = fs.readFileSync(path.join(__dirname, 'server.js'), 'utf8');
 
   test('Event printing moved out of Finances and into the Events tab', () => {
@@ -367,7 +370,7 @@ describe('Profile page editor', () => {
   const adminJs = fs.readFileSync(path.join(__dirname, 'public', 'admin-ministry-profiles.js'), 'utf8');
   const sharedAdminJs = fs.readFileSync(path.join(__dirname, 'public', 'admin.js'), 'utf8');
   const directoryJs = fs.readFileSync(path.join(__dirname, 'public', 'admin-directory.js'), 'utf8');
-  const adminCss = fs.readFileSync(path.join(__dirname, 'public', 'admin-style.css'), 'utf8');
+  const adminCss = readCss('public','admin-style.css');
 
   test('page chips cover all leadership and staff profile pages', () => {
     expect(indexHtml).toContain('id="ministriesProfilePageChips"');
@@ -436,7 +439,7 @@ describe('Admin boot resilience', () => {
 
 
 describe('Contact and profile editor overlay sizing', () => {
-  const adminCss = fs.readFileSync(path.join(__dirname, 'public', 'admin-style.css'), 'utf8');
+  const adminCss = readCss('public','admin-style.css');
 
   test('widens contact and profile editor overlays without breaking mobile layouts', () => {
     expect(adminCss).toContain('#directoryContactDialog{');

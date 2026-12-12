@@ -8,9 +8,12 @@ import {publicRoleDefinitions} from './admin-rbac.js';
 import {ZEFFY_DONATION_URL} from './worker-giving-pages.js';
 import {buildData,buildAdminSql} from '../scripts/seed_demo_data.mjs';
 
+const financeTables=env=>env.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'finance_%' ORDER BY name").all().map(row=>row.name);
+const lightweightTables=['finance_entries','finance_entry_state','finance_meta'];
+
 test('fresh migrations contain only the lightweight finance workflow tables',()=>{
   const env=workspaceEnv();
-  assert.deepEqual(env.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'finance_%' ORDER BY name").all(),[{name:'finance_entries'},{name:'finance_entry_state'},{name:'finance_meta'}]);
+  assert.deepEqual(financeTables(env),lightweightTables);
   const sql=buildAdminSql(buildData({count:10,asOf:'2026-10-04T12:00:00Z'}));
   assert.doesNotMatch(sql,/finance_(?:funds|donors|collection|scan|housing|board|operations)/);
   assert.match(sql,/directory_contacts/);
@@ -37,10 +40,20 @@ test('retired advanced finance URLs and assets stay removed',async()=>{
   assert.doesNotMatch(fs.readFileSync('admin/public/index.html','utf8'),/tab-finances|\/admin\/finance_.*\.js/);
 });
 test('Giving remains independent and checkout stays opt-in',async()=>{
-  const env=workspaceEnv();env.ASSETS={fetch:async()=>new Response('Missing',{status:404})};
+  const env=workspaceEnv(),template=fs.readFileSync(new URL('../Pages/giving.html',import.meta.url),'utf8');
+  env.ASSETS={fetch:async request=>{
+    assert.equal(new URL(request.url).pathname,'/Pages/giving.html');
+    return new Response(template,{headers:{'Content-Type':'text/html'}});
+  }};
   for(const method of ['GET','HEAD']) {
     const response=await worker.fetch(new Request('https://localhost/give',{method}),env,{});
-    assert.equal(response.status,302);assert.equal(response.headers.get('Location'),ZEFFY_DONATION_URL);
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('Content-Type'),'text/html; charset=utf-8');
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    assert.equal(response.headers.get('Location'),null);
+    const html=await response.text();
+    if(method==='HEAD')assert.equal(html,'');
+    else {assert.ok(html.includes(ZEFFY_DONATION_URL));assert.ok(html.includes('data-zeffy-embed'));assert.ok(!html.includes('<!-- ZEFFY_CHECKOUT -->'));}
   }
   const checkout=await worker.fetch(new Request('https://localhost/api/giving/checkout',{method:'POST'}),env,{});
   assert.equal(checkout.status,404);
@@ -59,10 +72,10 @@ test('directory saves, updates, and lists contacts without financial donor table
   assert.equal((await call('/api/directory/contacts/'+id,'PUT',{...body,firstName:'Adaline'})).status,200);
   const list=await call('/api/directory/contacts','GET');assert.equal(list.status,200);
   assert.match(JSON.stringify(await list.json()),/Adaline/);
-  assert.deepEqual(env.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'finance_%' ORDER BY name").all(),[{name:'finance_entries'},{name:'finance_entry_state'},{name:'finance_meta'}]);
+  assert.deepEqual(financeTables(env),lightweightTables);
 });
 
-test('optional Stripe checkout and signed webhook work without a finance ledger',async()=>{
+test('optional Stripe checkout and signed webhook stay separate from the manual finance ledger',async()=>{
   const env=workspaceEnv();Object.assign(env,{GIVING_PROVIDER:'stripe',STRIPE_SECRET_KEY:'mock',STRIPE_CONNECTED_ACCOUNT_ID:'acct_mock',STRIPE_WEBHOOK_SECRET:'mock_webhook'});
   const originalFetch=globalThis.fetch;
   globalThis.fetch=async(url,init)=>{
@@ -82,6 +95,7 @@ test('optional Stripe checkout and signed webhook work without a finance ledger'
   const webhook=()=>new Request('https://localhost/api/stripe/webhook',{method:'POST',headers:{'Stripe-Signature':`t=${timestamp},v1=${signature}`},body});
   assert.equal((await worker.fetch(webhook(),env,{})).status,200);
   assert.equal((await(await worker.fetch(webhook(),env,{})).json()).duplicate,true);
+  assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM finance_entries').get().n,0);
   assert.equal(env.DB.sqlite.prepare("SELECT payment_status FROM giving_donations WHERE stripe_checkout_session_id='cs_mock'").get().payment_status,'paid');
-  assert.deepEqual(env.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'finance_%' ORDER BY name").all(),[{name:'finance_entries'},{name:'finance_entry_state'},{name:'finance_meta'}]);
+  assert.deepEqual(financeTables(env),lightweightTables);
 });
