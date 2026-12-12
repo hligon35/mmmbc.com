@@ -1,6 +1,8 @@
+import {trainingPrefix} from './training-navigation.mjs';
+import {trainingTargets} from './training-targets.mjs';
 import {configurationLessons} from './training-curriculum.mjs';
 export function trainingLessons(session, permissions) {
-  const prefix='TRAINING '+session.id.slice(0,8), id='train-'+session.id;
+  const prefix=trainingPrefix(session), id='train-'+session.id;
   const lessons = [
     {id:'mail',module:'mail',key:'contact:'+id+'-inquiry',permission:'submissions.manage',title:'Organize a message',workbook:3,
       steps:[
@@ -57,7 +59,7 @@ export function trainingLessons(session, permissions) {
       'Return through Menu → Facility Rentals and reopen your assigned request. Open practice screen also returns you to it.',
       'Choose Decline in the rental decision controls. Do not choose Approve for this overlapping request.',
       'Reopen the request to verify its declined status, then choose Check My Work. No reply email is required.'
-    ], target:'The overlapping request is declined; the existing approved booking remains unchanged.'},
+    ], target:'Your request is declined and the baseline booking remains approved. Inspect its room, dates and times with your trainer.'},
     newsletter: {where:'Menu → Newsletter → Step 2: Write Newsletter → View Records', how:[
       'Select Open practice screen. Under Step 2: Write Newsletter, find Subject line.',
       'Copy the exact subject from this task into Subject line, including your unique TRAINING prefix.',
@@ -75,7 +77,7 @@ export function trainingLessons(session, permissions) {
       'Use Filter Album to find your album if needed. Open the uploaded thumbnail to inspect the image, then choose Check My Work.'
     ], target:'The image exists in storage and its gallery record has the assigned album and caption.'}
   };
-  return lessons.map(lesson=>({...lesson,guides:lesson.guides||lesson.steps.map(step=>guides[step[3]]),requires:({'finance-edit':['finance-income'],'finance-void':['finance-edit'],'access-restore':['access-change']})[lesson.id]||[]}));
+  return lessons.map(lesson=>({...lesson,targets:trainingTargets(lesson),guides:lesson.guides||lesson.steps.map(step=>guides[step[3]]),requires:({'finance-edit':['finance-income'],'finance-void':['finance-edit'],'access-restore':['access-change'],'calendar-edit':['calendar-create'],'directory-fields':['directory'],'directory-group':['directory'],'directory-list':['directory'],'content-management':['announcement-create','bulletin-create']})[lesson.id]||[]}));
 }
 export function progressAfterCheck(progress, lesson, result) {
   if(!result.ok)return progress;
@@ -83,15 +85,4 @@ export function progressAfterCheck(progress, lesson, result) {
   return {...progress,[lesson.id]:Math.min(current+1,lesson.steps.length)};
 }
 
-export function lessonsForModule(lessons,module,currentId='') {
- const current=lessons.find(l=>l.id===currentId);
- if(module==='calendar' && current?.module==='rentals')return [current];
- return lessons.filter(l=>l.module===module);
-}
-// Keep a rental lesson active while its task opens the related calendar.
-export function lessonForModule(lessons,progress,module,currentId='') {
- const current=lessons.find(l=>l.id===currentId);
- if(module==='calendar' && current?.module==='rentals')return current;
- const matches=lessonsForModule(lessons,module,currentId);
- return matches.find(l=>l.id===currentId)||matches.find(l=>(progress[l.id]||0)<l.steps.length)||matches[0]||null;
-}
+export {lessonForModule,lessonsForModule} from './training-navigation.mjs';

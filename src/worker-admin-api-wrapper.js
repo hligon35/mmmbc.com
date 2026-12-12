@@ -1,4 +1,5 @@
-import {handleTrainingRequest} from './worker-training.js';
+import {captureTrainingRecords,acquireTrainingMutation,releaseTrainingMutation} from './training-reset.js';
+import {trainingEnabled,handleTrainingRequest} from './worker-training.js';
 import {previewResponse,previewHeaders} from './preview-safety.js';
 import { handleMediaImport } from './worker-media-import.js';
 import { canonicalAdminRedirect } from './worker-host-routing.js';
@@ -845,7 +846,7 @@ const applicationWorker = {
         const response = await env.ASSETS.fetch(new Request(new URL('/admin/build-info.json', url.origin)));
         if (response.ok) {
           const manifest = await response.json();
-          if (manifest.layout === 'tabbed' && /^[a-f0-9]{64}$/.test(manifest.fingerprint)) {
+          if (manifest.layout === 'mailbox-workspace' && /^[a-f0-9]{64}$/.test(manifest.fingerprint)) {
             adminBuild = { layout: manifest.layout, fingerprint: manifest.fingerprint };
           }
         }
@@ -1555,8 +1556,23 @@ export default {
       if(mutationDenied(request)) return securityHeaders(json({error:'Requests must come from this website.'},403),path);
       const max=request.headers.get('content-type')?.includes('multipart/form-data') ? 20*1024*1024 : 1024*1024;
       if(!await checkBodySize(request,max)) return securityHeaders(json({error:'Request is too large.'},413),path);
-      return previewHeaders(securityHeaders(await applicationWorker.fetch(request,env,ctx),path),env);
+      let trainingSession,trainingLease;
+      try {
+      if(trainingEnabled(request,env) && path.startsWith('/api/') && !path.startsWith('/api/public/') && !path.startsWith('/api/admin/training') && !['GET','HEAD','OPTIONS'].includes(request.method)){
+        const {user}=await authenticateAdminRequest(request,env,env.__ACCESS_JWKS?{jwks:env.__ACCESS_JWKS}:{});
+        trainingSession=await env.DB.prepare('SELECT * FROM training_sessions WHERE actor=?').bind(user.email.toLowerCase()).first();
+        if(trainingSession){
+          trainingLease=await acquireTrainingMutation(env,user.email.toLowerCase());
+          if(!trainingLease)return json({error:'Finish your training reset before editing practice records.'},409);
+          await captureTrainingRecords(env,trainingSession);
+        }
+      }
+      const response=await applicationWorker.fetch(request,env,ctx);
+      if(trainingSession)await captureTrainingRecords(env,trainingSession);
+      return previewHeaders(securityHeaders(response,path),env);
+      }finally{if(trainingLease)await releaseTrainingMutation(env,trainingLease);}
     } catch(error) {
+      if(error.name==='AdminAuthError')return authErrorResponse(error);
       console.error('Request failed',{path,name:error?.name||'Error'});
       return securityHeaders(json({error:'This service is temporarily unavailable. Please try again.'},503),path);
     }

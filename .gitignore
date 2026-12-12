@@ -40,3 +40,6 @@ scripts/gallery_variant_audit_latest.json
 
 # Generated preview configuration
 wrangler.preview.generated.json
+
+# Local training browser screenshots
+artifacts/training/

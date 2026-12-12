@@ -1,6 +1,7 @@
+import {trainingPrefix} from './training-navigation.mjs';
 // Additional configuration walkthroughs. Questions check understanding, not external delivery.
 export function configurationLessons(session) {
- const p='TRAINING '+session.id.slice(0,8);
+ const p=trainingPrefix(session);
  const result=[];
  const quiz=(title,where,how,question,options,answer,hint)=>({title,where,how,question,options,answer,hint});
  function add(id,module,permission,title,workbook,topics){
@@ -105,16 +106,16 @@ export function configurationLessons(session) {
  ]);
  practice('announcement-create','announcements','announcements.manage','Publish a practice announcement',8,'Announcements & Bulletins → Announcements',[
   'Open Announcements. Enter Title “'+p+' Welcome” and Message “Practice announcement”.',
-  'Inspect Expires in days and Never expires. Choose the assigned expiry and check Live Preview.',
+  'Inspect Expires in days and Never expires. Set Expires in days to “7”, leave Never expires unchecked, and check Live Preview.',
   'Choose Post Announcement. Open the corresponding public page on the preview hostname and inspect the result.',
   'Return to the admin and check your work before cleanup.'
- ],'Your uniquely titled announcement is stored with the practice message.','announcement-create');
+ ],'Exactly one uniquely titled announcement is stored with the practice message and a seven-day expiry.','announcement-create');
  practice('bulletin-create','announcements','announcements.manage','Upload a practice bulletin',8,'Announcements & Bulletins → Bulletins',[
-  'Select Bulletins. Enter Bulletin title “'+p+' Bulletin”. Choose a synthetic PDF or supported image no larger than 25 MB.',
-  'Set Show from and Show until with an end later than the start. Choose a window containing your practice session if immediate visibility is desired.',
+  'Select Bulletins. Enter Bulletin title “'+p+' Bulletin”. Choose a synthetic PDF or supported image no larger than 19 MB.',
+  'Set Show from and Show until with an end later than the start. Choose a window containing the current time.',
   'Inspect Create matching announcement and its optional title/message fields. Keep it unchecked for this first upload.',
   'Choose Upload Bulletin, inspect the saved record and preview display, then check your work.'
- ],'Your titled bulletin has a valid display window and an actual stored file.','bulletin-create');
+ ],'Exactly one titled bulletin has a currently active display window and an actual stored file. Public appearance requires trainer observation.','bulletin-create');
  add('content-management','announcements','announcements.manage','Expiration, matching announcements, and cleanup',8,[
   quiz('Manage content after publication','Announcements & Bulletins → existing practice records',[
    'Inspect the saved announcement’s expiry and available correction/removal controls. Work only on your unique TRAINING records.',

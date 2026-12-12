@@ -78,3 +78,27 @@ After setup, push another commit to preview or dispatch the workflow on preview.
 Open the training URL and verify real Access login, approved roles, and the admin build fingerprint. Confirm sample data persists only in preview and gallery uploads go to preview R2. Outbound email, payments, Zeffy synchronization and scheduled processing are disabled; a successful real email-delivery exercise is not available here. Training responses have no-index headers.
 
 Review changes on preview, then open a PR from preview to master for production release. Production continues targeting mmmbc. Repository changes do not create Cloudflare resources, configure Access, activate users, or set GitHub secrets automatically.
+
+## Wizard stability and participant replay update
+
+Apply `0022_training_replay.sql` together with all prior migrations before testing the updated wizard. Existing progress and assigned practice names are retained; new sessions use full-UUID names. The usual preview deployment script applies these migrations automatically. Never apply preview setup against production `mmdb`.
+
+Local checks:
+
+```powershell
+npm ci
+npm --prefix admin ci
+npm run test:training
+npm run test:training:browser
+npm run verify:admin-delivery
+```
+
+For a preview dry-run, first generate `wrangler.preview.generated.json` with the same `previewConfig` helper used by `scripts/deploy_preview.mjs`, then run:
+
+```powershell
+npx wrangler deploy --dry-run --config wrangler.preview.generated.json
+```
+
+The implementation validation used a deliberately fictional database UUID and audience for that local dry-run. Those values are not deployment credentials. Generate a new config using the actual preview settings by running `npm run deploy:preview` as documented above. Do not reuse the local dry-run config for a real deployment.
+
+See [interactive training](interactive-training.md) for request recovery, prerequisites, replay scope and registry limitations, and [validation results](training-validation.md) for checks completed locally.

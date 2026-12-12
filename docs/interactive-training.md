@@ -1,59 +1,87 @@
 # Interactive preview training
 
-The preview admin offers **Start / Resume Training** in a compact persistent panel. Prepare practice records once, select a lesson, open its normal admin screen, follow the task, and select **Check My Work**. Failed checks provide corrective feedback; hints explain the control. Correct the record and select **Try Again / Check My Work**. Minimize training collapses the wizard to a small Reopen training button without changing the selected lesson, step, feedback, or saved progress. Reopen training restores the panel; users can continue operating the admin while it is minimized. Reload saved progress synchronizes another tab.
+The wizard is available only at `https://mmmbc-preview.hligon.workers.dev/admin` with the preview feature flag and normal authenticated, active-account access. Roles determine available lessons. Existing session names, lesson IDs and saved completion are preserved. New sessions use a full UUID in their fictional record names to avoid prefix collisions.
 
-## Initial lessons
+## Using the wizard
 
-| Lesson | Required permission | Workbook section | Verification |
-| --- | --- | --- | --- |
-| Organize a message | submissions.manage | 3 | Saved star, then archive, then restore in sequence |
-| Save a reply draft | submissions.manage | 3 | Actor-owned saved draft, expected recipient and text |
-| Correct a contact | directory.manage | 6 | Session contact's preferred name |
-| Review a rental conflict | submissions.manage | 4 | Assigned conflicting rental is declined |
-| Prepare a newsletter draft | newsletter.manage | 7 | Session subject, draft status and practice text |
-| Upload a gallery photo | photos.manage | 9 | Session album/caption plus actual R2 object |
+Open **Start / Resume Training**, prepare your personal fictional records, and choose a lesson for the current page. The lesson follows workspace navigation, including while minimized; a rental lesson remains selected during its related Calendar visit. The lesson dropdown remains restricted to the active module.
 
-The expanded curriculum contains 32 lessons (40 steps) for Administrator, covering all 11 visible navigation modules. Each role receives the subset allowed by its permissions. Existing lesson IDs/progress remain valid.
+**How to do it** presents one instruction at a time with Previous/Next controls. Expand **Complete directions** to find the full assigned task, exact example values and numbered directions. Control names are bold, quoted examples use a distinct style, and punctuation is retained. Hints appear above **What you should see**. Knowledge checks use stacked radio choices.
 
-Additional coverage includes mailbox filters/delivery, rental decisions, calendar navigation/event creation/editing, full directory fields/consent/groups/lists/import/export, newsletter sections/schedules/records, announcements/bulletins/expiry, photo sorting/display/storage, finance entry/edit/void/lists/printing/export/Zeffy, operational reports, disposable account changes, and support/diagnostics.
+The header, lesson selector and action row remain mounted while instructions scroll independently. Hints, incorrect checks, feedback and saved-progress refreshes preserve answers and the current instruction area. Advancing or changing a lesson moves focus to its heading; minimize/reopen restores wizard focus. A minimized wizard retains its current lesson and answers. Reloading the page reloads saved completion; unsubmitted answers are local to the mounted wizard.
 
-Assessment has two explicit modes:
-- **Saved-state checks** validate practice records and storage. New checks cover events, announcement content, bulletin window plus R2 object, group/list membership, financial entry amounts/direction/corrections/void reasons, and disposable account roles/statuses.
-- **Knowledge checks** follow configuration walkthroughs, validate a selected answer server-side, and explain mistakes. They verify understanding, not every screen interaction, an actual downloaded file, an email delivery, or a completed external synchronization. Independent performance still requires trainer observation.
+Use the left/right arrow control to move the floating panel. The preference is stored on the device. Opening training does not resize the admin canvas. Move or minimize it when it covers an admin control. The layout accounts for safe areas and the visible viewport, and respects reduced motion. Header and action controls remain reachable on short screens; the action row can scroll vertically when needed.
 
-Returning users should select the icon labeled **Prepare additional practice records** once. This idempotently creates their fictional subscriber and disposable pending account without changing existing learner work. Use only the unique email and record names in the task. Never alter real trainee accounts.
+Every icon has an accessible name and descriptive tooltip on hover and keyboard focus. Expand **Action legend** for icon explanations on touch devices. The workbook icon stays inline with the action buttons. Icons are local SVGs and work without an external icon font.
 
-Finance corrections require completing the sample income lesson first; voiding requires the correction lesson. Restoring a disposable account requires the change lesson. Complete saved-state checks before cleanup lessons, so deleting a practice record does not prevent verification.
+**Open practice screen** navigates to the assigned module/record and highlights an explicitly identified visible control. No heading fallback is used. If a field is behind a tab, disclosure or dialog, the wizard explains how to reach it. Open that control yourself; training does not submit forms or make exercise decisions for you. Normal modal dialogs retain their own focus handling.
 
-## Deploy
+## Lessons and assessment
 
-Use branch `preview` with the existing `MMMBC_PREVIEW_DATABASE_ID` and `MMMBC_PREVIEW_ACCESS_AUD` settings, then run `npm run deploy:preview`. The deployment script applies migration `0021_training_sessions.sql` to preview and deploys the generated preview config. That config sets `TRAINING_ENABLED=true`. No production deployment is needed.
+The curriculum covers all visible modules with a permission-filtered subset for each role: mailbox, rentals, calendar, directory, newsletter, announcements/bulletins, photos, finance, reports, access management and support.
 
-The API requires all three: `ENVIRONMENT=preview`, `TRAINING_ENABLED=true`, and hostname `mmmbc-preview.hligon.workers.dev`. Requests still require normal Access authentication and an active administrator identity. The existing preview guards continue blocking payments, outbound email and scheduled jobs. Confirm the generated DB/SITE_DB bindings and R2 bucket are mmmbc-preview before deploying; hostname checks alone cannot inspect a binding's physical database identity.
+| Assessment | What completion establishes | What still requires trainer observation |
+| --- | --- | --- |
+| Saved-result verification | The designated stored fields and, where applicable, the actual R2 object meet the check | Reopening a record, visual appearance, independent performance |
+| Knowledge check | The selected answer is correct | Following every walkthrough action, printing, downloads, email delivery or external synchronization |
+| Trainer observation | The trainer directly observes the requested behavior | The wizard does not automatically record an observation as verified behavior |
 
-## Practice records
+Completed lessons offer **Review lesson**, Previous/Next review instructions and Exit review. Reviewing never changes saved completion or re-submits checks.
 
-Preparation creates a random session per authenticated email. IDs and names carry a unique training prefix. It seeds a fictional inquiry, a visitor, and two overlapping rentals in a session-specific practice room, including an approved baseline booking. Newsletter drafts and photo objects are created by the learner through the real UI. No production data is copied and no real account roles/statuses are changed.
+Dependent exercises show incomplete prerequisite lessons and offer navigation before the exercise begins. The server also rejects checks without the prerequisites, including prerequisites unavailable to the current role. Finance correction requires sample income; voiding requires correction. Account restoration requires the disposable-account change. Contact details/group/list exercises require contact correction; event cleanup requires event creation, and content cleanup requires both publication exercises.
 
-Preparation is idempotent: re-running repairs missing seed records without overwriting learner changes. Progress is saved per email in D1. Checks do not accept a client-selected record ID or client-provided pass flag. Optimistic concurrency rejects stale step submissions rather than losing progress across tabs.
+Saved checks include actor-owned reply drafts, contact preferred name, mailbox state, rental decision/baseline status, newsletter draft content, gallery metadata/storage, event dates/times, announcement expiry, bulletin timing/storage, memberships, finance amounts/status/reasons and disposable account role/status.
 
-These are separate practice copies in a shared sandbox, not an authorization boundary between learners: users can still view/edit records permitted by their ordinary role. Names identify whose records to leave alone. Do not use confidential data.
+- Event creation requires exactly one assigned event, a valid future date in the church's America/Chicago calendar, and time 10:00.
+- Announcements require exactly one assigned title, practice message and seven-day expiration; Never expires must remain unchecked.
+- Bulletins require exactly one assigned title, an actual stored file and a display window containing the current instant. Public-page appearance is explicitly reserved for trainer observation.
+- Financial entries must have exactly one assigned From / To value with the required direction, amount and status. Inspect existing records before retrying an uncertain save.
 
-## Limits and cleanup
+## Request behavior and recovery
 
-- Pause/resume is supported. Automated destructive reset/cleanup is deliberately not part of this release; **Try Again** rechecks corrected work and does not erase records.
-- Keep completed practice records until the trainer has reviewed them. A facilitator may restore designated fictional records through normal controls; do not reset the entire shared database.
-- New preparation does not preload images or create real identities. Supply an approved synthetic image for the photo exercise.
-- The newsletter exercise verifies a stored draft; it does not simulate or certify real delivery.
-- Technical API/storage failures show a separate error and never count as learner mistakes or successful completion.
-- If the panel is absent, verify training migration/deployment, hostname, flag, and signed-in account. The feature remains hidden when the capability request is unavailable; inspect the API response to troubleshoot.
+Reads have a 15-second timeout and are cancelled on navigation. Each response belongs to the requesting lesson/view generation; an earlier lesson's feedback cannot appear on a later lesson. If navigation interrupts initial loading, the current view reloads training.
+
+Mutations are not cancelled by navigation. A lost response or timeout never implies rollback. The wizard reloads saved progress, explains that the result may be uncertain, and asks the learner to inspect records before retrying. It never automatically replays a mutation. Preparation uses deterministic session IDs with INSERT OR IGNORE to repair missing fixtures without duplicating them or overwriting learner edits.
+
+Technical failures are separate from corrective learner feedback. An unavailable store shows **Training unavailable** with **Retry training**. Existing saved completion is retained. If the training module itself cannot load, the workspace shows a reload-to-retry notice without delaying admin startup.
+
+## Participant replay/reset
+
+**Replay / reset my practice** asks for confirmation. Close your practice dialogs/editors and wait for pending saves first. Reset clears that authenticated participant's progress and designated fictional records, reconstructs the original fixtures and returns the disposable account to its non-active baseline. It does not remove a real learner account, other participants' records or shared finance/category/display configuration.
+
+Migration `0022_training_replay.sql` adds a server-maintained record/file registry, progress revisions and short-lived mutation/reset leases. The registry is captured before and after authenticated preview mutations and during training reads/checks. It records only exact assigned exercise names or previously registered IDs, so later corrections, renames and voids stay in scope. A reset body can contain only the current session confirmation; arbitrary record IDs cannot expand scope. Already registered records cannot be reassigned between sessions.
+
+Reset removes registered events, announcements, bulletins, newsletter drafts, groups, lists, finance entries (including void state) and uploaded gallery rows. It removes associated fixture metadata and memberships, restores deterministic inquiry/rental/contact/subscriber fixtures, and resets the designated disposable identity only when its fixed ID/email still match. Audit history is preserved. R2 objects are removed only after cleanup and only if no gallery, bulletin or profile still references them.
+
+Cleanup across D1 and R2 is recoverable, not one cross-service transaction. On failure, progress/registry recovery information remains, editing is blocked for that participant, and reset can be retried. In-flight writes or a concurrent reset prevent reset from starting. Leases expire after ten minutes if a Worker terminates before releasing them; reload and retry after that interval. A progress revision prevents an old check response from advancing a newly reset session.
+
+Limits: a legacy practice record renamed before this registry was installed cannot be rediscovered safely and needs trainer review. A detected legacy prefix collision also needs trainer review. Records created with unassigned names, unrelated imports and shared configuration are outside automated cleanup. Learners retain their ordinary role permissions in this shared preview; practice naming/reset scope is not a general isolation boundary. Use fictional data only.
+
+## Delivery and deployment
+
+The workspace lazily imports the wizard after admin navigation. The browser imports small navigation, request and text helpers; it fetches role-specific content from the API and does not import the curriculum/answer-key modules. Training CSS is one component file loaded with the wizard. All training modules, CSS and browser dependencies are included in the admin delivery manifest. Training asset/content changes alter its fingerprint. Verification fails on missing or stale assets; build diagnostics report the mailbox-workspace fingerprint.
+
+Deploy only from branch `preview`, using the actual preview D1 UUID and preview Access audience:
+
+```powershell
+$env:MMMBC_PREVIEW_DATABASE_ID = "<actual mmmbc-preview database UUID>"
+$env:MMMBC_PREVIEW_ACCESS_AUD = "<preview Access application AUD>"
+npm run deploy:preview
+```
+
+This script builds, verifies admin delivery, applies all migrations including 0021 and 0022 to `mmmbc-preview`, then deploys Worker `mmmbc-preview` with the generated preview configuration. DB, SITE_DB and R2 remain preview resources. Real email, payments, external synchronization and scheduled processing remain blocked. Do not use plain `npm run deploy` for training.
 
 ## Validation
 
-`node --test src/training.test.mjs` checks full-migration SQLite fixture compatibility, per-learner state, role filtering, authentication rejection, failed/successful checks, stale-step handling, and actual-object validation. Build/admin delivery and Worker dry-run remain required.
+```powershell
+npm run test:training
+npm run test:training:browser
+npm test
+npm run test:admin
+npm run verify:admin-delivery
+npx wrangler deploy --dry-run --config wrangler.preview.generated.json
+```
 
-UI smoke test: `node scripts/test_training_browser.mjs` requires an installed Playwright Chromium; optionally set `BROWSER_EXECUTABLE_PATH` to a working local Chromium. It uses synthetic API responses to check panel progression, feedback, pause/resume, reload, and mobile bounds. It is not a substitute for live preview verification. Browser execution was blocked in the implementation environment because no working Chromium was available and the download was denied.
+The browser test uses installed Chrome by default; set `BROWSER_EXECUTABLE_PATH` for another Chromium executable. It runs the actual authenticated preview Worker against migrated, isolated SQLite/R2 fixtures and intercepts every browser request locally, including the preview hostname. It never contacts the live preview site. Tests cover retry, selected answers/focus/scroll, delayed responses, navigation, review, prerequisites, positioning persistence, a real contact dialog, reset confirmation, reduced motion and desktop/tablet/mobile/landscape/short viewport bounds. Screenshots are written to ignored `artifacts/training/`.
 
-The panel follows workspace navigation immediately, including while minimized. Opening on Facility Rentals selects its rental lesson. A rental lesson stays active during its related Calendar visit. The dropdown lists only lessons for the active page. Module pages without a starter lesson show an explanation; navigate to another module to see its lessons. Minimize is an accessible icon-only control at the top right.
-
-The wizard is mounted directly on the document body with a high stacking order. Opening it no longer reserves space in or changes the width of the admin canvas.
+See [training validation results](training-validation.md) for the verification results and outstanding live/device checks for this change.

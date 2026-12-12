@@ -2,7 +2,7 @@ import {el,button,api,heading,showError,statusLabel,download} from './shared.mjs
 export {financeRecorder} from './finance.mjs';
 
 export function calendar(ctx) {
-  const root=el('section',{class:'ws-module'}),body=el('div'),month=el('input',{type:'month','aria-label':'Schedule month',value:new Date().toISOString().slice(0,7)});
+  const root=el('section',{class:'ws-module'}),body=el('div'),month=el('input',{type:'month','data-training-target':'schedule-month','aria-label':'Schedule month',value:new Date().toISOString().slice(0,7)});
   let dateFilter='';
   async function load() {
     const from=month.value+'-01',last=new Date(Number(month.value.slice(0,4)),Number(month.value.slice(5)),0).getDate(),to=month.value+'-'+last;
@@ -27,12 +27,12 @@ export function calendar(ctx) {
     }catch(error){showError(body,error,load);}finally{body.setAttribute('aria-busy','false');}
   }
   month.addEventListener('change',load);
-  root.append(heading('Calendar / Schedule','Church events and requested rentals share one schedule. Times are local to the church in Paducah.',month,button('Refresh',load,{symbol:'refresh'}),ctx.permissions.includes('events.manage')?button('Manage church events',()=>ctx.legacyEvents(),{primary:true}):null),body);
+  root.append(heading('Calendar / Schedule','Church events and requested rentals share one schedule. Times are local to the church in Paducah.',month,button('Refresh',load,{symbol:'refresh'}),ctx.permissions.includes('events.manage')?button('Manage church events',()=>ctx.legacyEvents(),{primary:true,'data-training-target':'manage-events'}):null),body);
   return {root,open:async route=>{if(route.params?.date){month.value=route.params.date.slice(0,7);dateFilter=route.params.date;}await load();}};
 }
 
 export function reports(ctx) {
-  const root=el('section',{class:'ws-module'}),body=el('div'),range=el('select',{'aria-label':'Report date range'},...[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days']].map(([value,label])=>el('option',{value,text:label})));range.value='30';
+  const root=el('section',{class:'ws-module'}),body=el('div'),range=el('select',{'data-training-target':'report-range','aria-label':'Report date range'},...[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days']].map(([value,label])=>el('option',{value,text:label})));range.value='30';
   const from=el('input',{type:'date','aria-label':'From date'}),to=el('input',{type:'date','aria-label':'Through date'});
   function dates(){to.value=new Date().toISOString().slice(0,10);from.value=new Date(Date.now()-(Number(range.value)-1)*86400000).toISOString().slice(0,10);}dates();
   const query=()=>new URLSearchParams({from:from.value,to:to.value});

@@ -1,3 +1,5 @@
+import {trainingPrefix} from '../admin/public/workspace/training-navigation.mjs';
+import {captureTrainingRecords,resetTrainingSession,acquireTrainingMutation,releaseTrainingMutation} from './training-reset.js';
 import {authenticateAdminRequest,authErrorResponse} from './admin-auth.js';
 import {trainingLessons,progressAfterCheck} from '../admin/public/workspace/training-lessons.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
@@ -8,7 +10,7 @@ export function trainingEnabled(request,env) {
 const stamp=()=>new Date().toISOString();
 const readProgress=row=>{try{return JSON.parse(row.progress_json)||{};}catch{return {};}};
 export async function seedTrainingSession(env,actor,session) {
- const id='train-'+session.id,prefix='TRAINING '+session.id.slice(0,8),time=session.started_at;
+ const id='train-'+session.id,prefix=trainingPrefix(session),time=session.started_at;
  const date=new Date(Date.parse(time)+14*86400000).toISOString().slice(0,10);
  const site=[env.SITE_DB.prepare(`INSERT OR IGNORE INTO contact_messages(id,name,email,message,status,created_at,subject) VALUES(?,?,?,?,?,?,?)`)
   .bind(id+'-inquiry',prefix+' Avery Morgan','avery.morgan@example.com','Practice inquiry: please confirm the meeting time.','received',time,prefix+' inquiry')];
@@ -31,7 +33,7 @@ export async function seedTrainingSession(env,actor,session) {
 }
 // Only fixed, session-derived identifiers are checked. Request bodies cannot choose another learner's record.
 export async function checkTrainingStep(env,actor,session,check) {
- const id='train-'+session.id,prefix='TRAINING '+session.id.slice(0,8);
+ const id='train-'+session.id,prefix=trainingPrefix(session);
  if(['star','archive','restore'].includes(check)) {
   const row=await env.SITE_DB.prepare('SELECT * FROM mailbox_state WHERE item_key=?').bind('contact:'+id+'-inquiry').first();
   const ok=check==='star'?Boolean(row?.starred):check==='archive'?row?.folder==='archive':row?.folder==='inbox';
@@ -48,7 +50,8 @@ export async function checkTrainingStep(env,actor,session,check) {
  }
  if(check==='rental') {
   const row=await env.SITE_DB.prepare('SELECT status FROM rental_workflow WHERE rental_id=?').bind(id+'-rental').first();
-  const ok=row?.status==='declined';return {ok,message:ok?'The conflicting practice request is declined. Compare the dates and room again if you are unsure why.':'This request conflicts with the approved practice booking. Review View Schedule, then decline the assigned request.'};
+  const baseline=await env.SITE_DB.prepare('SELECT status FROM rental_workflow WHERE rental_id=?').bind(id+'-booked').first();
+  const ok=row?.status==='declined' && baseline?.status==='approved';return {ok,message:ok?'The conflicting practice request is declined. Compare the dates and room again if you are unsure why.':'This request conflicts with the approved practice booking. Review View Schedule, then decline the assigned request.'};
  }
  if(check==='newsletter') {
   const row=await env.DB.prepare("SELECT * FROM newsletter_records WHERE subject=? AND status='draft' ORDER BY updated_at DESC LIMIT 1").bind(prefix+' Weekly Update').first();
@@ -60,17 +63,20 @@ export async function checkTrainingStep(env,actor,session,check) {
  }
 
  if(check==='event-create') {
-  const row=await env.DB.prepare('SELECT event_date,event_time FROM events WHERE title=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Planning Meeting').first();
-  const ok=Boolean(row?.event_date && /^10:00(?::00)?$/.test(row.event_time));return {ok,message:ok?'Your event is stored with its date and time. Inspect the correct calendar month.':'Create the event with the exact assigned title, date, and time, then save.'};
+  const rows=(await env.DB.prepare('SELECT event_date,event_time FROM events WHERE title=? ORDER BY created_at DESC LIMIT 2').bind(prefix+' Planning Meeting').all()).results;
+  const row=rows.length===1?rows[0]:null;
+  const ok=Boolean(row && /^\d{4}-\d{2}-\d{2}$/.test(row.event_date) && Number.isFinite(Date.parse(row.event_date)) && new Date(row.event_date).toISOString().slice(0,10)===row.event_date && row.event_date>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()) && /^10:00(?::00)?$/.test(row.event_time));return {ok,message:ok?'Exactly one assigned event is saved on a future church-local date at 10:00. Calendar appearance requires visual inspection.':'Create the event with the exact assigned title, date, and time, then save.'};
  }
  if(check==='announcement-create') {
-  const row=await env.DB.prepare('SELECT body FROM announcements WHERE title=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Welcome').first();
-  const ok=/practice announcement/i.test(row?.body||'');return {ok,message:ok?'Your practice announcement is saved. Verify its public preview and expiration.':'Post the assigned announcement title and practice message before checking.'};
+  const rows=(await env.DB.prepare('SELECT body,created_at,expires_at FROM announcements WHERE title=? ORDER BY created_at DESC LIMIT 2').bind(prefix+' Welcome').all()).results;
+  const row=rows.length===1?rows[0]:null;
+  const ok=Boolean(row && /practice announcement/i.test(row.body||'') && Math.abs(Date.parse(row.expires_at)-Date.parse(row.created_at)-7*86400000)<60000 && Date.parse(row.expires_at)>Date.now());return {ok,message:ok?'Exactly one practice announcement is saved with a seven-day expiry. Inspect its public appearance with your trainer.':'Save exactly one assigned announcement with Practice announcement and Expires in days 7, leaving Never expires unchecked.'};
  }
  if(check==='bulletin-create') {
-  const row=await env.DB.prepare('SELECT file_key,starts_at,ends_at FROM bulletins WHERE title=? ORDER BY created_at DESC LIMIT 1').bind(prefix+' Bulletin').first();
-  const ok=Boolean(row && Date.parse(row.ends_at)>Date.parse(row.starts_at) && await env.GALLERY_BUCKET.head(row.file_key));
-  return {ok,message:ok?'Your bulletin window and stored file are verified.':'Check the exact title, valid Show from/until window, and successful file upload.'};
+  const rows=(await env.DB.prepare('SELECT file_key,starts_at,ends_at FROM bulletins WHERE title=? ORDER BY created_at DESC LIMIT 2').bind(prefix+' Bulletin').all()).results;
+  const row=rows.length===1?rows[0]:null;
+  const ok=Boolean(row && Date.parse(row.starts_at)<=Date.now() && Date.now()<Date.parse(row.ends_at) && await env.GALLERY_BUCKET.head(row.file_key));
+  return {ok,message:ok?'Exactly one bulletin has a stored file and a currently active display window. Public-page appearance requires trainer observation.':'Check the exact title, Show from/until window containing the current time, and successful file upload.'};
  }
  if(check==='group-create') {
   const row=await env.DB.prepare(`SELECT g.id FROM directory_groups g JOIN directory_group_members m ON m.group_id=g.id WHERE g.name=? AND m.contact_id=? AND m.ended_at IS NULL`).bind(prefix+' Group',id+'-visitor').first();
@@ -101,18 +107,30 @@ export async function handleTrainingRequest(request,env) {
  try {
   const {user,permissions}=await authenticateAdminRequest(request,env,env.__ACCESS_JWKS?{jwks:env.__ACCESS_JWKS}:{});
   const actor=user.email.toLowerCase();
-  if(!['/api/admin/training','/api/admin/training/start','/api/admin/training/check'].includes(path))return json({error:'Training endpoint not found.'},404);
+  if(!['/api/admin/training','/api/admin/training/start','/api/admin/training/check','/api/admin/training/reset'].includes(path))return json({error:'Training endpoint not found.'},404);
   if(request.method!==(path==='/api/admin/training'?'GET':'POST'))return json({error:'Method not allowed.'},405);
   let session=await env.DB.prepare('SELECT * FROM training_sessions WHERE actor=?').bind(actor).first();
+  if(session?.resetting && request.method!=='GET' && !path.endsWith('/reset'))return json({error:'A practice reset is incomplete. Retry Replay / reset my practice to finish cleanup.'},409);
+  if(path.endsWith('/reset')) {
+   const body=await request.json();
+   if(!session || !body || typeof body!=='object' || Array.isArray(body) || body.confirm!==session.id || Object.keys(body).some(k=>k!=='confirm'))return json({error:'Confirm reset of your own training session only.'},400);
+   await resetTrainingSession(env,actor,session);
+   await seedTrainingSession(env,actor,session);
+   session=await env.DB.prepare('SELECT * FROM training_sessions WHERE actor=?').bind(actor).first();
+  }
   if(path.endsWith('/start')) {
    if(!session){
-    await env.DB.prepare('INSERT OR IGNORE INTO training_sessions(actor,id,started_at) VALUES(?,?,?)').bind(actor,crypto.randomUUID(),stamp()).run();
+    const id=crypto.randomUUID();
+    await env.DB.prepare('INSERT OR IGNORE INTO training_sessions(actor,id,started_at,record_prefix) VALUES(?,?,?,?)').bind(actor,id,stamp(),'TRAINING '+id).run();
     session=await env.DB.prepare('SELECT * FROM training_sessions WHERE actor=?').bind(actor).first();
    }
    // Idempotent: repairs a partially completed setup; never overwrites learner edits.
-   await seedTrainingSession(env,actor,session);
+   const lease=await acquireTrainingMutation(env,actor);
+   if(!lease)return json({error:'Finish resetting practice before preparing more records.'},409);
+   try{await seedTrainingSession(env,actor,session);}finally{await releaseTrainingMutation(env,lease);}
   }
   if(!session)return json({enabled:true,session:null,lessons:[]});
+  await captureTrainingRecords(env,session);
   const lessons=trainingLessons(session,permissions),progress=readProgress(session);
   if(path.endsWith('/check')) {
    const body=await request.json();const lesson=lessons.find(l=>l.id===body.lesson);
@@ -120,7 +138,7 @@ export async function handleTrainingRequest(request,env) {
    const index=progress[lesson.id]||0;
    if(body.step!==index)return json({error:'Progress changed. Resume training and try again.'},409);
    if(index>=lesson.steps.length)return json({ok:true,message:'Lesson already complete.',progress});
-   if(lesson.requires?.some(id=>(progress[id]||0)<lessons.find(l=>l.id===id)?.steps.length))return json({error:'Complete the prerequisite practice lesson before this check.'},409);
+   if(lesson.requires?.some(id=>!lessons.some(l=>l.id===id) || (progress[id]||0)<lessons.find(l=>l.id===id).steps.length))return json({error:'Complete the prerequisite practice lesson before this check.'},409);
    const step=lesson.steps[index];
    const result=step[3]==='knowledge'
     ? {ok:Number.isInteger(body.answer)&&body.answer===step[4].answer,message:body.answer===step[4].answer?'Knowledge check correct. This confirms your answer, not an external delivery or every on-screen interaction.':'Review the directions and hint, then choose the best answer.',assessment:'knowledge'}
@@ -128,15 +146,16 @@ export async function handleTrainingRequest(request,env) {
    const updated=progressAfterCheck(progress,lesson,result);
    if(result.ok){
     // Optimistic concurrency prevents simultaneous tabs from losing completed steps.
-    const saved=await env.DB.prepare('UPDATE training_sessions SET progress_json=? WHERE actor=? AND progress_json=?')
-      .bind(JSON.stringify(updated),actor,session.progress_json).run();
+    const saved=await env.DB.prepare('UPDATE training_sessions SET progress_json=?,revision=revision+1 WHERE actor=? AND progress_json=? AND revision=? AND resetting=0')
+      .bind(JSON.stringify(updated),actor,session.progress_json,session.revision).run();
     if(!saved.meta.changes)return json({error:'Progress changed in another tab. Resume training.'},409);
    }
    return json({...result,progress:updated});
   }
-  return json({enabled:true,session:{id:session.id,started_at:session.started_at},progress,lessons:lessons.map(l=>({...l,steps:l.steps.map(s=>s[4]?s.slice(0,4).concat([{question:s[4].question,options:s[4].options}]):s)}))});
+  return json({enabled:true,resetting:Boolean(session.resetting),session:{id:session.id,started_at:session.started_at},progress,lessons:lessons.map(l=>({...l,steps:l.steps.map(s=>s[4]?s.slice(0,4).concat([{question:s[4].question,options:s[4].options}]):s)}))});
  }catch(error){
   if(error.name==='AdminAuthError')return authErrorResponse(error);
+  if(error.status===409)return json({error:error.message},409);
   if(error instanceof SyntaxError)return json({error:'Invalid training request.'},400);
   console.error('Training unavailable',{name:error.name});
   return json({error:'We could not prepare or check your practice data. This is a technical problem, not a training mistake. Apply training migrations and try again.'},503);

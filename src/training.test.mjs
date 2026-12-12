@@ -70,6 +70,22 @@ test('authenticated progress is per learner; failed checks do not advance; role 
  r=await(await request('a@example.com','/check',{lesson:'mail',step:0})).json();assert.equal(r.ok,true);assert.equal(r.progress.mail,1);
  assert.equal((await request('a@example.com','/check',{lesson:'mail',step:0})).status,409);
  r=await(await request('b@example.com','/check',{lesson:'mail',step:0})).json();assert.equal(r.ok,false);
+ assert.equal((await request('a@example.com','/check',{lesson:'finance-edit',step:0})).status,409);
+ assert.equal((await request('a@example.com','/reset',{confirm:b.session.id})).status,400);
+ assert.equal((await request('a@example.com','/reset',{confirm:a.session.id,ids:['b']})).status,400);
+ const reset=await request('a@example.com','/reset',{confirm:a.session.id});assert.equal(reset.status,200);
+ assert.deepEqual((await reset.json()).progress,{});
+ assert.equal((await request('a@example.com')).status,200);
+ // A check that verified before reset must not advance the freshly reset session.
+ const originalPrepare=DB.prepare.bind(DB);let release,arrived;
+ const ready=new Promise(resolve=>arrived=resolve);
+ DB.prepare=sql=>{const statement=originalPrepare(sql);if(sql.startsWith('UPDATE training_sessions SET progress_json=?')){const run=statement.run.bind(statement);statement.run=async()=>{arrived();await new Promise(resolve=>release=resolve);return run();};}return statement;};
+ const pending=request('a@example.com','/check',{lesson:'mail-controls',step:0,answer:1});await ready;
+ assert.equal((await request('a@example.com','/reset',{confirm:a.session.id})).status,200);
+ release();assert.equal((await pending).status,409);DB.prepare=originalPrepare;
+ assert.deepEqual((await(await request('a@example.com')).json()).progress,{});
+
+ assert.equal((await handleTrainingRequest(new Request(origin+'/api/admin/training/reset',{method:'POST',body:'{}'}),{...env,ENVIRONMENT:'production'})).status,404);
  await request('c@example.com','/start',{});
  assert.equal((await request('c@example.com','/check',{lesson:'mail',step:0})).status,403);
  DB.db.close();
@@ -114,12 +130,12 @@ test('every visible module has role-appropriate lessons and every knowledge step
  }
 });
 test('new configuration checks use real migrated tables for content, membership, finance and disposable accounts',async()=>{
- const DB=d1(),env={DB,SITE_DB:DB,GALLERY_BUCKET:{head:async()=>({size:1})}},actor='learner@example.com',prefix='TRAINING 11111111',id='train-'+session.id,time=session.started_at;
+ const DB=d1(),env={DB,SITE_DB:DB,GALLERY_BUCKET:{head:async()=>({size:1})}},actor='learner@example.com',prefix='TRAINING 11111111',id='train-'+session.id,time=new Date().toISOString();
  await seedTrainingSession(env,actor,session);
  for(const check of ['event-create','announcement-create','bulletin-create','group-create','list-create','finance-income','finance-expense','finance-edit','finance-void','access-change'])assert.equal((await checkTrainingStep(env,actor,session,check)).ok,false,check);
- DB.db.prepare('INSERT INTO events(id,title,event_date,event_time,created_at,updated_at) VALUES(?,?,?,?,?,?)').run('event',prefix+' Planning Meeting','2026-12-15','10:00',time,time);
- DB.db.prepare('INSERT INTO announcements(id,title,body,created_at) VALUES(?,?,?,?)').run('announcement',prefix+' Welcome','Practice announcement',time);
- DB.db.prepare('INSERT INTO bulletins(id,title,file_key,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?)').run('bulletin',prefix+' Bulletin','practice.pdf',time,'2026-12-02T12:00:00Z',time);
+ DB.db.prepare('INSERT INTO events(id,title,event_date,event_time,created_at,updated_at) VALUES(?,?,?,?,?,?)').run('event',prefix+' Planning Meeting',new Date(Date.now()+7*86400000).toISOString().slice(0,10),'10:00',time,time);
+ DB.db.prepare('INSERT INTO announcements(id,title,body,created_at,expires_at) VALUES(?,?,?,?,?)').run('announcement',prefix+' Welcome','Practice announcement',time,new Date(Date.parse(time)+7*86400000).toISOString());
+ DB.db.prepare('INSERT INTO bulletins(id,title,file_key,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?)').run('bulletin',prefix+' Bulletin','practice.pdf',time,new Date(Date.now()+86400000).toISOString(),time);
  DB.db.prepare('INSERT INTO directory_groups(id,name,created_at,updated_at) VALUES(?,?,?,?)').run('group',prefix+' Group',time,time);
  DB.db.prepare('INSERT INTO directory_group_members(id,group_id,contact_id,joined_at) VALUES(?,?,?,?)').run('member','group',id+'-visitor',time);
  DB.db.prepare('INSERT INTO newsletter_lists(id,name,created_at,updated_at) VALUES(?,?,?,?)').run('list',prefix+' List',time,time);
@@ -135,5 +151,93 @@ test('new configuration checks use real migrated tables for content, membership,
  assert.equal((await checkTrainingStep(env,actor,session,'access-change')).ok,true);
  DB.db.prepare('UPDATE admin_users SET role=? WHERE id=?').run('auditor',id+'-account');
  assert.equal((await checkTrainingStep(env,actor,session,'access-restore')).ok,true);
+ DB.db.close();
+});
+
+test('result checks reject past/invalid dates, wrong times, absent expiry and inactive bulletin windows',async()=>{
+ const DB=d1(),env={DB,SITE_DB:DB,GALLERY_BUCKET:{head:async()=>({})}},p='TRAINING 11111111',now=Date.now(),time=new Date(now).toISOString();
+ const event=DB.db.prepare('INSERT INTO events(id,title,event_date,event_time,created_at,updated_at) VALUES(?,?,?,?,?,?)');
+ event.run('event',p+' Planning Meeting','2020-01-01','10:00',time,time);
+ assert.equal((await checkTrainingStep(env,'a',session,'event-create')).ok,false);
+ DB.db.prepare('UPDATE events SET event_date=?,event_time=?').run(new Date(now+86400000*7).toISOString().slice(0,10),'11:00');
+ assert.equal((await checkTrainingStep(env,'a',session,'event-create')).ok,false);
+ DB.db.prepare("UPDATE events SET event_time='10:00'").run();
+ assert.equal((await checkTrainingStep(env,'a',session,'event-create')).ok,true);
+ event.run('duplicate-event',p+' Planning Meeting',new Date(now+86400000*7).toISOString().slice(0,10),'10:00',time,time);
+ assert.equal((await checkTrainingStep(env,'a',session,'event-create')).ok,false);
+ DB.db.prepare("DELETE FROM events WHERE id='duplicate-event'").run();
+ DB.db.prepare('INSERT INTO announcements(id,title,body,created_at) VALUES(?,?,?,?)').run('ann',p+' Welcome','Practice announcement',time);
+ assert.equal((await checkTrainingStep(env,'a',session,'announcement-create')).ok,false);
+ DB.db.prepare('UPDATE announcements SET expires_at=?').run(new Date(now+86400000).toISOString());
+ assert.equal((await checkTrainingStep(env,'a',session,'announcement-create')).ok,false);
+ DB.db.prepare('UPDATE announcements SET expires_at=?').run(new Date(now+86400000*7).toISOString());
+ assert.equal((await checkTrainingStep(env,'a',session,'announcement-create')).ok,true);
+ DB.db.prepare('INSERT INTO bulletins(id,title,file_key,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?)').run('b',p+' Bulletin','b.pdf',new Date(now+10000).toISOString(),new Date(now+86400000).toISOString(),time);
+ assert.equal((await checkTrainingStep(env,'a',session,'bulletin-create')).ok,false);
+ DB.db.prepare('UPDATE bulletins SET starts_at=?').run(new Date(now-1000).toISOString());
+ assert.equal((await checkTrainingStep(env,'a',session,'bulletin-create')).ok,true);
+ env.GALLERY_BUCKET.head=async()=>null;
+ assert.equal((await checkTrainingStep(env,'a',session,'bulletin-create')).ok,false);
+ DB.db.close();
+});
+
+test('replay isolates learners, retains scope after corrections, removes uploads and voided records, and is retryable',async()=>{
+ const {captureTrainingRecords,resetTrainingSession}=await import('./training-reset.js');
+ const DB=d1(),deleted=[],env={DB,SITE_DB:DB,GALLERY_BUCKET:{delete:async key=>deleted.push(key)}};
+ const other={...session,id:'33333333-3333-4333-8333-333333333333'},actor='a@example.com';
+ for(const [a,s]of [[actor,session],['b@example.com',other]]){
+  DB.db.prepare('INSERT INTO training_sessions(actor,id,started_at,progress_json) VALUES(?,?,?,?)').run(a,s.id,s.started_at,'{"mail":3}');
+  await seedTrainingSession(env,a,s);
+  DB.db.prepare('INSERT INTO finance_entries(id,entry_date,type,party,amount_cents,created_at,updated_at) VALUES(?,?,?,?,?,?,?)').run(s.id,'2026-12-01','income','TRAINING '+s.id.slice(0,8)+' Income',3000,s.started_at,s.started_at);
+  DB.db.prepare('INSERT INTO finance_entry_state(entry_id,status,void_reason,updated_at) VALUES(?,?,?,?)').run(s.id,'voided','Training cleanup',s.started_at);
+  DB.db.prepare('INSERT INTO gallery_items(id,album,label,file_key,thumb_key,created_at) VALUES(?,?,?,?,?,?)').run('photo-'+s.id,'TRAINING '+s.id.slice(0,8)+' Photos','Practice photo',s.id+'.jpg','shared.jpg',s.started_at);
+  await captureTrainingRecords(env,s);
+ }
+ // Renaming cannot escape the immutable registry. A shared thumbnail must survive reset.
+ DB.db.prepare("UPDATE finance_entries SET party='corrected name' WHERE id=?").run(session.id);
+ DB.db.prepare("UPDATE gallery_items SET album='corrected album' WHERE id=?").run('photo-'+session.id);
+ await resetTrainingSession(env,actor,session);
+ assert.equal(DB.db.prepare('SELECT count(*) AS n FROM finance_entries').get().n,1);
+ assert.equal(DB.db.prepare('SELECT id FROM finance_entries').get().id,other.id);
+ assert.equal(DB.db.prepare('SELECT count(*) AS n FROM finance_entry_state').get().n,1);
+ assert.deepEqual(deleted,[session.id+'.jpg']);
+ assert.equal(DB.db.prepare('SELECT progress_json FROM training_sessions WHERE actor=?').get(actor).progress_json,'{}');
+ assert.equal(DB.db.prepare('SELECT progress_json FROM training_sessions WHERE actor=?').get('b@example.com').progress_json,'{"mail":3}');
+ assert.ok(DB.db.prepare('SELECT id FROM directory_contacts WHERE id=?').get('train-'+other.id+'-visitor'));
+ await resetTrainingSession(env,actor,session);await seedTrainingSession(env,actor,session);
+ assert.ok(DB.db.prepare('SELECT id FROM directory_contacts WHERE id=?').get('train-'+session.id+'-visitor'));
+ assert.equal(DB.db.prepare('SELECT status FROM admin_users WHERE id=?').get('train-'+session.id+'-account').status,'pending');
+ DB.db.close();
+});
+
+test('every role-filtered step has an explicit control target and no page-heading fallback',()=>{
+ const {permissions}= {permissions:['submissions.manage','submissions.view','directory.manage','newsletter.manage','photos.manage','events.manage','events.view','announcements.manage','finance.record','finance.edit_void','finance.view','finance.manage_lists','finance.export','users.manage','support.send']};
+ for(const l of trainingLessons(session,permissions)){
+  assert.equal(l.targets.length,l.steps.length);
+  for(const t of l.targets){assert.ok(t.selector);assert.ok(t.help);assert.doesNotMatch(t.selector,/h1|sectionHeader/);}
+ }
+});
+
+test('reset leases exclude concurrent writes/resets, recover after storage failure, and preserve real accounts and baseline settings',async()=>{
+ const {resetTrainingSession,acquireTrainingMutation,releaseTrainingMutation}=await import('./training-reset.js');
+ const DB=d1(),actor='a@example.com';let fail=true;
+ const env={DB,SITE_DB:DB,GALLERY_BUCKET:{delete:async()=>{if(fail)throw Error('Storage temporarily unavailable');}}};
+ DB.db.prepare('INSERT INTO training_sessions(actor,id,started_at,progress_json) VALUES(?,?,?,?)').run(actor,session.id,session.started_at,'{"mail":3}');
+ DB.db.prepare("INSERT INTO admin_users(id,email,full_name,role,status,invited_at,created_at,updated_at) VALUES('real',?,'Real learner','administrator','active',?,?,?)").run(actor,session.started_at,session.started_at,session.started_at);
+ await seedTrainingSession(env,actor,session);
+ const lease=await acquireTrainingMutation(env,actor);
+ await assert.rejects(resetTrainingSession(env,actor,session),/still running/);
+ await releaseTrainingMutation(env,lease);
+ DB.db.prepare('INSERT INTO gallery_items(id,album,label,file_key,created_at) VALUES(?,?,?,?,?)').run('upload','TRAINING 11111111 Photos','Practice photo','owned.jpg',session.started_at);
+ await assert.rejects(resetTrainingSession(env,actor,session),/Storage temporarily/);
+ assert.equal(DB.db.prepare('SELECT resetting FROM training_sessions').get().resetting,1);
+ assert.equal(await acquireTrainingMutation(env,actor),null);
+ assert.equal(DB.db.prepare('SELECT count(*) AS n FROM training_files').get().n,1);
+ fail=false;await resetTrainingSession(env,actor,session);
+ assert.equal(DB.db.prepare('SELECT resetting FROM training_sessions').get().resetting,0);
+ assert.equal(DB.db.prepare("SELECT status FROM admin_users WHERE id='real'").get().status,'active');
+ assert.equal(DB.db.prepare("SELECT role FROM admin_users WHERE id='real'").get().role,'administrator');
+ assert.equal(DB.db.prepare('SELECT count(*) AS n FROM finance_meta').get().n,1);
+ assert.equal(DB.db.prepare('SELECT count(*) AS n FROM training_files').get().n,0);
  DB.db.close();
 });

@@ -25,7 +25,8 @@ const assets = {
   '/admin/workspace/views.mjs': 'export const calendar=()=>{};',
   '/admin/workspace/finance.mjs': 'export const financeRecorder=()=>{};'
 };
-const source = async url => assets[url];
+for(const file of ['zeffy.mjs','training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs'])assets['/admin/workspace/'+file]='fixture '+file;
+const source = async url => {if(!(url in assets))throw Error('Missing '+url);return assets[url];};
 
 test('admin build fingerprints the mailbox workspace and all nested shell assets', async () => {
   const first = await createAdminDelivery(html, source);
@@ -58,4 +59,16 @@ test('live build diagnostics identify the shipped mailbox workspace', async () =
   const info = await response.json();
   assert.deepEqual(info.adminBuild, {layout:'mailbox-workspace', fingerprint:delivery.manifest.fingerprint});
   assert.match(response.headers.get('Cache-Control'), /no-store/);
+});
+
+test('training-only assets change the fingerprint and missing/stale training dependencies fail verification',async()=>{
+ const first=await createAdminDelivery(html,source);
+ for(const file of ['training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs']){
+  const url='/admin/workspace/'+file;
+  const changed=await createAdminDelivery(html,async path=>path===url?'changed':source(path));
+  assert.notEqual(first.manifest.fingerprint,changed.manifest.fingerprint,file);
+  await assert.rejects(createAdminDelivery(html,async path=>{if(path===url)throw Error('Missing training asset');return source(path);}),/Missing training/);
+  const output={...assets,'/admin/index.html':first.html,'/admin/build-info.json':JSON.stringify(first.manifest)};
+  await assert.rejects(verifyAdminDelivery(source,async path=>path===url?'stale':output[path]),/Stale admin/);
+ }
 });

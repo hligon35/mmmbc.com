@@ -38,7 +38,7 @@ export class Mailbox {
       const oldSearch=this.list.querySelector('input[type=search]'),focusedSearch=document.activeElement===oldSearch;
       const sort=el('select',{'aria-label':'Sort conversations',onchange:e=>{this.sort=e.target.value;this.page=1;this.load();}},el('option',{value:'newest',text:'Newest first'}),el('option',{value:'oldest',text:'Oldest first'}));sort.value=this.sort;
       const chips=el('div',{class:'ws-chips'},...['all','unread','starred'].map(v=>button(v[0].toUpperCase()+v.slice(1),()=>{this.filter=v;this.page=1;this.load();},{'aria-pressed':String(this.filter===v)})));
-      const search=el('input',{type:'search',placeholder:'Search conversations','aria-label':'Search conversations',value:this.q,oninput:e=>{this.q=e.target.value;clearTimeout(this.searchTimer);this.searchTimer=setTimeout(()=>{this.page=1;this.load();},250);}});
+      const search=el('input',{type:'search','data-training-target':'mail-search',placeholder:'Search conversations','aria-label':'Search conversations',value:this.q,oninput:e=>{this.q=e.target.value;clearTimeout(this.searchTimer);this.searchTimer=setTimeout(()=>{this.page=1;this.load();},250);}});
       const rows=el('div',{class:'ws-message-list',role:'list'});let day='';
       for(const item of this.items) {
         const date=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date(item.createdAt));
@@ -70,10 +70,10 @@ export class Mailbox {
       this.current=item;
       const toolbar=el('div',{class:'ws-reader-toolbar'},button('Back',()=>this.ctx.navigate(this.mode),{symbol:'arrow_back',class:'ws-button ws-mobile-back'}));
       if(this.manage) {
-        if(item.type!=='outbound'&&item.email)toolbar.append(button('Reply',()=>this.compose(item),{symbol:'reply'}));
-        toolbar.append(button(item.starred?'Unstar':'Star',()=>this.patch({starred:!item.starred}),{symbol:item.starred?'star':'star_border'}),button(item.isRead?'Mark unread':'Mark read',()=>this.patch({isRead:!item.isRead}),{symbol:item.isRead?'mark_email_unread':'mark_email_read'}));
-        if(item.folder==='inbox')toolbar.append(button('Archive',()=>this.patch({folder:'archive'},true),{symbol:'archive'}));
-        else toolbar.append(button('Restore',()=>this.patch({folder:'inbox'},true),{symbol:'restore'}));
+        if(item.type!=='outbound'&&item.email)toolbar.append(button('Reply',()=>this.compose(item),{'data-training-target':'mail-reply',symbol:'reply'}));
+        toolbar.append(button(item.starred?'Unstar':'Star',()=>this.patch({starred:!item.starred}),{'data-training-target':'mail-star',symbol:item.starred?'star':'star_border'}),button(item.isRead?'Mark unread':'Mark read',()=>this.patch({isRead:!item.isRead}),{symbol:item.isRead?'mark_email_unread':'mark_email_read'}));
+        if(item.folder==='inbox')toolbar.append(button('Archive',()=>this.patch({folder:'archive'},true),{'data-training-target':'mail-archive',symbol:'archive'}));
+        else toolbar.append(button('Restore',()=>this.patch({folder:'inbox'},true),{'data-training-target':'mail-restore',symbol:'restore'}));
         if(item.folder!=='deleted')toolbar.append(button('Delete',()=>{if(confirm('Move this conversation to Deleted? The original church record will be preserved.'))this.patch({folder:'deleted'},true);},{symbol:'delete'}));
       }
       const idx=this.items.findIndex(i=>i.key===key);
@@ -101,7 +101,7 @@ export class Mailbox {
     const context=el('section',{class:'ws-rental-context'},el('h2',{text:'Rental request'}),el('dl',{class:'ws-context'},...fields.flatMap(([name,value])=>[el('dt',{text:name}),el('dd',{text:value||'—'})])));
     const actions=el('div',{class:'ws-actions'});
     if(this.manage)for(const [label,status]of [['Approve','approved'],['Decline','declined'],['Reopen','pending']])if(r.status!==status)actions.append(button(label,()=>this.decide(r,status),{primary:status==='approved'}));
-    actions.append(button('View Schedule',()=>this.ctx.navigate('calendar','',{date:r.date}),{symbol:'calendar_month'}),button('Open Rental Record',()=>this.ctx.navigate('rentals',item.key),{symbol:'open_in_full'}));
+    actions.append(button('View Schedule',()=>this.ctx.navigate('calendar','',{date:r.date}),{'data-training-target':'rental-schedule',symbol:'calendar_month'}),button('Open Rental Record',()=>this.ctx.navigate('rentals',item.key),{symbol:'open_in_full'}));
     context.append(actions,el('details',{},el('summary',{text:'Complete submitted form'}),el('dl',{class:'ws-context'},...Object.entries(r.form).flatMap(([k,v])=>[el('dt',{text:k}),el('dd',{text:typeof v==='object'?JSON.stringify(v):String(v??'')})]))));this.reader.append(context);
   }
   async decide(r,status) {

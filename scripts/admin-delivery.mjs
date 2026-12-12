@@ -9,7 +9,8 @@ const WORKSPACE_ASSETS = [
   '/admin/workspace/mailbox.mjs',
   '/admin/workspace/views.mjs',
   '/admin/workspace/finance.mjs',
-  '/admin/workspace/zeffy.mjs'
+  '/admin/workspace/zeffy.mjs',
+  ...['training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs'].map(file=>'/admin/workspace/'+file)
 ];
 
 // The checked-in entry is authoritative. The mailbox workspace is the current

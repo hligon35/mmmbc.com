@@ -1,4 +1,3 @@
-import {mountTraining} from './training.mjs';
 import {modules,canOpen,resolveRoute,routeUrl,legacyRoutes} from './modules.mjs';
 import {el,icon,button,api,showError} from './shared.mjs';
 import {Mailbox} from './mailbox.mjs';
@@ -39,7 +38,7 @@ async function start(session) {
   const header=el('header',{class:'ws-header'},toggle,el('div',{class:'ws-brand'},el('img',{src:'/ConImg/MtMoriahLogo-1.png',alt:'Mount Moriah logo',width:'48',height:'48'}),el('div',{},el('strong',{text:'Mount Moriah'}),el('span',{text:'Church Administration'}))),searchForm,
     el('div',{class:'ws-account'},el('span',{class:'ws-avatar',text:name.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase()}),el('div',{class:'ws-account-name'},el('strong',{text:name}),el('small',{text:session.roles?.find(r=>r.key===session.user.role)?.label || window.formatUserRoleLabel?.(session.user.role) || session.user.role.replaceAll('_',' ')})),button('Sign out',signout,{symbol:'logout'})));
   drawer.append(el('p',{class:'ws-eyebrow',text:'YOUR WORKSPACE'}),el('h2',{text:'Mount Moriah'}));
-  if(mailbox&&permissions.includes('submissions.manage'))drawer.append(button('New Message',()=>mailbox.compose(),{symbol:'add',primary:true}));
+  if(mailbox&&permissions.includes('submissions.manage'))drawer.append(button('New Message',()=>mailbox.compose(),{symbol:'add',primary:true,'data-training-target':'mail-compose'}));
   const nav=el('nav',{'aria-label':'Church operations'});
   for(const m of allowed.filter(m=>!m.parent)) {
     const link=el('a',{class:'ws-nav-link',href:routeUrl(m.id),'data-module':m.id,onclick:e=>{e.preventDefault();navigate(m.id);}},icon(m.icon),el('span',{text:m.label}));
@@ -113,7 +112,7 @@ async function start(session) {
   });
   const route=resolveRoute(location.pathname,location.hash)||{module:'mail',key:''};
   await navigate(route.module,route.key,Object.fromEntries(new URLSearchParams(location.search)),'replace');
-  await mountTraining(shell,ctx);
+  if(location.hostname==='mmmbc-preview.hligon.workers.dev')import('./training.mjs').then(({mountTraining})=>mountTraining(shell,ctx)).catch(error=>notice('Training unavailable. Reload this page to retry. '+error.message,true));
   if('serviceWorker'in navigator)navigator.serviceWorker.register('/admin/service-worker.js',{scope:'/admin/'}).catch(error=>notice('App support could not be initialized: '+error.message,true));
 }
 window.addEventListener('admin:authenticated',e=>start(e.detail));
