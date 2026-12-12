@@ -1466,7 +1466,8 @@ function activateMainSection(sectionId, { subTabId = '', closeDrawer = false, up
     window.requestAnimationFrame(() => window.scrollTo(0, scrollTop));
   }
 
-  ensureSectionData(sectionId);
+  // The workspace awaits its own panel loader after activation.
+  if (!window.MMWorkspaceEnabled) ensureSectionData(sectionId);
 
   try {
     window.dispatchEvent(new CustomEvent('admin:section-activated', {
@@ -4342,11 +4343,11 @@ async function loadSettings() {
 // keep their original event handlers, APIs, and unsaved-change guards.
 const workspaceLoadedSections = new Set();
 window.MMWorkspaceLoadSection = async (panel) => {
+  panel = SECTION_ALIASES[panel] || panel;
   if (workspaceLoadedSections.has(panel)) return;
   const loaders = {
     'tab-photos': () => loadGallery(),
-    'tab-content': () => Promise.all([loadAnnouncements(), loadBulletins()]),
-    'tab-events': () => loadEvents(),
+    'tab-content': currentSectionLoaders()['tab-content'].run,
     'tab-directory': () => window.AdminDirectory?.refresh(),
     'tab-newsletter': () => Promise.all([loadSubscribers(), loadNewsletterRecords()]),
     'tab-settings': () => loadSettings()

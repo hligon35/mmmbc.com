@@ -1,8 +1,10 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
 
 const port = '8787';
-const worker = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', [
-  'wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', port
+const wrangler = resolve(import.meta.dirname, '../node_modules/wrangler/bin/wrangler.js');
+const worker = spawn(process.execPath, [
+  wrangler, 'dev', '--local', '--ip', '127.0.0.1', '--port', port
 ], { stdio: ['ignore', 'pipe', 'pipe'] });
 
 let workerOutput = '';
@@ -32,5 +34,11 @@ try {
   const exitCode = await new Promise((resolve) => verify.on('exit', resolve));
   process.exitCode = Number(exitCode || 0);
 } finally {
-  worker.kill('SIGTERM');
+  // Wrangler starts its CLI and local runtime as child processes.
+  if (process.platform === 'win32' && worker.exitCode === null && worker.pid) {
+    const result = spawnSync('taskkill.exe', ['/pid', String(worker.pid), '/t', '/f'], { windowsHide: true });
+    if (result.status !== 0) throw result.error || new Error(String(result.stderr));
+  } else {
+    worker.kill('SIGTERM');
+  }
 }

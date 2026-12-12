@@ -105,6 +105,7 @@ async function start(session) {
     const target=allowed.find(m=>m.panel===event.detail.sectionId);if(target)navigate(target.id);
   });
   document.addEventListener('click',event=>{
+    if(event.defaultPrevented)return;
     const a=event.target.closest?.('a[href]');if(!a)return;
     const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
     const route=resolveRoute(u.pathname,u.hash);

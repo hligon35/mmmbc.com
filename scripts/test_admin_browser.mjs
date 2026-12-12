@@ -51,15 +51,27 @@ await page.route('https://fonts.gstatic.com/**',route=>route.abort());
 const check=async(label,action)=>{await action();console.log('PASS '+label);};
 let apiRequests=[];
 page.on('request',request=>{const url=new URL(request.url());if(url.pathname.startsWith('/api/'))apiRequests.push(url.pathname);});
-const clickTab=async id=>{
-  if(await page.locator('#adminSideNav').getAttribute('aria-hidden')!=='false'){await page.locator('#navDrawerToggle').click();await page.waitForFunction(()=>document.getElementById('adminSideNav').getAttribute('aria-hidden')==='false');}
-  await page.locator('#tabBtn-'+id).click();
+const menu=page.getByRole('button',{name:'Menu',exact:true});
+const link=id=>page.locator('#workspaceDrawer [data-module="'+id+'"]');
+const views={
+  mail:'.ws-list-head',rentals:'.ws-list-head',calendar:'.ws-calendar',reports:'.ws-report-section',
+  announcements:'#tab-content',directory:'#tab-directory',newsletter:'#tab-newsletter',
+  photos:'#tab-photos',access:'#tab-settings',settings:'#tab-support'
+};
+const expectSection=async id=>{
+  await page.locator(views[id]).first().waitFor();
+  assert.equal(await link(id).getAttribute('aria-current'),'page',id);
+};
+const openSection=async id=>{
+  await page.goto(origin+'/admin/'+id);
+  await expectSection(id);
+  await page.waitForLoadState('networkidle');
 };
 const countApi=prefix=>apiRequests.filter(p=>p.startsWith(prefix)).length;
 try {
   await page.goto(origin+'/admin/');
   await page.locator('#dashboardCard:not([hidden])').waitFor();
-  await page.locator('#tab-home:not([hidden])').waitFor();
+  await expectSection('mail');
   await page.waitForLoadState('networkidle');
   await check('mailbox workspace boots as the primary admin without runtime errors',async()=>{
     assert.equal(await page.evaluate(()=>window.MMWorkspaceEnabled),true);
@@ -76,58 +88,45 @@ try {
     assert.ok(entryAssets.length>=6);
     assert.ok(entryAssets.every(url=>/\?v=[a-f0-9]{14}$/.test(url)));
   });
-  const openSection=async(id)=>{
-    const hash=id==='content'?'announcements':id;
-    await page.goto(origin+'/admin/#'+hash);
-    await page.locator('#tab-'+id+':not([hidden])').waitFor();
-    await page.waitForLoadState('networkidle');
-  };
-  await check('existing operational sections remain reachable',async()=>{
-    for(const id of ['content','directory','ministries','photos','submissions','newsletter','settings','support','home'])await openSection(id);
-    assert.equal(await page.locator('#tab-content .contentEventsSplit__pane--events').count(),1);
+  await check('operational sections remain reachable and disabled profiles stay hidden',async()=>{
+    for(const id of Object.keys(views))await openSection(id);
+    assert.equal(await link('profiles').count(),0);
+    assert.equal(await page.locator('#tab-ministries').isVisible(),false);
     assert.equal(await page.locator('#tab-finances').count(),0);
     assert.equal(await page.locator('#tab-site-editor').count(),0);
     assert.deepEqual(errors,[]);
   });
-  await check('hash navigation and reload retain the current admin',async()=>{
-    await page.goto(origin+'/admin/#submissions');
-    await page.locator('#tab-submissions:not([hidden])').waitFor();
-    await page.reload();await page.locator('#tab-submissions:not([hidden])').waitFor();
-    assert.equal(await page.locator('.ws-shell').count(),1);
-  });
-  await check('one tab click activates one section and loads only that section',async()=>{
-    await page.goto(origin+'/admin/#home');await page.reload();await page.locator('#tab-home:not([hidden])').waitFor();await page.waitForLoadState('networkidle');
-    await page.evaluate(()=>{window.__activations=[];window.addEventListener('admin:section-activated',e=>window.__activations.push(e.detail.sectionId));});
+  await check('one navigation click activates and loads only the selected section',async()=>{
+    await openSection('mail');
+    await page.evaluate(()=>{window.__activations=[];window.addEventListener('workspace:navigated',e=>window.__activations.push(e.detail.module));});
     apiRequests=[];
-    await clickTab('submissions');
-    await page.locator('#tab-submissions:not([hidden])').waitFor();await page.waitForLoadState('networkidle');
-    assert.deepEqual(await page.evaluate(()=>window.__activations),['tab-submissions']);
-    assert.equal(countApi('/api/submissions'),1);
-    for(const unrelated of ['/api/me','/api/csrf','/api/gallery','/api/announcements','/api/bulletins','/api/events','/api/subscribers','/api/newsletter','/api/dashboard'])assert.equal(countApi(unrelated),0,unrelated+' was requested');
-    apiRequests=[];await clickTab('submissions');
-    assert.equal(apiRequests.length,0,'re-selecting the active tab must not reload');
+    await link('announcements').click();
+    await expectSection('announcements');
+    await page.waitForLoadState('networkidle');
+    assert.deepEqual(await page.evaluate(()=>window.__activations),['announcements']);
+    assert.equal(countApi('/api/announcements'),1);
+    assert.equal(countApi('/api/bulletins'),1);
+    assert.equal(countApi('/api/events'),1);
+    for(const unrelated of ['/api/me','/api/csrf','/api/gallery','/api/admin/mail','/api/subscribers','/api/newsletter','/api/dashboard'])assert.equal(countApi(unrelated),0,unrelated+' was requested');
+    apiRequests=[];await link('announcements').click();
+    await page.waitForLoadState('networkidle');
+    assert.equal(apiRequests.length,0,'re-selecting the active panel must not reload');
   });
-  await check('Back and Forward move between sections without session reloads',async()=>{
-    await clickTab('support');await page.locator('#tab-support:not([hidden])').waitFor();
+  await check('Back and Forward preserve unsaved values without session reloads',async()=>{
+    const title=page.locator('#announceForm input').first();
+    await title.fill('Unsaved announcement');
+    await link('settings').click();await expectSection('settings');
     apiRequests=[];
-    await page.goBack();await page.locator('#tab-submissions:not([hidden])').waitFor();
-    await page.goForward();await page.locator('#tab-support:not([hidden])').waitFor();
+    await page.goBack();await expectSection('announcements');
+    assert.equal(await title.inputValue(),'Unsaved announcement');
+    await page.goForward();await expectSection('settings');
     assert.equal(countApi('/api/me'),0);assert.equal(countApi('/api/csrf'),0);
-  });
-  await check('open drawer and unsaved form values survive background navigation',async()=>{
-    await page.setViewportSize({width:390,height:844});
-    await page.locator('#navDrawerToggle').click();
-    await page.waitForFunction(()=>document.getElementById('adminSideNav').getAttribute('aria-hidden')==='false');
-    await page.evaluate(()=>{location.hash='#newsletter';});
-    await page.locator('#tab-newsletter:not([hidden])').waitFor();
-    assert.equal(await page.locator('#adminSideNav').getAttribute('aria-hidden'),'false');
-    await page.setViewportSize({width:1440,height:960});
   });
   await check('Manage church events opens the legacy event editor without runtime errors',async()=>{
     await page.goto(origin+'/admin/calendar');
     await page.locator('.ws-module').filter({hasText:'Calendar / Schedule'}).waitFor();
     await page.getByRole('button',{name:'Manage church events',exact:true}).click();
-    await page.locator('#tab-events:not([hidden])').waitFor();
+    await page.locator('#tab-content .contentEventsSplit__pane--events').waitFor();
     await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('#eventsPrintMenu').count(),1);
     assert.equal(await page.locator('#printEventsGroupTitle option').count()>0,true);
@@ -138,27 +137,27 @@ try {
   await check('modular finance workflow records, reviews, and reports inside the mailbox shell',async()=>{
     await page.goto(origin+'/admin/finances');
     await page.locator('.ws-finance-recorder').waitFor();
-    await page.getByRole('button',{name:'Record Money',exact:true}).waitFor();
+    await page.getByRole('tab',{name:'Record Money',exact:true}).waitFor();
     await page.locator('.ws-finance-visual').filter({hasText:'Income vs Expenses'}).waitFor();
 
     await page.getByRole('button',{name:'Continue',exact:true}).click();
-    await page.getByLabel('Category').selectOption('Offering');
-    await page.getByLabel('Fund').selectOption('General Fund');
-    await page.getByLabel('Amount').fill('42.50');
+    await page.locator('.ws-finance-wizard-panel').getByLabel('Category').selectOption('Offering');
+    await page.locator('.ws-finance-wizard-panel').getByLabel('Fund').selectOption('General Fund');
+    await page.locator('.ws-finance-wizard-panel').getByLabel('Amount').fill('42.50');
     await page.getByRole('button',{name:'Continue',exact:true}).click();
     await page.getByRole('button',{name:'Review Entry',exact:true}).click();
     await page.getByRole('button',{name:'Save Entry',exact:true}).click();
     await page.locator('.ws-finance-saved').filter({hasText:'$42.50'}).waitFor();
     assert.equal(env.DB.sqlite.prepare("SELECT amount_cents FROM finance_entries ORDER BY created_at DESC LIMIT 1").get().amount_cents,4250);
 
-    await page.getByRole('button',{name:'Review Transactions',exact:true}).click();
+    await page.getByRole('tab',{name:'Review Transactions',exact:true}).click();
     await page.locator('.ws-finance-review-view').waitFor();
     await page.locator('.ws-finance-table').filter({hasText:'Offering'}).waitFor();
     await page.getByLabel('Search transactions').fill('Offering');
     await page.getByLabel('Search transactions').press('Enter');
     await page.locator('.ws-finance-table tbody tr').first().waitFor();
 
-    await page.getByRole('button',{name:'Reports & Printing',exact:true}).click();
+    await page.getByRole('tab',{name:'Reports & Printing',exact:true}).click();
     await page.locator('.ws-finance-reports').waitFor();
     const moneyFlow=page.locator('[data-finance-chart="money-flow"]');
     const givingBreakdown=page.locator('[data-finance-chart="giving-breakdown"]');
@@ -171,34 +170,35 @@ try {
     assert.deepEqual(errors,[]);
   });
 
-  await check('historical deep links reach equivalent current sections',async()=>{
-    for(const [url,section] of [['/admin/#events','tab-content'],['/admin/mail','tab-submissions'],['/admin/rentals','tab-submissions'],['/admin/calendar','tab-content'],['/admin/reports','tab-home'],['/admin/access','tab-settings']]){
-      await page.goto(origin+url);
-      await page.locator('#'+section+':not([hidden])').waitFor();
-      assert.equal(await page.locator('.tabPanel:not([hidden])').count(),1,url);
+  await check('historical hashes resolve to current sections and survive reload',async()=>{
+    for(const [hash,id] of [['events','calendar'],['submissions','mail'],['settings','access'],['support','settings'],['content','announcements']]){
+      await page.goto(origin+'/admin/#'+hash);
+      await expectSection(id);
+      await page.waitForURL(origin+'/admin/'+id);
+      await page.reload();await expectSection(id);
+      assert.equal(await page.locator('.ws-shell').count(),1);
     }
-    await page.goto(origin+'/admin/rentals');await page.locator('#tab-submissions:not([hidden])').waitFor();
-    assert.equal(await page.locator('[data-submission-type-filter="facility_rental"]').first().getAttribute('aria-pressed'),'true');
+    await openSection('rentals');
+    assert.equal(await page.locator('.ws-message').count(),3);
+    assert.equal(await page.locator('.ws-message').filter({hasText:'Ada Brown'}).count(),0);
   });
   await check('more than 300 submissions page on the server and rapid searches never show stale results',async()=>{
     const sql=env.SITE_DB.sqlite,insert=sql.prepare('INSERT INTO contact_messages(id,name,email,subject,message,created_at) VALUES(?,?,?,?,?,?)');
     sql.exec('BEGIN');
     for(let i=0;i<354;i++)insert.run('bulk-'+i,'Sender '+i,'sender'+i+'@example.com',i===5?'L'+'ong subject '.repeat(40):'Subject '+i,'Body '+i,new Date(Date.UTC(2026,0,1,0,0,i)).toISOString());
     sql.exec('COMMIT');
-    await openSection('submissions');
-    const info=page.locator('#submissionsPageInfo');
-    await info.filter({hasText:'1\u201325 of 358'}).waitFor();
-    assert.equal(await page.locator('#submissionsTableBody tr').count(),25);
-    assert.ok(await page.locator('#submissionsNextBtn').isEnabled());
-    await page.locator('#submissionsNextBtn').click();
-    await info.filter({hasText:'26\u201350 of 358'}).waitFor();
-    const search=page.locator('#submissionsSearch');
-    await search.fill('');
+    await openSection('mail');
+    const rows=page.locator('.ws-message'),pager=page.locator('.ws-pager');
+    await page.locator('.ws-list-head').filter({hasText:'358 conversations'}).waitFor();
+    assert.equal(await rows.count(),40);
+    await pager.getByRole('button',{name:'Next',exact:true}).click();
+    await pager.filter({hasText:'Page 2 of 9'}).waitFor();
+    const search=page.getByLabel('Search conversations',{exact:true});
     await search.pressSequentially('Sender 353',{delay:5});
-    await page.locator('#submissionsTableBody tr').filter({hasText:'Sender 353'}).first().waitFor();
-    await page.waitForLoadState('networkidle');
-    assert.equal(await page.locator('#submissionsTableBody tr').count(),1);
-    await search.fill('');await page.waitForLoadState('networkidle');
+    await rows.filter({hasText:'Sender 353'}).waitFor();
+    assert.equal(await rows.count(),1);
+    await search.fill('');
+    await pager.filter({hasText:'Page 1 of 9'}).waitFor();
   });
   await check('large galleries load one bounded page at a time',async()=>{
     const sql=env.DB.sqlite,insert=sql.prepare('INSERT INTO gallery_items(id,album,label,tags_json,file_key,thumb_key,original_name,created_at,position) VALUES(?,?,?,?,?,?,?,?,?)');
@@ -217,7 +217,7 @@ try {
   await check('long content does not overflow desktop, tablet, or phone layouts',async()=>{
     for(const [width,height] of [[1440,960],[1024,768],[820,1180],[768,1024],[430,932],[390,844],[360,800],[320,568]]){
       await page.setViewportSize({width,height});
-      for(const id of ['submissions','content','photos']){
+      for(const id of ['mail','announcements','photos']){
         await openSection(id);
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
         assert.ok(overflow<=1,id+' overflows by '+overflow+'px at '+width);
@@ -234,18 +234,18 @@ try {
     assert.equal(await page.evaluate(()=>TOAST_DEFAULT_MS),5000);
   });
   await check('individual API failure does not replace the admin or disconnect navigation',async()=>{
-    failList=true;await page.goto(origin+'/admin/#photos');await page.locator('#tab-photos:not([hidden])').waitFor();
-    await page.locator('#adminLiveRegion').filter({hasText:'Some admin data could not be loaded'}).waitFor({state:'attached'});
-    await page.waitForLoadState('networkidle');
-    await openSection('content');await openSection('home');failList=false;
+    failList=true;await openSection('photos');
+    await page.locator('.ws-toast.ws-error').waitFor();
+    await link('announcements').click();await expectSection('announcements');
+    await link('mail').click();await expectSection('mail');failList=false;
   });
   await check('phone menu and current layout remain usable',async()=>{
     await page.setViewportSize({width:390,height:844});
-    await openSection('content');await openSection('submissions');
-    await page.locator('#navDrawerToggle').click();
-    await page.waitForFunction(()=>document.getElementById('adminSideNav').getAttribute('aria-hidden')==='false');
-    await page.locator('#tabBtn-content').click();
-    await page.locator('#tab-content:not([hidden])').waitFor();
+    await menu.click();
+    assert.equal(await menu.getAttribute('aria-expanded'),'true');
+    await link('announcements').click();
+    await expectSection('announcements');
+    assert.equal(await menu.getAttribute('aria-expanded'),'false');
     assert.equal(await page.locator('#adminLayoutRefinementStyles').count(),1);
     assert.equal(await page.locator('.ws-shell').count(),1);
     assert.deepEqual(errors,[]);
