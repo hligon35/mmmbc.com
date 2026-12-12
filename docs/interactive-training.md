@@ -30,12 +30,51 @@ Completed lessons offer **Review lesson**, Previous/Next review instructions and
 
 Dependent exercises show incomplete prerequisite lessons and offer navigation before the exercise begins. The server also rejects checks without the prerequisites, including prerequisites unavailable to the current role. Finance correction requires sample income; voiding requires correction. Account restoration requires the disposable-account change. Contact details/group/list exercises require contact correction; event cleanup requires event creation, and content cleanup requires both publication exercises.
 
-Saved checks include actor-owned reply drafts, contact preferred name, mailbox state, rental decision/baseline status, newsletter draft content, gallery metadata/storage, event dates/times, announcement expiry, bulletin timing/storage, memberships, finance amounts/status/reasons and disposable account role/status.
+Saved checks include group metadata, email-list membership, actor-owned reply drafts, contact preferred name, mailbox state, rental decision/baseline status, newsletter draft content, gallery metadata/storage, event dates/times, announcement expiry, bulletin timing/storage, finance amounts/status/reasons and disposable account role/status.
 
 - Event creation requires exactly one assigned event, a valid future date in the church's America/Chicago calendar, and time 10:00.
 - Announcements require exactly one assigned title, practice message and seven-day expiration; Never expires must remain unchecked.
 - Bulletins require exactly one assigned title, an actual stored file and a display window containing the current instant. Public-page appearance is explicitly reserved for trainer observation.
 - Financial entries must have exactly one assigned From / To value with the required direction, amount and status. Inspect existing records before retrying an uncertain save.
+
+## Field-by-field reference and audit
+
+Each visible module now has a **Field reference: [module name]** lesson. The Administrator curriculum has 43 lessons and 77 steps, including eleven new reference lessons containing 37 topics. Existing lesson IDs, step counts and saved completion are preserved; the reference lessons use new IDs. Other roles receive only lessons for their authorized modules.
+
+The audit maps 415 control declarations/families: 173 HTML fields/actions and 242 JavaScript-rendered controls, prompt callers and conditional families. It includes desktop/mobile mirrors, disabled controls, record-state actions, native prompts, time-picker parts, menu/disclosure controls and session/navigation aids. Repeated record rows are families, not separate settings. Hidden legacy dashboards/submissions, disabled Profile Manager and decorative untabbable backdrops have explicit exclusion reasons. [The complete field table](admin-control-audit.md) gives every control’s purpose, choices, relevant HTML constraints and location.
+
+Within a reference topic, **Choose a control explanation** jumps directly to a named field/control. Previous/Next instruction still works; **Complete directions** contains the whole topic for reference. **Open practice screen** uses the selected field’s explicit target when visible, or explains the entry point when a dialog, step or prompt must be opened manually. No setting is changed automatically.
+
+Coverage includes appearance (Light/Dark/Use Device Setting), subscriber consent/status and Add/Remove from List, every contact editor field and export scope, photo visibility/metadata/storage, announcement and bulletin corrections, all eight newsletter sections and recipient/schedule/test/record controls, finance details/payment/filter/list/receipt/export controls, Zeffy status and campaign controls, account lifecycle/role confirmations, support fields, diagnostics and common navigation/recovery controls.
+
+The reference steps are knowledge checks. Completing them establishes understanding of the scope question, not proof that every field was changed, every prompt visited, a file inspected, a print completed or an external action delivered.
+
+### Findings that affect instructions
+
+- **Directory groups:** the current Groups view offers name/category/description/status prompts, without a group-membership editor. The existing group exercise now verifies the assigned active group metadata (category ministry, description Practice group). Email-list membership uses Subscribers → Add to List / Remove from List; Edit list edits metadata.
+- **Announcement Show from:** the edit field is displayed, but the current announcement API does not persist `startsAt`. The reference explicitly says not to rely on this field for delayed publication. Bulletin display windows are supported separately.
+- **Photo manual order:** Sort and Arrange Album are documented, but this release does not expose drag/arrow reordering controls. Selecting Manual alone does not certify a rearrangement.
+- **CSV import:** the displayed workflow names are a checklist; this UI imports through Choose file and does not present separate column-mapping/duplicate-review screens. Inspect results and duplicate skips before retrying.
+- **External actions:** preview delivery and synchronization remain blocked. Google Sheets is a CSV download/new-sheet handoff, not certified automatic synchronization.
+
+### Maintaining coverage
+
+```powershell
+npm run audit:training
+npm run test:training
+npm run test:training:coverage:browser
+```
+
+The independent inventory parses the entry HTML and follows its active JavaScript import graph. It reads control factories, literal/interpolated HTML templates, native prompts and interactive page-indicator declarations. Tests reject unknown controls/imported modules, changed select choices or field constraints, missing guidance, removed targets and unreviewed source changes. Browser checks separately match rendered controls to those contracts across actual authenticated UI states and roles.
+
+For an intentional UI change, review its behavior, add/update the individual explanation and runtime contract, and review any exclusion. Then explicitly accept the reviewed source snapshot and regenerate the field table:
+
+```powershell
+node scripts/audit_training_coverage.mjs --accept-reviewed-source
+npm run audit:training
+```
+
+Accepting source hashes cannot bypass missing control guidance or changed documented choices/constraints. The generated table must match the checked-in reference content. Continue running the original wizard regression suite and admin delivery verification as well.
 
 ## Request behavior and recovery
 

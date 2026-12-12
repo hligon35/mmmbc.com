@@ -16,7 +16,7 @@ export async function mountTraining(shell,ctx) {
  if(!document.querySelector('link[data-training-style]'))document.head.append(el('link',{rel:'stylesheet',href:'/admin/workspace/training.css','data-training-style':''}));
  const requests=trainingRequests(api);
  let loading=false,reloadAfterRead=false;
- let data,unavailable=false,expanded=false,opened=false,busy=false,lessonId='',review=null,renderKey='',lastFocus;
+ let data,unavailable=false,expanded=false,opened=false,busy=false,lessonId='',review=null,renderKey='',lastFocus,instructionPosition=0;
  let activeModule=ctx.getActiveModule?.()||location.pathname.split('/')[2]||'mail';
  let position='right';try{position=localStorage.getItem('training-position')==='left'?'left':'right';}catch{}
  const panel=el('aside',{class:'ws-training','aria-label':'Guided practice','data-position':position});
@@ -114,15 +114,16 @@ export async function mountTraining(shell,ctx) {
    }else if(index>=l.steps.length){
     body.append(el('h3',{tabindex:'-1',text:'Lesson complete'}),el('p',{text:'Saved results and knowledge checks are recorded. Independent performance requires trainer observation.'}),baseButton('Review lesson',()=>{review=0;render(true);}));
    }else{
-    const step=l.steps[index],guide=l.guides?.[index];
+    const step=l.steps[index],guide=l.guides?.[index];instructionPosition=0;
     body.append(el('h3',{tabindex:'-1',text:step[0]}));if(!guide)body.append(directions('p',step[1]));
     if(guide){
      body.append(el('h4',{text:'Where to find it'}),directions('p',guide.where));
      let instruction=0;const task=directions('p',guide.how[0]),count=el('span',{text:'1 / '+guide.how.length});
      const back=baseButton('Previous instruction',()=>advance(-1)),next=baseButton('Next instruction',()=>advance(1));
-     function advance(delta){instruction=Math.max(0,Math.min(guide.how.length-1,instruction+delta));task.replaceChildren(...directions('span',guide.how[instruction]).childNodes);count.textContent=(instruction+1)+' / '+guide.how.length;back.disabled=instruction===0;next.disabled=instruction===guide.how.length-1;}
+     function advance(delta){instruction=Math.max(0,Math.min(guide.how.length-1,instruction+delta));instructionPosition=instruction;task.replaceChildren(...directions('span',guide.how[instruction]).childNodes);if(controlChoice)controlChoice.value=String(instruction);count.textContent=(instruction+1)+' / '+guide.how.length;back.disabled=instruction===0;next.disabled=instruction===guide.how.length-1;}
+     const controlChoice=guide.controlLabels?el('select',{'aria-label':'Choose a control explanation',onchange:e=>advance(Number(e.target.value)-instruction)},...guide.controlLabels.map((text,i)=>el('option',{value:String(i),text:(i+1)+'. '+text}))):null;
      back.disabled=true;
-     body.append(el('h4',{text:'How to do it'}),task,el('div',{class:'ws-training-instruction-nav'},back,count,next),el('details',{},el('summary',{text:'Complete directions'}),el('h4',{text:'Assigned task and example values'}),directions('p',step[1]),el('ol',{},...guide.how.map(t=>directions('li',t)))));
+     body.append(el('h4',{text:'How to do it'}),controlChoice,task,el('div',{class:'ws-training-instruction-nav'},back,count,next),el('details',{},el('summary',{text:'Complete directions'}),el('h4',{text:'Assigned task and example values'}),directions('p',step[1]),el('ol',{},...guide.how.map(t=>directions('li',t)))));
     }
     body.append(el('section',{id:'trainingHint',class:'ws-training-hint','aria-label':'Training hint',hidden:''},el('strong',{text:'Helpful hint'}),directions('p',step[2])));
     hint.setAttribute('aria-expanded','false');for(const a of ['title','aria-label','data-tooltip'])hint.setAttribute(a,'Show hint');
@@ -160,7 +161,7 @@ export async function mountTraining(shell,ctx) {
  async function openTarget(){
   if(busy)return;const l=current(),index=stepIndex();if(!l)return;
   await ctx.navigate(l.module,l.key||'');if(current()?.id!==l.id||stepIndex()!==index)return;
-  clearTarget();const target=l.targets?.[index];
+  clearTarget();const guide=l.guides?.[index];const target=guide?.controlTargets?{selector:guide.controlTargets[instructionPosition],help:guide.how[instructionPosition]+' Location: '+guide.where}:l.targets?.[index];
   if(!target){say('Training target is unavailable. Retry loading training or ask your trainer.',true);return;}
   const node=[...document.querySelectorAll(target.selector)].find(n=>n.getClientRects().length&&!n.closest('[hidden]')&&!n.closest('dialog:not([open])'));
   if(node){node.classList.add('ws-training-target');node.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});say(target.help);}

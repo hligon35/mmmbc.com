@@ -21,6 +21,8 @@
     "prepare": "npm run build:cf",
     "verify:admin-delivery": "node scripts/verify_admin_delivery.mjs",
     "test:training:browser": "npm run build:cf && npm run verify:admin-delivery && node scripts/test_training_browser.mjs",
+    "audit:training": "node scripts/audit_training_coverage.mjs",
+    "test:training:coverage:browser": "npm run build:cf && npm run verify:admin-delivery && node scripts/test_training_coverage_browser.mjs",
     "test:training": "node --test src/training*.test.mjs src/admin-delivery.test.mjs",
     "test:admin:browser": "npm run build:cf && npm run verify:admin-delivery && node scripts/test_admin_browser.mjs",
     "test:workspace:browser": "npm run test:admin:browser",
@@ -31,6 +33,7 @@
     "jose": "^6.2.12"
   },
   "devDependencies": {
+    "acorn": "^8.15.0",
     "playwright": "^1.63.0",
     "wrangler": "^4.131.1"
   }

@@ -32,7 +32,7 @@ export async function api(path,options={}) {
 }
 export function showError(container,error,retry) {
   const node=el('div',{class:'ws-error',role:'alert'},el('p',{text:error.message || String(error)}));
-  if(retry)node.append(button('Try Again',retry,{symbol:'refresh'}));
+  if(retry)node.append(window.MMAdminControl("workspace/shared.mjs:showError:button:button:1",button('Try Again',retry,{symbol:'refresh'})));
   container.replaceChildren(node);
 }
 export const heading = (title,description,...actions) => el('header',{class:'ws-module-head'},el('div',{},el('p',{class:'ws-eyebrow',text:'CHURCH OPERATIONS'}),el('h1',{text:title}),el('p',{class:'ws-muted',text:description})),el('div',{class:'ws-actions'},...actions));

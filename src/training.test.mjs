@@ -16,7 +16,7 @@ test('training requires preview hostname and explicit feature flag; roles receiv
  assert.equal(trainingEnabled(new Request(origin),{ENVIRONMENT:'production',TRAINING_ENABLED:'true'}),false);
  assert.equal(trainingEnabled(new Request('https://mmmbc.com'),{ENVIRONMENT:'preview',TRAINING_ENABLED:'true'}),false);
  assert.equal(trainingEnabled(new Request(origin),{ENVIRONMENT:'preview'}),false);
- assert.deepEqual(trainingLessons(session,['support.send']).map(l=>l.module),['settings']);
+ assert.deepEqual([...new Set(trainingLessons(session,['support.send']).map(l=>l.module))],['settings']);
  assert.ok(trainingLessons(session,['directory.manage']).every(l=>l.module==='directory'));
 });
 test('fixtures apply to real migrated schema, are idempotent and retain edits; check saved states and R2',async()=>{
@@ -136,7 +136,7 @@ test('new configuration checks use real migrated tables for content, membership,
  DB.db.prepare('INSERT INTO events(id,title,event_date,event_time,created_at,updated_at) VALUES(?,?,?,?,?,?)').run('event',prefix+' Planning Meeting',new Date(Date.now()+7*86400000).toISOString().slice(0,10),'10:00',time,time);
  DB.db.prepare('INSERT INTO announcements(id,title,body,created_at,expires_at) VALUES(?,?,?,?,?)').run('announcement',prefix+' Welcome','Practice announcement',time,new Date(Date.parse(time)+7*86400000).toISOString());
  DB.db.prepare('INSERT INTO bulletins(id,title,file_key,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?)').run('bulletin',prefix+' Bulletin','practice.pdf',time,new Date(Date.now()+86400000).toISOString(),time);
- DB.db.prepare('INSERT INTO directory_groups(id,name,created_at,updated_at) VALUES(?,?,?,?)').run('group',prefix+' Group',time,time);
+ DB.db.prepare('INSERT INTO directory_groups(id,name,description,created_at,updated_at) VALUES(?,?,?,?,?)').run('group',prefix+' Group','Practice group',time,time);
  DB.db.prepare('INSERT INTO directory_group_members(id,group_id,contact_id,joined_at) VALUES(?,?,?,?)').run('member','group',id+'-visitor',time);
  DB.db.prepare('INSERT INTO newsletter_lists(id,name,created_at,updated_at) VALUES(?,?,?,?)').run('list',prefix+' List',time,time);
  DB.db.prepare('INSERT INTO newsletter_list_members(id,list_id,subscriber_id,added_at) VALUES(?,?,?,?)').run('list-member','list',id+'-subscriber',time);

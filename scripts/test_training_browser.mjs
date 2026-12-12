@@ -126,6 +126,6 @@ try{
   await panel.getByText('Your practice was reset.',{exact:false}).waitFor();
   assert.equal(env.DB.sqlite.prepare('SELECT progress_json FROM training_sessions').get().progress_json,'{}');
  });
- assert.ok(!requestedAssets.some(p=>/training-(lessons|curriculum)\.mjs$/.test(p)));
+ assert.ok(!requestedAssets.some(p=>/training-(lessons|curriculum|control-reference|reference-lessons)\.mjs$/.test(p)));
  assert.deepEqual(errors,[]);console.log('Authenticated preview training browser checks passed.');
 }catch(error){console.error('BROWSER STATE',await panel.innerText().catch(()=>''),errors);await fs.mkdir('artifacts/training',{recursive:true});await page.screenshot({path:'artifacts/training/failure.png'});throw error;}finally{await browser.close();env.DB.sqlite.close();}

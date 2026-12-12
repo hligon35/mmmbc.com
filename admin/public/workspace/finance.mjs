@@ -23,7 +23,7 @@ export function financeRecorder(ctx) {
   const tabButtons=new Map();
 
   for(const def of [['record','edit_note','Record Money'],['review','receipt_long','Review Transactions'],['reports','print','Reports & Printing'],['zeffy','volunteer_activism','Zeffy Donations']]){
-    const btn=button(def[2],()=>requestTab(def[0]),{symbol:def[1]});
+    const btn=window.MMAdminControl("workspace/finance.mjs:financeRecorder:btn:button:1",button(def[2],()=>requestTab(def[0]),{symbol:def[1]}));
     btn.setAttribute('role','tab');btn.dataset.financeTab=def[0];tabs.append(btn);tabButtons.set(def[0],btn);
   }
 
@@ -44,12 +44,12 @@ export function financeRecorder(ctx) {
   function confirmDialog(title,message,onConfirm,options={}){
     const dialog=el('dialog',{class:'ws-dialog'});
     const form=el('form',{method:'dialog',class:'ws-dialog-card'});
-    const input=options.inputLabel?el('textarea',{class:'ws-dialog-textarea','aria-label':options.inputLabel,placeholder:options.inputLabel,rows:'4'}):null;
-    const cancel=el('button',{type:'submit',class:'ws-button'},icon('close'),el('span',{text:'Cancel'}));
-    const ok=button(options.confirmText||'Confirm',()=>{
+    const input=options.inputLabel?window.MMAdminControl("workspace/finance.mjs:confirmDialog:input:textarea:1",el('textarea',{class:'ws-dialog-textarea','aria-label':options.inputLabel,placeholder:options.inputLabel,rows:'4'})):null;
+    const cancel=window.MMAdminControl("workspace/finance.mjs:confirmDialog:cancel:button:1",el('button',{type:'submit',class:'ws-button'},icon('close'),el('span',{text:'Cancel'})));
+    const ok=window.MMAdminControl("workspace/finance.mjs:confirmDialog:ok:button:1",button(options.confirmText||'Confirm',()=>{
       if(input&&!text(input.value).trim()){input.focus();return;}
       dialog.close();onConfirm(input?text(input.value).trim():'');
-    },{symbol:options.danger?'block':'check',primary:!options.danger});
+    },{symbol:options.danger?'block':'check',primary:!options.danger}));
     if(options.danger)ok.classList.add('ws-danger');
     form.append(el('h2',{text:title}),el('p',{class:'ws-muted',text:message}),input||'',el('div',{class:'ws-actions'},cancel,ok));
     dialog.append(form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
@@ -80,7 +80,7 @@ export function financeRecorder(ctx) {
     return el('label',{class:'ws-finance-field'},el('span',{text:label}),node,hint?el('small',{class:'ws-muted',text:hint}):null);
   }
   function selectControl(label,values,value='',required=true){
-    const select=el('select',{'aria-label':label},el('option',{value:'',text:'Choose '+label.toLowerCase()+'…'}),...values.map(v=>el('option',{value:v,text:v})));
+    const select=window.MMAdminControl("workspace/finance.mjs:selectControl:select:select:1",el('select',{'aria-label':label},el('option',{value:'',text:'Choose '+label.toLowerCase()+'…'}),...values.map(v=>el('option',{value:v,text:v}))));
     select.value=value;if(required)select.required=true;return select;
   }
   function remember(key,node){
@@ -98,7 +98,7 @@ export function financeRecorder(ctx) {
     const list=el('ol',{class:'ws-finance-progress','aria-label':'Entry steps'});
     const labels=['Money Type','Details','Payment','Review'];
     labels.forEach((label,index)=>{
-      const btn=button(index===0?'1 '+label:String(index+1),()=>{if(index<=state.step){state.step=index;renderRecord();}},{symbol:index===state.step?'radio_button_checked':'radio_button_unchecked'});
+      const btn=window.MMAdminControl("workspace/finance.mjs:progress:btn:button:1",button(index===0?'1 '+label:String(index+1),()=>{if(index<=state.step){state.step=index;renderRecord();}},{symbol:index===state.step?'radio_button_checked':'radio_button_unchecked'}));
       btn.disabled=index>state.step;btn.setAttribute('aria-current',index===state.step?'step':'false');list.append(el('li',{},btn));
     });
     return list;
@@ -123,32 +123,32 @@ export function financeRecorder(ctx) {
     const panel=el('div',{class:'ws-finance-wizard-panel'});
 
     if(state.step===0){
-      const received=button('Money Received',()=>{state.draft.type='income';state.dirty=true;renderRecord();},{symbol:'south_west',primary:state.draft.type==='income'});
-      const spent=button('Money Spent',()=>{state.draft.type='expense';state.dirty=true;renderRecord();},{symbol:'north_east',primary:state.draft.type==='expense'});
-      panel.append(el('h3',{text:'What are you recording?'}),el('div',{class:'ws-finance-direction'},received,spent),button('Continue',()=>{state.step=1;renderRecord();},{symbol:'arrow_forward',primary:true}));
+      const received=window.MMAdminControl("workspace/finance.mjs:renderRecord:received:button:1",button('Money Received',()=>{state.draft.type='income';state.dirty=true;renderRecord();},{symbol:'south_west',primary:state.draft.type==='income'}));
+      const spent=window.MMAdminControl("workspace/finance.mjs:renderRecord:spent:button:1",button('Money Spent',()=>{state.draft.type='expense';state.dirty=true;renderRecord();},{symbol:'north_east',primary:state.draft.type==='expense'}));
+      panel.append(el('h3',{text:'What are you recording?'}),el('div',{class:'ws-finance-direction'},received,spent),window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:1",button('Continue',()=>{state.step=1;renderRecord();},{symbol:'arrow_forward',primary:true})));
     }
     if(state.step===1){
-      const date=remember('date',el('input',{type:'date',value:state.draft.date,required:''}));
-      const category=remember('category',selectControl('Category',state.meta.categories||[],state.draft.category));
-      const fund=remember('fund',selectControl('Fund',state.meta.funds||[],state.draft.fund));
-      const amount=remember('amount',el('input',{type:'number',min:'0.01',step:'0.01',inputmode:'decimal',value:state.draft.amount,placeholder:'0.00',required:''}));
-      const actions=el('div',{class:'ws-actions'},button('Back',()=>{state.step=0;renderRecord();},{symbol:'arrow_back'}));
-      if(can('finance.manage_lists'))actions.append(button('Manage Categories & Funds',openListManager,{symbol:'tune'}));
-      actions.append(button('Continue',()=>{const err=validateDetails();if(err){notice(err);return;}state.step=2;renderRecord();},{symbol:'arrow_forward',primary:true}));
+      const date=remember('date',window.MMAdminControl("workspace/finance.mjs:renderRecord:date:input:1",el('input',{type:'date',value:state.draft.date,required:''})));
+      const category=remember('category',window.MMAdminControl("workspace/finance.mjs:renderRecord:category:selectControl:1",selectControl('Category',state.meta.categories||[],state.draft.category)));
+      const fund=remember('fund',window.MMAdminControl("workspace/finance.mjs:renderRecord:fund:selectControl:1",selectControl('Fund',state.meta.funds||[],state.draft.fund)));
+      const amount=remember('amount',window.MMAdminControl("workspace/finance.mjs:renderRecord:amount:input:1",el('input',{type:'number',min:'0.01',step:'0.01',inputmode:'decimal',value:state.draft.amount,placeholder:'0.00',required:''})));
+      const actions=el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderRecord:actions:button:1",button('Back',()=>{state.step=0;renderRecord();},{symbol:'arrow_back'})));
+      if(can('finance.manage_lists'))actions.append(window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:2",button('Manage Categories & Funds',openListManager,{symbol:'tune'})));
+      actions.append(window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:3",button('Continue',()=>{const err=validateDetails();if(err){notice(err);return;}state.step=2;renderRecord();},{symbol:'arrow_forward',primary:true})));
       panel.append(el('div',{class:'ws-finance-grid'},field(state.draft.type==='expense'?'Date spent':'Date received',date),field('Category',category),field('Fund',fund),field('Amount',amount)),actions);
     }
     if(state.step===2){
-      const method=remember('method',selectControl('Payment method',['Cash','Check','Card','ACH / Bank','Online','Other'],state.draft.method,false));
-      const party=remember('party',el('input',{type:'text',maxlength:'120',value:state.draft.party,placeholder:state.draft.type==='expense'?'Paid to':'Received from'}));
-      const memo=remember('memo',el('textarea',{maxlength:'500',rows:'3',placeholder:'Memo / notes',text:state.draft.memo}));
+      const method=remember('method',window.MMAdminControl("workspace/finance.mjs:renderRecord:method:selectControl:1",selectControl('Payment method',['Cash','Check','Card','ACH / Bank','Online','Other'],state.draft.method,false)));
+      const party=remember('party',window.MMAdminControl("workspace/finance.mjs:renderRecord:party:input:1",el('input',{type:'text',maxlength:'120',value:state.draft.party,placeholder:state.draft.type==='expense'?'Paid to':'Received from'})));
+      const memo=remember('memo',window.MMAdminControl("workspace/finance.mjs:renderRecord:memo:textarea:1",el('textarea',{maxlength:'500',rows:'3',placeholder:'Memo / notes',text:state.draft.memo})));
       panel.append(el('div',{class:'ws-finance-grid'},field('Payment method',method,'Optional'),field(state.draft.type==='expense'?'Paid to':'Received from',party,'Optional'),field('Memo',memo,'Optional')),
-        el('div',{class:'ws-actions'},button('Back',()=>{state.step=1;renderRecord();},{symbol:'arrow_back'}),button('Review Entry',()=>{state.step=3;renderRecord();},{symbol:'arrow_forward',primary:true})));
+        el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:4",button('Back',()=>{state.step=1;renderRecord();},{symbol:'arrow_back'})),window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:5",button('Review Entry',()=>{state.step=3;renderRecord();},{symbol:'arrow_forward',primary:true}))));
     }
     if(state.step===3){
       const review=el('dl',{class:'ws-finance-review'});
       const rows=[['Type',state.draft.type==='expense'?'Money Spent':'Money Received'],['Date',state.draft.date],['Category',state.draft.category],['Fund',state.draft.fund],['Amount',money(Math.round(Number(state.draft.amount||0)*100))],['Payment method',state.draft.method||'—'],[state.draft.type==='expense'?'Paid to':'Received from',state.draft.party||'—'],['Memo',state.draft.memo||'—']];
       for(const row of rows)review.append(el('dt',{text:row[0]}),el('dd',{text:row[1]}));
-      panel.append(el('h3',{text:'Review this entry'}),review,el('div',{class:'ws-actions'},button('Back',()=>{state.step=2;renderRecord();},{symbol:'arrow_back'}),button(state.editingId?'Save Changes':'Save Entry',saveEntry,{symbol:'save',primary:true})));
+      panel.append(el('h3',{text:'Review this entry'}),review,el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:6",button('Back',()=>{state.step=2;renderRecord();},{symbol:'arrow_back'})),window.MMAdminControl("workspace/finance.mjs:renderRecord:button:button:7",button(state.editingId?'Save Changes':'Save Entry',saveEntry,{symbol:'save',primary:true}))));
     }
     wizard.append(panel);
     content.replaceChildren(el('div',{class:'ws-finance-top'},wizard,incomeExpenseVisual()));
@@ -167,25 +167,25 @@ export function financeRecorder(ctx) {
   function renderSaved(){
     const e=state.saved;
     content.replaceChildren(el('div',{class:'ws-finance-saved'},icon('check_circle'),el('h2',{text:'Entry Saved'}),el('p',{text:(e.type==='expense'?'Money Spent: ':'Money Received: ')+money(e.amountCents)}),
-      el('div',{class:'ws-actions'},button('Print Receipt',()=>printReceipts([e]),{symbol:'print'}),button('Review Transaction',()=>{state.filters.q=e.party||e.category;state.saved=null;setTab('review');loadReview();},{symbol:'receipt_long'}),button('Record Another',()=>{resetWizard();renderRecord();},{symbol:'add',primary:true}))));
+      el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderSaved:button:button:1",button('Print Receipt',()=>printReceipts([e]),{symbol:'print'})),window.MMAdminControl("workspace/finance.mjs:renderSaved:button:button:2",button('Review Transaction',()=>{state.filters.q=e.party||e.category;state.saved=null;setTab('review');loadReview();},{symbol:'receipt_long'})),window.MMAdminControl("workspace/finance.mjs:renderSaved:button:button:3",button('Record Another',()=>{resetWizard();renderRecord();},{symbol:'add',primary:true})))));
   }
   function openListManager(){
     const dialog=el('dialog',{class:'ws-dialog'}),form=el('form',{method:'dialog',class:'ws-dialog-card ws-finance-list-manager'});
     const categories=[...(state.meta.categories||[])],funds=[...(state.meta.funds||[])];
     function section(title,list){
-      const input=el('input',{type:'text','aria-label':'Add '+title,placeholder:'Add '+title.toLowerCase().replace(/s$/,'')});
+      const input=window.MMAdminControl("workspace/finance.mjs:section:input:input:1",el('input',{type:'text','aria-label':'Add '+title,placeholder:'Add '+title.toLowerCase().replace(/s$/,'')}));
       const chips=el('div',{class:'ws-finance-chip-list'});
       function draw(){
         chips.replaceChildren(...list.map((value,index)=>{
-          const remove=button('',()=>{if(list.length>1){list.splice(index,1);draw();}},{symbol:'close','aria-label':'Remove '+value,title:'Remove '+value});
+          const remove=window.MMAdminControl("workspace/finance.mjs:draw:remove:button:1",button('',()=>{if(list.length>1){list.splice(index,1);draw();}},{symbol:'close','aria-label':'Remove '+value,title:'Remove '+value}));
           return el('span',{class:'ws-finance-chip'},el('span',{text:value}),remove);
         }));
       }
       draw();
-      return el('section',{},el('h3',{text:title}),el('div',{class:'ws-inline-form'},input,button('Add',()=>{const value=text(input.value).trim();if(value&&!list.some(x=>x.toLowerCase()===value.toLowerCase())){list.push(value);list.sort((a,b)=>a.localeCompare(b));input.value='';draw();}},{symbol:'add'})),chips);
+      return el('section',{},el('h3',{text:title}),el('div',{class:'ws-inline-form'},input,window.MMAdminControl("workspace/finance.mjs:section:button:button:1",button('Add',()=>{const value=text(input.value).trim();if(value&&!list.some(x=>x.toLowerCase()===value.toLowerCase())){list.push(value);list.sort((a,b)=>a.localeCompare(b));input.value='';draw();}},{symbol:'add'}))),chips);
     }
-    const cancel=el('button',{type:'submit',class:'ws-button',text:'Cancel'});
-    const save=button('Save Lists',async()=>{try{const data=await api('/api/admin/workspace/finance/meta',{method:'PUT',body:JSON.stringify({categories,funds})});state.meta=data.meta;dialog.close();notice('Finance lists saved.');renderRecord();}catch(error){notice(error.message||String(error));}},{symbol:'save',primary:true});
+    const cancel=window.MMAdminControl("workspace/finance.mjs:openListManager:cancel:button:1",el('button',{type:'submit',class:'ws-button',text:'Cancel'}));
+    const save=window.MMAdminControl("workspace/finance.mjs:openListManager:save:button:1",button('Save Lists',async()=>{try{const data=await api('/api/admin/workspace/finance/meta',{method:'PUT',body:JSON.stringify({categories,funds})});state.meta=data.meta;dialog.close();notice('Finance lists saved.');renderRecord();}catch(error){notice(error.message||String(error));}},{symbol:'save',primary:true}));
     form.append(el('h2',{text:'Manage Categories & Funds'}),el('p',{class:'ws-muted',text:'Keep the simple recorder consistent without restoring the retired finance dashboard.'}),section('Categories',categories),section('Funds',funds),el('div',{class:'ws-actions'},cancel,save));
     dialog.append(form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
   }
@@ -200,43 +200,43 @@ export function financeRecorder(ctx) {
   }
   function renderReview(){
     const wrap=el('div',{class:'ws-finance-review-view'});
-    const search=el('input',{type:'search',placeholder:'Search transactions…','aria-label':'Search transactions',value:state.filters.q});
+    const search=window.MMAdminControl("workspace/finance.mjs:renderReview:search:input:1",el('input',{type:'search',placeholder:'Search transactions…','aria-label':'Search transactions',value:state.filters.q}));
     search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();state.filters.q=search.value;loadReview();}});
     const quick=el('div',{class:'ws-finance-direction'});
     for(const item of [['all','list','All'],['income','south_west','Money Received'],['expense','north_east','Money Spent']]){
-      quick.append(button(item[2],()=>{state.filters.type=item[0];loadReview();},{symbol:item[1],primary:state.filters.type===item[0]}));
+      quick.append(window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:1",button(item[2],()=>{state.filters.type=item[0];loadReview();},{symbol:item[1],primary:state.filters.type===item[0]})));
     }
-    const filters=el('details',{class:'ws-finance-filters'},el('summary',{text:'Filters'}));
-    const from=el('input',{type:'date',value:state.filters.from,'aria-label':'From date'}),to=el('input',{type:'date',value:state.filters.to,'aria-label':'Through date'});
-    const cat=selectControl('Category',state.meta.categories||[],state.filters.category,false);cat.firstChild.textContent='All categories';
-    const fund=selectControl('Fund',state.meta.funds||[],state.filters.fund,false);fund.firstChild.textContent='All funds';
-    const method=selectControl('Payment method',['Cash','Check','Card','ACH / Bank','Online','Other'],state.filters.method,false);method.firstChild.textContent='All payment methods';
+    const filters=el('details',{class:'ws-finance-filters'},window.MMAdminControl("workspace/finance.mjs:renderReview:filters:summary:1",el('summary',{text:'Filters'})));
+    const from=window.MMAdminControl("workspace/finance.mjs:renderReview:from:input:1",el('input',{type:'date',value:state.filters.from,'aria-label':'From date'})),to=window.MMAdminControl("workspace/finance.mjs:renderReview:to:input:1",el('input',{type:'date',value:state.filters.to,'aria-label':'Through date'}));
+    const cat=window.MMAdminControl("workspace/finance.mjs:renderReview:cat:selectControl:1",selectControl('Category',state.meta.categories||[],state.filters.category,false));cat.firstChild.textContent='All categories';
+    const fund=window.MMAdminControl("workspace/finance.mjs:renderReview:fund:selectControl:1",selectControl('Fund',state.meta.funds||[],state.filters.fund,false));fund.firstChild.textContent='All funds';
+    const method=window.MMAdminControl("workspace/finance.mjs:renderReview:method:selectControl:1",selectControl('Payment method',['Cash','Check','Card','ACH / Bank','Online','Other'],state.filters.method,false));method.firstChild.textContent='All payment methods';
     const preset=(days)=>{
       const end=new Date(),start=new Date(end);start.setDate(end.getDate()-(days-1));
       from.value=start.toISOString().slice(0,10);to.value=end.toISOString().slice(0,10);
     };
-    filters.append(el('div',{class:'ws-finance-filter-presets'},button('Last 7 Days',()=>preset(7),{symbol:'date_range'}),button('Last 30 Days',()=>preset(30),{symbol:'date_range'}),button('Last 90 Days',()=>preset(90),{symbol:'date_range'}),button('All Dates',()=>{from.value='';to.value='';},{symbol:'all_inclusive'})),
+    filters.append(el('div',{class:'ws-finance-filter-presets'},window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:2",button('Last 7 Days',()=>preset(7),{symbol:'date_range'})),window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:3",button('Last 30 Days',()=>preset(30),{symbol:'date_range'})),window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:4",button('Last 90 Days',()=>preset(90),{symbol:'date_range'})),window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:5",button('All Dates',()=>{from.value='';to.value='';},{symbol:'all_inclusive'}))),
       el('div',{class:'ws-finance-filter-grid'},field('From',from),field('Through',to),field('Category',cat),field('Fund',fund),field('Payment method',method)),
-      el('div',{class:'ws-actions'},button('Apply Filters',()=>{Object.assign(state.filters,{from:from.value,to:to.value,category:cat.value,fund:fund.value,method:method.value});loadReview();},{symbol:'filter_alt',primary:true}),button('Reset',()=>{state.filters={q:'',type:'all',from:'',to:'',category:'',fund:'',method:''};loadReview();},{symbol:'restart_alt'})));
-    const tools=el('div',{class:'ws-finance-review-toolbar'},quick,el('div',{class:'ws-finance-search'},search,button('',()=>{state.filters.q=search.value;loadReview();},{symbol:'search','aria-label':'Search',title:'Search'})),filters);
+      el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:6",button('Apply Filters',()=>{Object.assign(state.filters,{from:from.value,to:to.value,category:cat.value,fund:fund.value,method:method.value});loadReview();},{symbol:'filter_alt',primary:true})),window.MMAdminControl("workspace/finance.mjs:renderReview:button:button:7",button('Reset',()=>{state.filters={q:'',type:'all',from:'',to:'',category:'',fund:'',method:''};loadReview();},{symbol:'restart_alt'}))));
+    const tools=el('div',{class:'ws-finance-review-toolbar'},quick,el('div',{class:'ws-finance-search'},search,window.MMAdminControl("workspace/finance.mjs:renderReview:tools:button:1",button('',()=>{state.filters.q=search.value;loadReview();},{symbol:'search','aria-label':'Search',title:'Search'}))),filters);
     const table=el('table',{class:'ws-table ws-finance-table'},el('thead',{},el('tr',{},...['Date','Description','Money In','Money Out','Actions'].map(v=>el('th',{text:v})))));
     const tbody=el('tbody');
     for(const entry of state.rows){
       const detail=el('tr',{class:'ws-finance-detail-row',hidden:''},el('td',{colspan:'5'},entryDetails(entry)));
-      const view=button('',()=>{detail.hidden=!detail.hidden;},{symbol:'visibility','aria-label':'View transaction',title:'View'});
-      const edit=button('',()=>startEdit(entry),{symbol:'edit','aria-label':'Edit transaction',title:'Edit'});edit.disabled=entry.status==='voided'||!can('finance.edit_void');
-      const receipt=button('Receipt',()=>printReceipts([entry]),{symbol:'print'});
-      const voidBtn=button('Void',()=>voidEntry(entry),{symbol:'block'});voidBtn.disabled=entry.status==='voided'||!can('finance.edit_void');if(!voidBtn.disabled)voidBtn.classList.add('ws-danger');
+      const view=window.MMAdminControl("workspace/finance.mjs:renderReview:view:button:1",button('',()=>{detail.hidden=!detail.hidden;},{symbol:'visibility','aria-label':'View transaction',title:'View'}));
+      const edit=window.MMAdminControl("workspace/finance.mjs:renderReview:edit:button:1",button('',()=>startEdit(entry),{symbol:'edit','aria-label':'Edit transaction',title:'Edit'}));edit.disabled=entry.status==='voided'||!can('finance.edit_void');
+      const receipt=window.MMAdminControl("workspace/finance.mjs:renderReview:receipt:button:1",button('Receipt',()=>printReceipts([entry]),{symbol:'print'}));
+      const voidBtn=window.MMAdminControl("workspace/finance.mjs:renderReview:voidBtn:button:1",button('Void',()=>voidEntry(entry),{symbol:'block'}));voidBtn.disabled=entry.status==='voided'||!can('finance.edit_void');if(!voidBtn.disabled)voidBtn.classList.add('ws-danger');
       tbody.append(el('tr',{class:entry.status==='voided'?'ws-finance-row-voided':''},el('td',{text:entry.date}),el('td',{},entryDescription(entry)),el('td',{text:entry.type==='income'&&entry.status!=='voided'?money(entry.amountCents):''}),el('td',{text:entry.type==='expense'&&entry.status!=='voided'?money(entry.amountCents):''}),el('td',{},el('div',{class:'ws-actions ws-actions--compact'},view,edit,receipt,voidBtn))),detail);
     }
     table.append(tbody);
     const cards=el('div',{class:'ws-finance-mobile-cards'});
     for(const entry of state.rows){
       const details=entryDetails(entry);details.hidden=true;
-      const view=button('View',()=>{details.hidden=!details.hidden;},{symbol:'visibility'});
-      const edit=button('Edit',()=>startEdit(entry),{symbol:'edit'});edit.disabled=entry.status==='voided'||!can('finance.edit_void');
-      const receipt=button('Receipt',()=>printReceipts([entry]),{symbol:'print'});
-      const voidBtn=button('Void',()=>voidEntry(entry),{symbol:'block'});voidBtn.disabled=entry.status==='voided'||!can('finance.edit_void');if(!voidBtn.disabled)voidBtn.classList.add('ws-danger');
+      const view=window.MMAdminControl("workspace/finance.mjs:renderReview:view:button:2",button('View',()=>{details.hidden=!details.hidden;},{symbol:'visibility'}));
+      const edit=window.MMAdminControl("workspace/finance.mjs:renderReview:edit:button:2",button('Edit',()=>startEdit(entry),{symbol:'edit'}));edit.disabled=entry.status==='voided'||!can('finance.edit_void');
+      const receipt=window.MMAdminControl("workspace/finance.mjs:renderReview:receipt:button:2",button('Receipt',()=>printReceipts([entry]),{symbol:'print'}));
+      const voidBtn=window.MMAdminControl("workspace/finance.mjs:renderReview:voidBtn:button:2",button('Void',()=>voidEntry(entry),{symbol:'block'}));voidBtn.disabled=entry.status==='voided'||!can('finance.edit_void');if(!voidBtn.disabled)voidBtn.classList.add('ws-danger');
       cards.append(el('article',{class:'ws-finance-mobile-card '+(entry.status==='voided'?'ws-finance-row-voided':'')},
         el('div',{class:'ws-finance-mobile-card-head'},el('strong',{text:entry.category}),el('strong',{text:money(entry.amountCents)})),
         el('p',{class:'ws-muted',text:entry.date+' · '+[entry.fund,entry.method,entry.party].filter(Boolean).join(' · ')}),
@@ -292,12 +292,12 @@ export function financeRecorder(ctx) {
   }
   function openReceiptSelector(){
     const dialog=el('dialog',{class:'ws-dialog'}),form=el('form',{method:'dialog',class:'ws-dialog-card ws-finance-receipt-picker'});
-    const search=el('input',{type:'search',placeholder:'Search transactions…','aria-label':'Search receipt transactions'}),list=el('div',{class:'ws-finance-receipt-list'}),count=el('p',{class:'ws-muted'}),selected=new Set();
+    const search=window.MMAdminControl("workspace/finance.mjs:openReceiptSelector:search:input:1",el('input',{type:'search',placeholder:'Search transactions…','aria-label':'Search receipt transactions'})),list=el('div',{class:'ws-finance-receipt-list'}),count=el('p',{class:'ws-muted'}),selected=new Set();
     function draw(){
-      const q=text(search.value).toLowerCase(),rows=state.rows.filter(e=>!q||contains(e,q));list.replaceChildren(...rows.map(e=>{const cb=el('input',{type:'checkbox',value:e.id});cb.checked=selected.has(e.id);cb.addEventListener('change',()=>{cb.checked?selected.add(e.id):selected.delete(e.id);count.textContent=selected.size+' selected';});return el('label',{class:'ws-finance-receipt-item'},cb,el('span',{text:e.date+' · '+e.category+' · '+money(e.amountCents)}));}));count.textContent=selected.size+' selected';
+      const q=text(search.value).toLowerCase(),rows=state.rows.filter(e=>!q||contains(e,q));list.replaceChildren(...rows.map(e=>{const cb=window.MMAdminControl("workspace/finance.mjs:draw:cb:input:1",el('input',{type:'checkbox',value:e.id}));cb.checked=selected.has(e.id);cb.addEventListener('change',()=>{cb.checked?selected.add(e.id):selected.delete(e.id);count.textContent=selected.size+' selected';});return el('label',{class:'ws-finance-receipt-item'},cb,el('span',{text:e.date+' · '+e.category+' · '+money(e.amountCents)}));}));count.textContent=selected.size+' selected';
     }
     search.addEventListener('input',draw);
-    form.append(el('h2',{text:'Print Selected Receipts'}),search,el('div',{class:'ws-actions'},button('Select All',()=>{for(const e of state.rows)selected.add(e.id);draw();},{symbol:'done_all'}),button('Clear',()=>{selected.clear();draw();},{symbol:'clear_all'})),count,list,el('div',{class:'ws-actions'},el('button',{type:'submit',class:'ws-button',text:'Cancel'}),button('Print Selected',()=>printReceipts(state.rows.filter(e=>selected.has(e.id))),{symbol:'print',primary:true})));
+    form.append(el('h2',{text:'Print Selected Receipts'}),search,el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:openReceiptSelector:button:button:1",button('Select All',()=>{for(const e of state.rows)selected.add(e.id);draw();},{symbol:'done_all'})),window.MMAdminControl("workspace/finance.mjs:openReceiptSelector:button:button:2",button('Clear',()=>{selected.clear();draw();},{symbol:'clear_all'}))),count,list,el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:openReceiptSelector:button:button:3",el('button',{type:'submit',class:'ws-button',text:'Cancel'})),window.MMAdminControl("workspace/finance.mjs:openReceiptSelector:button:button:4",button('Print Selected',()=>printReceipts(state.rows.filter(e=>selected.has(e.id))),{symbol:'print',primary:true}))));
     dialog.append(form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();draw();
   }
   function dateRange(kind){
@@ -335,9 +335,9 @@ export function financeRecorder(ctx) {
     state.rows=data.entries||[];
     const moneyFlow=data.moneyFlow||{incomeCents:0,expenseCents:0,netCents:0};
     const reportGiving=data.giving||{tithesCents:0,offeringsCents:0};
-    const rangeButtons=el('div',{class:'ws-actions'},button('This Week',()=>{state.reportRange='week';loadReports();},{primary:state.reportRange==='week'}),button('This Month',()=>{state.reportRange='month';loadReports();},{primary:state.reportRange==='month'}));
-    const exportControls=el('div',{class:'ws-actions'},button('CSV',exportCsv,{symbol:'download'}),button('Google Sheets',googleSheetsHandoff,{symbol:'table_view'}));
-    const actions=el('div',{class:'ws-finance-report-actions'},reportAction('Print Transaction History','Prints the transaction list using your current report range.',button('Print Transaction History',()=>printHistory(state.rows),{symbol:'print',primary:true})),reportAction('Print Selected Receipts','Search and select one, multiple, or all transactions to print as receipts.',button('Print Selected Receipts',openReceiptSelector,{symbol:'receipt_long',primary:true})),reportAction('Export Transactions','Export the current transaction list as CSV or into a new Google Sheet.',exportControls));
+    const rangeButtons=el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderReports:rangeButtons:button:1",button('This Week',()=>{state.reportRange='week';loadReports();},{primary:state.reportRange==='week'})),window.MMAdminControl("workspace/finance.mjs:renderReports:rangeButtons:button:2",button('This Month',()=>{state.reportRange='month';loadReports();},{primary:state.reportRange==='month'})));
+    const exportControls=el('div',{class:'ws-actions'},window.MMAdminControl("workspace/finance.mjs:renderReports:exportControls:button:1",button('CSV',exportCsv,{symbol:'download'})),window.MMAdminControl("workspace/finance.mjs:renderReports:exportControls:button:2",button('Google Sheets',googleSheetsHandoff,{symbol:'table_view'})));
+    const actions=el('div',{class:'ws-finance-report-actions'},reportAction('Print Transaction History','Prints the transaction list using your current report range.',window.MMAdminControl("workspace/finance.mjs:renderReports:actions:button:1",button('Print Transaction History',()=>printHistory(state.rows),{symbol:'print',primary:true}))),reportAction('Print Selected Receipts','Search and select one, multiple, or all transactions to print as receipts.',window.MMAdminControl("workspace/finance.mjs:renderReports:actions:button:2",button('Print Selected Receipts',openReceiptSelector,{symbol:'receipt_long',primary:true}))),reportAction('Export Transactions','Export the current transaction list as CSV or into a new Google Sheet.',exportControls));
     const moneyFlowCard=chartCard('Money Flow',moneyFlow.incomeCents||0,moneyFlow.expenseCents||0,{a:'Money Received',b:'Money Spent'},'All Recorded Transactions');
     moneyFlowCard.dataset.financeChart='money-flow';
     const givingCard=chartCard('Giving Breakdown',reportGiving.tithesCents||0,reportGiving.offeringsCents||0,{a:'Tithes',b:'Offerings',total:true},state.reportRange==='week'?'This Week':'This Month');
@@ -380,7 +380,7 @@ export function financeRecorder(ctx) {
   window.addEventListener('beforeunload',event=>{if(state.dirty&&!state.saved){event.preventDefault();event.returnValue='';}});
 
   setTab('record');body.append(tabs,content);
-  root.append(heading('Church Finances','Record gifts and expenses, review transactions, and print lightweight reports.',button('Refresh',()=>{if(state.tab==='zeffy')donations.open();else if(state.tab==='review')loadReview();else if(state.tab==='reports')loadReports();else loadBase();},{symbol:'refresh'})),body);
+  root.append(heading('Church Finances','Record gifts and expenses, review transactions, and print lightweight reports.',window.MMAdminControl("workspace/finance.mjs:financeRecorder:button:button:1",button('Refresh',()=>{if(state.tab==='zeffy')donations.open();else if(state.tab==='review')loadReview();else if(state.tab==='reports')loadReports();else loadBase();},{symbol:'refresh'}))),body);
   loadBase();
   return {root,open:async route=>{const requested=route?.params?.view||route?.key||'';if(['record','review','reports','zeffy'].includes(requested))setTab(requested);if(state.tab==='zeffy'){render();return;}await loadBase();render();}};
 }

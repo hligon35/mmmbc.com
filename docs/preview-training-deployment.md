@@ -102,3 +102,10 @@ npx wrangler deploy --dry-run --config wrangler.preview.generated.json
 The implementation validation used a deliberately fictional database UUID and audience for that local dry-run. Those values are not deployment credentials. Generate a new config using the actual preview settings by running `npm run deploy:preview` as documented above. Do not reuse the local dry-run config for a real deployment.
 
 See [interactive training](interactive-training.md) for request recovery, prerequisites, replay scope and registry limitations, and [validation results](training-validation.md) for checks completed locally.
+
+
+## Field coverage expansion
+
+The expanded wizard adds eleven role-filtered Field reference lessons (37 topics) without changing saved progress IDs. Run `npm run audit:training`, `npm run test:training`, and `npm run test:training:coverage:browser` before pushing preview changes. The entry requires `control-contracts.js` before admin renderers, and delivery verification fingerprints that helper and both reference modules. See [the complete control audit](admin-control-audit.md) and [validation results](training-validation.md).
+
+No new database migration is required for the field reference expansion. Existing preview migrations through 0022 remain required. Continue deploying only with `npm run deploy:preview` and actual preview settings; production configuration is unchanged.

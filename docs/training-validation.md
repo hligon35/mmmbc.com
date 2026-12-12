@@ -1,30 +1,59 @@
-# Training wizard validation — 2026-12-11
+# Training field-coverage validation — 2026-12-11
 
-Changes were developed on `preview` from `cd8650d`. No production merge or deployment was performed.
+This expansion was developed on `preview` from `be69346`. No production merge or deployment was performed.
+
+## Audit result
+
+The independent HTML/JavaScript inventory maps **415 control declarations/families** to **37 reference topics**: 173 active HTML declarations and 242 JavaScript factory, template, prompt or interaction declarations. It follows the active import graph and executable module panel definitions. Fifty-two hidden/decorative HTML declarations, fifteen dormant/helper source declarations, the disabled Profile Manager and the replaced legacy dashboard have explicit exclusion reasons in [the full field table](admin-control-audit.md).
+
+Repeated record rows, parameterized controls and desktop/mobile mirrors are families, not a count of church records. Every covered declaration has individual guidance, an explicit target or native-prompt entry point, and applicable select choices/HTML constraints. The wizard adds eleven Field reference lessons without changing original lesson IDs or step counts. Administrator now has 43 lessons / 77 steps.
+
+| Role | Total lessons | Steps | New reference lessons |
+| --- | --- | --- | --- |
+| Administrator | 43 | 77 | 11 |
+| Website Manager | 31 | 59 | 9 |
+| Finance Entry | 14 | 33 | 4 |
+| Finance Officer | 18 | 37 | 4 |
+| Support Viewer | 2 | 6 | 1 |
 
 ## Completed checks
 
 | Check | Result |
 | --- | --- |
-| `npm run test:training` | 20/20 passed: training behavior, authenticated permissions/progress/prerequisites/reset, request cancellation/timeouts, text formatting and delivery fingerprints |
-| `npm run test:training:browser` | All 10 scenarios passed in installed Chrome with the real authenticated preview Worker, isolated migrated SQLite/R2 and intercepted local browser requests |
-| `npm run build:cf` and `npm run verify:admin-delivery` | Passed; every required training asset is fingerprinted and verified |
-| Preview local D1 migrations | All migrations through `0022_training_replay.sql` applied successfully with Wrangler/Miniflare |
-| Preview Worker dry-run | Passed with generated preview-only bindings and fictional local UUID/audience; no deployment occurred |
-| Full `npm test` | 170 tests: 161 passed, 9 failed; all nine failure names reproduced on original preview code |
+| `npm run audit:training` | Passed: 415 declarations / 37 topics; checked-in table matches guidance and reviewed source |
+| `npm run test:training` | 26/26 passed: original training regressions, coverage parser/gates, permissions, prerequisites, reset isolation and delivery fingerprints |
+| `npm run test:training:browser` | All ten original authenticated wizard scenarios passed |
+| `npm run test:training:coverage:browser` | 75 authenticated UI states passed across all five roles; 327/415 declarations observed directly in the DOM |
+| Long reference lesson checks | Passed at 390×844, 844×390 and 390×300; field selection survives hints, keyboard focus remains usable, and controls stay within viewport bounds |
+| `npm run build:cf` / `npm run verify:admin-delivery` | Passed, including the required control-contract helper loading before renderers and both reference modules |
+| Preview Worker dry-run | Passed with preview-only generated bindings and fictional local UUID/audience; no deployment occurred |
+| Full `npm test` | 176 tests: 167 passed, nine existing failures listed below |
 | Admin Jest suites | Both suites passed, 6/6 tests |
-| Admin static UI suite | 40 tests: 38 passed, 2 failed; same two failures reproduced after building original preview code |
+| Admin static UI suite | 40 tests: 38 passed, the same two existing failures |
 | `git diff --check` | Passed |
 
-Browser coverage includes an actionable initial 503/Retry; real practice preparation; exact message-control highlighting; selected radio and DOM preservation; keyboard activation/focus tooltips; instruction scroll preservation; incorrect-answer feedback; minimize/reopen; a delayed check response after module navigation; a real directory modal; completed-lesson review without changing saved completion; prerequisites and lesson navigation; remembered left/right position without resizing the admin canvas; reset cancellation/confirmation; and no browser curriculum/answer-key import.
+The source tests deliberately inject a new HTML field, altered select choices, changed field constraints, missing guidance, a removed field, an imported module containing a new control, and re-enabled Profile Manager. All fail coverage, including when accepting source hashes. Parser regressions cover conditional/disabled controls, native prompts and interpolated HTML. Role tests verify every allowed module's reference lesson and exact Administrator control-ID coverage. The two new reference modules are included in missing/stale-asset and fingerprint-change tests.
 
-Viewport checks used 1440×960 desktop, 820×1180 tablet, 390×844 mobile, 844×390 landscape and a 390×300 short viewport to check keyboard clearance. The instruction area and action row were exercised independently. Reduced-motion was enabled. Local screenshots are generated under ignored `artifacts/training/`.
+The runtime scanner independently enumerates rendered fields, buttons, links, summaries, tabs and interactive page indicators and matches them to the catalogue. States include Mailbox/compose/rentals; event create/edit/time/print; directory filters, full contact form, subscriber rows, group/list and import/export dialogs; photo visibility/storage/preview; announcement and bulletin create/edit; newsletter sections, recipients, scheduling and all record tabs; reports; every account lifecycle status, role matrix and confirmation; appearance/support/diagnostics; finance details/payment/review/history/filters/list manager/void reason/reports/receipt picker; disabled preview Zeffy controls; responsive mirrors; and every permitted module for all five roles.
 
-Reset regression checks cover other participants, real account preservation, unchanged shared finance configuration, renamed/corrected records, voided entries, uploaded objects, shared thumbnails, partial R2 failure/retry, write/reset leases, arbitrary-ID rejection, production rejection and an old in-flight progress check completing after reset.
+The native group prompt workflow was exercised and saved with its actual name/category/description/status prompts. The updated group saved-result check validates those available fields, rather than requiring a nonexistent membership editor. A selected reference field was highlighted in the real support form. The original browser suite retains answer/DOM/focus/scroll, stale-response, retry, review, prerequisite, positioning and reset tests.
 
-## Existing repository failures
+The remaining 88 declarations were not directly observed in this browser run. They include native prompt callers, helper/duplicate implementation sites and conditional/error/provider states; the source inventory and individual guidance cover them. This is full reviewed declaration coverage with broad runtime checks, not a claim that every action was executed or every external result was certified. Browser requests and Worker external fetches were blocked/intercepted locally; no production service was contacted.
 
-The original preview snapshot had 12 root-suite failures. This change fixes its three admin-delivery failures; these nine remain:
+Browser artifacts are regenerated under ignored `artifacts/training/`: `control-coverage.json` includes observed IDs, unobserved IDs and state counts, and `field-reference-desktop.png` / `field-reference-mobile.png` show the long reference layout.
+
+## Findings reflected in the curriculum
+
+- Appearance, subscriber state/list actions, photo visibility and storage, content-edit fields, split time inputs, conditional finance/account controls, session aids and the keyboard skip link now have explicit coverage.
+- Group metadata is editable; this Groups view has no membership editor. The saved exercise and feedback now match that behavior. Email-list membership is handled through subscriber Add to List / Remove from List prompts.
+- The announcement edit Show from input is displayed but `startsAt` is not persisted by the current announcement API. Guidance explicitly says not to rely on it for delayed publication. Bulletin windows are separate and supported.
+- Manual photo sorting/album selection is displayed without drag/arrow reorder controls in this release. Guidance does not invent those actions.
+- Directory import's displayed workflow names do not imply separate mapping/review screens; the current UI uses its file picker and results.
+- External delivery/synchronization remain blocked. Printing, downloaded output, public appearance and independent performance require trainer observation. Reference knowledge completion does not assert that every setting was changed.
+
+## Existing failures and remaining limits
+
+These nine root-suite failures were already documented/reproduced before this expansion and remain unchanged:
 
 - RBAC preserves directory access and removes all financial permissions.
 - `/api/me` returns stored fields, permissions/capabilities and throttles last login.
@@ -36,21 +65,25 @@ The original preview snapshot had 12 root-suite failures. This change fixes its 
 - Preview/invalid/suppressed newsletter submissions send no confirmation.
 - Unauthenticated shell deep links redirect to Access.
 
-The two existing admin UI failures concern ministry publishing-action alignment/print background and contact/profile overlay sizing.
+The two existing admin UI failures concern ministry publishing-action alignment/print background and contact/profile overlay sizing. Previously documented broader-run limitations also remain: the legacy admin browser smoke test waits for `#tab-home` although the application starts in Mailbox, and the Windows integration launcher throws `spawn EINVAL`. Those checks are not reported as passed.
 
-The existing `scripts/test_admin_browser.mjs` also fails while waiting for legacy `#tab-home` to be visible; the current application starts in the mailbox workspace. The new training browser suite runs successfully against that current workspace.
+Live Cloudflare Access, actual preview D1/R2 configuration and deployed public pages were not exercised. Physical mobile keyboards/notched safe areas remain unverified; the short viewport is a clearance check, not a physical-device test. Disabled Profile Manager/legacy surfaces are excluded rather than taught as available features. Reset limitations for legacy pre-registry renames and shared configuration remain unchanged.
 
-`npm run verify:integrations` could not start its local Worker on Windows: its existing `spawn('npx.cmd', ...)` wrapper throws `EINVAL`. This check is not reported as passed. Local preview migrations, the authenticated training browser harness and Worker dry-run were validated separately.
+## Review and preview deployment
 
-## Remaining live/device checks and cleanup limits
+For intentional UI changes, update individual guidance/contracts first, then run:
 
-Live Cloudflare Access sign-in, actual preview D1/R2 configuration, deployed public pages and physical mobile keyboards/notched safe areas were not exercised. The browser test uses the preview hostname but intercepts all requests locally. A short browser viewport is a keyboard-clearance check, not a physical-device keyboard test. No real email, payment or synchronization was attempted.
+```powershell
+node scripts/audit_training_coverage.mjs --accept-reviewed-source
+npm run audit:training
+npm run test:training
+npm run test:training:browser
+npm run test:training:coverage:browser
+```
 
-Legacy records renamed before registry installation cannot be rediscovered safely. Conflicting legacy prefixes require trainer review. Unassigned imports/records and shared configuration are outside reset scope. D1/R2 cleanup is retryable across services rather than one atomic transaction; abandoned write/reset leases expire after ten minutes. Ordinary role permissions still govern access within the shared preview.
+Accepting hashes cannot bypass unknown controls or changed documented choices/constraints. It is a deliberate review step, not a coverage waiver.
 
-## Exact preview deployment commands
-
-Run in the repository, substituting the actual preview settings (the local dry-run values are deliberately fictional):
+The expansion needs no new migration. Existing migrations through 0022 remain required. Deploy only with actual preview settings:
 
 ```powershell
 git switch preview
@@ -61,11 +94,4 @@ $env:MMMBC_PREVIEW_ACCESS_AUD = "<preview Access application AUD>"
 npm run deploy:preview
 ```
 
-The deployment script builds, verifies assets, applies all preview migrations and runs these preview-only operations using its regenerated config:
-
-```powershell
-npx wrangler d1 migrations apply mmmbc-preview --remote --config wrangler.preview.generated.json
-npx wrangler deploy --config wrangler.preview.generated.json
-```
-
-Use the script to regenerate the config before these commands. Do not reuse a fictional local dry-run config or run plain `npm run deploy`, which targets production.
+This regenerates the preview configuration, verifies assets, applies preview migrations and deploys `mmmbc-preview`. Never reuse the fictional local dry-run config or run plain `npm run deploy`, which targets production.

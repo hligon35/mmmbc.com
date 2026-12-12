@@ -14,7 +14,7 @@
   <script>window.MMWorkspaceEnabled = true;</script>
 </head>
 <body>
-  <a class="skip-link" href="#app">Skip to content</a>
+  <a id="adminSkipLink" class="skip-link" href="#app">Skip to content</a>
 
   <button class="adminDrawerBackdrop" id="adminDrawerBackdrop" type="button" aria-label="Close menu" hidden></button>
 
@@ -141,7 +141,7 @@
         <div class="sectionHeader">
           <div class="sectionHeader__left">
             <div class="photoHeaderUploadRow" aria-label="Add photos quick actions">
-              <button class="btn btn--primary" type="submit" form="photoUploadForm">Add Photos</button>
+              <button data-training-control="tab-photos:button:Add Photos" class="btn btn--primary" type="submit" form="photoUploadForm">Add Photos</button>
               <p class="hint photoUploadAccepted">Accepted: JPG, PNG, WEBP, GIF. Maximum 15 MB per image, up to 20 files. Recommended: at least 1600 &#x00d7; 1200.</p>
             </div>
           </div>
@@ -279,7 +279,7 @@
           </div>
 
           <details class="advancedTools" id="advancedPhotoTools">
-            <summary class="advancedTools__summary">Advanced Photo Tools</summary>
+            <summary data-training-control="advancedPhotoTools:summary:Advanced Photo Tools" class="advancedTools__summary">Advanced Photo Tools</summary>
             <p class="muted">These tools are intended for advanced troubleshooting. Most administrators will not need to use them.</p>
             <div class="card r2BrowserCard" aria-label="Photo storage">
               <div class="sectionHeader sectionHeader--compact">
@@ -344,7 +344,7 @@
                 <input class="checkbox" name="neverExpires" type="checkbox" />
                 Never expires
               </label>
-              <button class="btn btn--primary announceForm__submit" type="submit">Post Announcement</button>
+              <button data-training-control="announceForm:button:Post Announcement" class="btn btn--primary announceForm__submit" type="submit">Post Announcement</button>
             </div>
             <div class="hint" id="announceHint" aria-live="polite"></div>
           </form>
@@ -392,7 +392,7 @@
               Announcement message (optional)
               <textarea class="textarea" name="announcementBody" rows="4" maxlength="5000" placeholder="A new bulletin has been posted."></textarea>
             </label>
-            <button class="btn btn--primary" type="submit">Upload Bulletin</button>
+            <button data-training-control="bulletinForm:button:Upload Bulletin" class="btn btn--primary" type="submit">Upload Bulletin</button>
             <div class="hint" id="bulletinHint" aria-live="polite"></div>
           </form>
 
@@ -1017,7 +1017,7 @@
         <div class="sectionHeader sectionHeader--compact eventsHeaderRow">
           <h3 class="sectionHeader__title">Events</h3>
           <details class="menu eventsPrintMenu eventsPrintMenu--inline noPrint" id="eventsPrintMenu">
-            <summary class="btn actionIconBtn" aria-label="Print events" title="Print events">
+            <summary data-training-control="eventsPrintMenu:summary:Print events" class="btn actionIconBtn" aria-label="Print events" title="Print events">
               <span class="srOnly">Print events</span>
               <span class="material-icons-round" aria-hidden="true">print</span>
             </summary>
@@ -1060,7 +1060,7 @@
             Time
             <input class="input" id="eventTime" name="time" type="time" />
           </label>
-          <button class="btn btn--primary" type="submit">Add Event</button>
+          <button data-training-control="eventForm:button:Add Event" class="btn btn--primary" type="submit">Add Event</button>
           <div class="hint" id="eventHint" aria-live="polite"></div>
         </form>
 
@@ -1171,7 +1171,7 @@
               </div>
 
               <details class="newsletterAdvancedBody">
-                <summary>Advanced: raw message body</summary>
+                <summary data-training-control="newsletterForm:summary:Advanced: raw message body">Advanced: raw message body</summary>
                 <label class="label">
                   Message body template
                   <textarea class="textarea" id="newsletterMessage" rows="8" maxlength="12000" required></textarea>
@@ -1288,7 +1288,7 @@
                 Your email address (optional)
                 <input class="input" name="replyTo" type="email" maxlength="254" placeholder="you@example.com" />
               </label>
-              <button class="btn btn--primary" type="submit">Send Message</button>
+              <button data-training-control="supportForm:button:Send Message" class="btn btn--primary" type="submit">Send Message</button>
               <div class="hint" id="supportHint" aria-live="polite"></div>
               <div class="error" id="supportError" role="alert" hidden></div>
             </form>
@@ -1323,7 +1323,7 @@
                 <option value="suspended">Suspended</option>
               </select>
             </label>
-            <button class="btn btn--primary settingsAddForm__submit" type="submit">Add administrator</button>
+            <button data-training-control="settingsAddUserForm:button:Add administrator" class="btn btn--primary settingsAddForm__submit" type="submit">Add administrator</button>
           </form>
           <div class="settingsRoleSummary" id="settingsSelectedRoleSummary" aria-live="polite"></div>
           <div class="hint" id="settingsAddHint" aria-live="polite"></div>
@@ -1338,7 +1338,7 @@
             <label class="label">Search by name or email<input class="input" id="settingsUserSearch" type="search" maxlength="120" /></label>
             <label class="label">Role<select class="select" id="settingsRoleFilter"><option value="">All roles</option></select></label>
             <label class="label">Status<select class="select" id="settingsStatusFilter"><option value="">All statuses</option><option value="pending">Pending</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="revoked">Revoked</option></select></label>
-            <button class="btn" type="submit">Apply filters</button>
+            <button data-training-control="settingsUserFilters:button:Apply filters" class="btn" type="submit">Apply filters</button>
           </form>
           <div class="tableWrap"><table class="table settingsUsersTable"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th>Date added</th><th>Actions</th></tr></thead><tbody id="settingsUsersBody"></tbody></table></div>
           <div class="settingsPager" aria-label="Administrator list pagination">
@@ -1384,6 +1384,7 @@
     </div>
   </dialog>
 
+  <script src="/admin/control-contracts.js" defer></script>
   <script id="mmmbc-admin-structure-js" src="/admin/admin-structure-overrides.js?v=20261005a" defer></script>
   <script src="/admin/admin.js?v=20261005a" defer></script>
   <script src="/admin/admin-ministry-profiles.js?v=20260927a" defer></script>

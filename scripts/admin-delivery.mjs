@@ -10,7 +10,7 @@ const WORKSPACE_ASSETS = [
   '/admin/workspace/views.mjs',
   '/admin/workspace/finance.mjs',
   '/admin/workspace/zeffy.mjs',
-  ...['training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs'].map(file=>'/admin/workspace/'+file)
+  ...['training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs','training-control-reference.mjs','training-reference-lessons.mjs'].map(file=>'/admin/workspace/'+file)
 ];
 
 // The checked-in entry is authoritative. The mailbox workspace is the current
@@ -25,6 +25,8 @@ export async function createAdminDelivery(sourceHtml, readAsset) {
   if (!sourceHtml.includes('id="mmmbc-admin-structure-js"')) {
     throw new Error('Deployment requires the intrinsic admin refinement script for legacy module panels.');
   }
+
+  if(!/src=["']\/admin\/control-contracts\.js(?:\?[^"']*)?["']/.test(sourceHtml)||sourceHtml.indexOf('/admin/control-contracts.js')>sourceHtml.search(/src=["']\/admin\/(?:admin\.js|workspace\/shell\.mjs)/))throw new Error('Admin delivery requires audited control contracts before the workspace scripts.');
 
   const references = [...sourceHtml.matchAll(/(?:src|href)=["'](\/admin\/[^"'?]+\.(?:js|mjs|css))(?:\?[^"']*)?["']/g)];
   const files = {};

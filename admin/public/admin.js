@@ -101,8 +101,8 @@ function ensureSessionWarningUi() {
       <p class="sessionWarning__message" id="sessionWarningMessage">Your session needs attention.</p>
     </div>
     <div class="sessionWarning__actions">
-      <button class="btn actionIconBtn" id="sessionWarningRefreshBtn" type="button" aria-label="Refresh session" title="Refresh session"><span class="material-icons-round" aria-hidden="true">refresh</span></button>
-      <button class="btn btn--primary" id="sessionWarningSignInBtn" type="button">Sign in again</button>
+      <button data-training-control="admin.js:ensureSessionWarningUi:html-button:1" class="btn actionIconBtn" id="sessionWarningRefreshBtn" type="button" aria-label="Refresh session" title="Refresh session"><span class="material-icons-round" aria-hidden="true">refresh</span></button>
+      <button data-training-control="admin.js:ensureSessionWarningUi:html-button:2" class="btn btn--primary" id="sessionWarningSignInBtn" type="button">Sign in again</button>
     </div>
   `;
 
@@ -1019,7 +1019,7 @@ function showToast(message, { variant = 'success', timeoutMs = TOAST_DEFAULT_MS 
   const label = document.createElement('span');
   label.className = 'toast__text';
   label.textContent = text;
-  const dismiss = document.createElement('button');
+  const dismiss = window.MMAdminControl("admin.js:showToast:dismiss:button:1",document.createElement('button'));
   dismiss.type = 'button';
   dismiss.className = 'toast__dismiss';
   dismiss.setAttribute('aria-label', 'Dismiss notification');
@@ -1125,7 +1125,7 @@ function initTimePicker(pickerId, hiddenInputId, { required, defaultValue } = {}
     return dl;
   };
 
-  const hour = document.createElement('input');
+  const hour = window.MMAdminControl("admin.js:initTimePicker:hour:input:1",document.createElement('input'));
   hour.className = 'select';
   hour.setAttribute('aria-label', 'H');
   hour.setAttribute('inputmode', 'numeric');
@@ -1133,7 +1133,7 @@ function initTimePicker(pickerId, hiddenInputId, { required, defaultValue } = {}
   hour.setAttribute('size', '2');
   hour.placeholder = required ? 'H' : 'Hour';
 
-  const minute = document.createElement('input');
+  const minute = window.MMAdminControl("admin.js:initTimePicker:minute:input:1",document.createElement('input'));
   minute.className = 'select';
   minute.setAttribute('aria-label', 'M');
   minute.setAttribute('inputmode', 'numeric');
@@ -1141,7 +1141,7 @@ function initTimePicker(pickerId, hiddenInputId, { required, defaultValue } = {}
   minute.setAttribute('size', '2');
   minute.placeholder = required ? 'M' : 'Min';
 
-  const ampm = document.createElement('input');
+  const ampm = window.MMAdminControl("admin.js:initTimePicker:ampm:input:1",document.createElement('input'));
   ampm.className = 'select';
   ampm.setAttribute('aria-label', 'A/P');
   ampm.setAttribute('autocomplete', 'off');
@@ -1969,7 +1969,7 @@ function bindPhotoPageJump(id) {
   if (!(el instanceof HTMLElement) || el.dataset.pageJumpBound === '1') return;
   el.dataset.pageJumpBound = '1';
   el.classList.add('pageJumpInfo');
-  el.setAttribute('role', 'button');
+  window.MMAdminControl("admin.js:bindPhotoPageJump:interaction:interaction:1",el).setAttribute('role', 'button');
   el.tabIndex = 0;
 
   const trigger = () => {
@@ -2117,7 +2117,7 @@ function renderPhotoGrid(items) {
     const selectWrap = document.createElement('label');
     selectWrap.className = 'thumb__select';
     selectWrap.title = 'Select photo';
-    const cb = document.createElement('input');
+    const cb = window.MMAdminControl("admin.js:renderPhotoGrid:cb:input:1",document.createElement('input'));
     cb.type = 'checkbox';
     cb.className = 'thumb__check';
     cb.setAttribute('data-photo-id', String(item.id || ''));
@@ -2158,7 +2158,7 @@ function renderPhotoGrid(items) {
 
     const visibilityToggle = document.createElement('label');
     visibilityToggle.className = 'thumb__visibilityToggle';
-    const visibilityCheck = document.createElement('input');
+    const visibilityCheck = window.MMAdminControl("admin.js:renderPhotoGrid:visibilityCheck:input:1",document.createElement('input'));
     visibilityCheck.className = 'thumb__visibilityCheck';
     visibilityCheck.type = 'checkbox';
     visibilityCheck.checked = item.hideFromPublic === true;
@@ -2200,7 +2200,7 @@ function renderPhotoGrid(items) {
     const actions = document.createElement('div');
     actions.className = 'row__actions';
 
-    const view = document.createElement('button');
+    const view = window.MMAdminControl("admin.js:renderPhotoGrid:view:button:1",document.createElement('button'));
     view.className = 'btn';
     view.type = 'button';
     setActionIconButton(view, 'view', 'View photo');
@@ -2209,7 +2209,7 @@ function renderPhotoGrid(items) {
     });
     actions.appendChild(view);
 
-    const edit = document.createElement('button');
+    const edit = window.MMAdminControl("admin.js:renderPhotoGrid:edit:button:1",document.createElement('button'));
     edit.className = 'btn';
     edit.type = 'button';
     setActionIconButton(edit, 'edit', 'Edit photo');
@@ -2228,7 +2228,7 @@ function renderPhotoGrid(items) {
     });
     actions.appendChild(edit);
 
-    const del = document.createElement('button');
+    const del = window.MMAdminControl("admin.js:renderPhotoGrid:del:button:1",document.createElement('button'));
     del.className = 'btn btn--danger';
     del.type = 'button';
     setActionIconButton(del, 'delete', 'Delete photo');
@@ -2323,7 +2323,7 @@ function renderR2Breadcrumb(prefix) {
   const segments = afterGallery.split('/').filter(Boolean);
 
   const makeCrumb = (label, targetPrefix) => {
-    const btn = document.createElement('button');
+    const btn = window.MMAdminControl("admin.js:renderR2Breadcrumb:btn:button:1",document.createElement('button'));
     btn.type = 'button';
     btn.className = 'r2Crumb';
     btn.textContent = label;
@@ -2391,7 +2391,7 @@ function renderR2Tree(prefix, data) {
 
     const actions = document.createElement('div');
     actions.className = 'r2Row__actions';
-    const openBtn = document.createElement('button');
+    const openBtn = window.MMAdminControl("admin.js:renderR2Tree:openBtn:button:1",document.createElement('button'));
     openBtn.type = 'button';
     openBtn.className = 'btn';
     openBtn.textContent = 'Open';
@@ -2426,7 +2426,7 @@ function renderR2Tree(prefix, data) {
     const actions = document.createElement('div');
     actions.className = 'r2Row__actions';
 
-    const viewBtn = document.createElement('button');
+    const viewBtn = window.MMAdminControl("admin.js:renderR2Tree:viewBtn:button:1",document.createElement('button'));
     viewBtn.type = 'button';
     viewBtn.className = 'btn';
     setActionIconButton(viewBtn, 'view', 'View stored file');
@@ -2436,7 +2436,7 @@ function renderR2Tree(prefix, data) {
       window.open(`/cdn/gallery/${encodeURI(key)}`, '_blank');
     });
 
-    const delBtn = document.createElement('button');
+    const delBtn = window.MMAdminControl("admin.js:renderR2Tree:delBtn:button:1",document.createElement('button'));
     delBtn.type = 'button';
     delBtn.className = 'btn';
     setActionIconButton(delBtn, 'delete', 'Delete stored file');
@@ -2730,7 +2730,7 @@ function renderAnnouncements() {
       const titleLabel = document.createElement('label');
       titleLabel.className = 'label';
       titleLabel.textContent = 'Title';
-      const titleInput = document.createElement('input');
+      const titleInput = window.MMAdminControl("admin.js:renderAnnouncements:titleInput:input:1",document.createElement('input'));
       titleInput.className = 'input';
       titleInput.type = 'text';
       titleInput.maxLength = 120;
@@ -2740,7 +2740,7 @@ function renderAnnouncements() {
       const bodyLabel = document.createElement('label');
       bodyLabel.className = 'label';
       bodyLabel.textContent = 'Message';
-      const bodyInput = document.createElement('textarea');
+      const bodyInput = window.MMAdminControl("admin.js:renderAnnouncements:bodyInput:textarea:1",document.createElement('textarea'));
       bodyInput.className = 'textarea';
       bodyInput.rows = 4;
       bodyInput.maxLength = 5000;
@@ -2750,7 +2750,7 @@ function renderAnnouncements() {
       const startsLabel = document.createElement('label');
       startsLabel.className = 'label';
       startsLabel.textContent = 'Show from (optional)';
-      const startsInput = document.createElement('input');
+      const startsInput = window.MMAdminControl("admin.js:renderAnnouncements:startsInput:input:1",document.createElement('input'));
       startsInput.className = 'input';
       startsInput.type = 'datetime-local';
       startsInput.value = toLocalDateTimeValue(post.startsAt);
@@ -2759,7 +2759,7 @@ function renderAnnouncements() {
       const endsLabel = document.createElement('label');
       endsLabel.className = 'label';
       endsLabel.textContent = 'Show until';
-      const endsInput = document.createElement('input');
+      const endsInput = window.MMAdminControl("admin.js:renderAnnouncements:endsInput:input:1",document.createElement('input'));
       endsInput.className = 'input';
       endsInput.type = 'datetime-local';
       endsInput.value = toLocalDateTimeValue(post.expiresAt);
@@ -2767,7 +2767,7 @@ function renderAnnouncements() {
 
       const neverWrap = document.createElement('label');
       neverWrap.className = 'label label--inline';
-      const neverInput = document.createElement('input');
+      const neverInput = window.MMAdminControl("admin.js:renderAnnouncements:neverInput:input:1",document.createElement('input'));
       neverInput.className = 'checkbox';
       neverInput.type = 'checkbox';
       neverInput.checked = !post.expiresAt;
@@ -2810,7 +2810,7 @@ function renderAnnouncements() {
       const details = document.createElement('details');
       details.className = 'announceItem';
 
-      const summary = document.createElement('summary');
+      const summary = window.MMAdminControl("admin.js:renderAnnouncements:summary:summary:1",document.createElement('summary'));
       summary.className = 'announceItem__summary';
       const t = document.createElement('span');
       t.className = 'row__title';
@@ -2842,7 +2842,7 @@ function renderAnnouncements() {
     actions.className = 'row__actions';
 
     if (editingAnnouncementId === post.id) {
-      const save = document.createElement('button');
+      const save = window.MMAdminControl("admin.js:renderAnnouncements:save:button:1",document.createElement('button'));
       save.className = 'btn btn--primary';
       save.type = 'button';
       save.textContent = 'Save';
@@ -2878,7 +2878,7 @@ function renderAnnouncements() {
         await loadAnnouncements();
       });
 
-      const cancel = document.createElement('button');
+      const cancel = window.MMAdminControl("admin.js:renderAnnouncements:cancel:button:1",document.createElement('button'));
       cancel.className = 'btn';
       cancel.type = 'button';
       cancel.textContent = 'Cancel';
@@ -2891,7 +2891,7 @@ function renderAnnouncements() {
       actions.appendChild(save);
       actions.appendChild(cancel);
     } else {
-      const edit = document.createElement('button');
+      const edit = window.MMAdminControl("admin.js:renderAnnouncements:edit:button:1",document.createElement('button'));
       edit.className = 'btn';
       edit.type = 'button';
       setActionIconButton(edit, 'edit', 'Edit announcement');
@@ -2903,7 +2903,7 @@ function renderAnnouncements() {
       actions.appendChild(edit);
     }
 
-    const del = document.createElement('button');
+    const del = window.MMAdminControl("admin.js:renderAnnouncements:del:button:1",document.createElement('button'));
     del.className = 'btn';
     del.type = 'button';
     setActionIconButton(del, 'delete', 'Delete announcement');
@@ -3143,7 +3143,7 @@ function renderEvents() {
       const titleLabel = document.createElement('label');
       titleLabel.className = 'label';
       titleLabel.textContent = 'Title';
-      const titleInput = document.createElement('input');
+      const titleInput = window.MMAdminControl("admin.js:renderEvents:titleInput:input:1",document.createElement('input'));
       titleInput.className = 'input';
       titleInput.type = 'text';
       titleInput.value = ev.title || '';
@@ -3152,7 +3152,7 @@ function renderEvents() {
       const dateLabel = document.createElement('label');
       dateLabel.className = 'label';
       dateLabel.textContent = 'Date';
-      const dateInput = document.createElement('input');
+      const dateInput = window.MMAdminControl("admin.js:renderEvents:dateInput:input:1",document.createElement('input'));
       dateInput.className = 'input';
       dateInput.type = 'date';
       dateInput.value = ev.date || '';
@@ -3161,7 +3161,7 @@ function renderEvents() {
       const timeLabel = document.createElement('label');
       timeLabel.className = 'label';
       timeLabel.textContent = 'Time';
-      const timeInput = document.createElement('input');
+      const timeInput = window.MMAdminControl("admin.js:renderEvents:timeInput:input:1",document.createElement('input'));
       timeInput.className = 'input';
       timeInput.type = 'time';
       timeInput.value = normalizeTimeValue(ev.time);
@@ -3185,7 +3185,7 @@ function renderEvents() {
       const details = document.createElement('details');
       details.className = 'announceItem';
 
-      const summary = document.createElement('summary');
+      const summary = window.MMAdminControl("admin.js:renderEvents:summary:summary:1",document.createElement('summary'));
       summary.className = 'announceItem__summary';
       const t = document.createElement('span');
       t.className = 'row__title';
@@ -3208,7 +3208,7 @@ function renderEvents() {
     actions.className = 'row__actions';
 
     if (editingEventId === ev.id) {
-      const save = document.createElement('button');
+      const save = window.MMAdminControl("admin.js:renderEvents:save:button:1",document.createElement('button'));
       save.className = 'btn btn--primary';
       save.type = 'button';
       save.textContent = 'Save';
@@ -3229,7 +3229,7 @@ function renderEvents() {
         await loadEvents();
       });
 
-      const cancel = document.createElement('button');
+      const cancel = window.MMAdminControl("admin.js:renderEvents:cancel:button:1",document.createElement('button'));
       cancel.className = 'btn';
       cancel.type = 'button';
       cancel.textContent = 'Cancel';
@@ -3242,7 +3242,7 @@ function renderEvents() {
       actions.appendChild(save);
       actions.appendChild(cancel);
     } else {
-      const edit = document.createElement('button');
+      const edit = window.MMAdminControl("admin.js:renderEvents:edit:button:1",document.createElement('button'));
       edit.className = 'btn';
       edit.type = 'button';
       setActionIconButton(edit, 'edit', 'Edit event');
@@ -3254,7 +3254,7 @@ function renderEvents() {
       actions.appendChild(edit);
     }
 
-    const del = document.createElement('button');
+    const del = window.MMAdminControl("admin.js:renderEvents:del:button:1",document.createElement('button'));
     del.className = 'btn';
     del.type = 'button';
     setActionIconButton(del, 'delete', 'Delete event');
@@ -3348,7 +3348,7 @@ function renderBulletins() {
       const titleLabel = document.createElement('label');
       titleLabel.className = 'label';
       titleLabel.textContent = 'Bulletin title';
-      const titleInput = document.createElement('input');
+      const titleInput = window.MMAdminControl("admin.js:renderBulletins:titleInput:input:1",document.createElement('input'));
       titleInput.className = 'input';
       titleInput.type = 'text';
       titleInput.maxLength = 120;
@@ -3358,7 +3358,7 @@ function renderBulletins() {
       const startsLabel = document.createElement('label');
       startsLabel.className = 'label';
       startsLabel.textContent = 'Show from';
-      const startsInput = document.createElement('input');
+      const startsInput = window.MMAdminControl("admin.js:renderBulletins:startsInput:input:1",document.createElement('input'));
       startsInput.className = 'input';
       startsInput.type = 'datetime-local';
       startsInput.value = toLocalDateTimeValue(b.startsAt);
@@ -3367,7 +3367,7 @@ function renderBulletins() {
       const endsLabel = document.createElement('label');
       endsLabel.className = 'label';
       endsLabel.textContent = 'Show until';
-      const endsInput = document.createElement('input');
+      const endsInput = window.MMAdminControl("admin.js:renderBulletins:endsInput:input:1",document.createElement('input'));
       endsInput.className = 'input';
       endsInput.type = 'datetime-local';
       endsInput.value = toLocalDateTimeValue(b.endsAt);
@@ -3397,7 +3397,7 @@ function renderBulletins() {
       const details = document.createElement('details');
       details.className = 'announceItem';
 
-      const summary = document.createElement('summary');
+      const summary = window.MMAdminControl("admin.js:renderBulletins:summary:summary:1",document.createElement('summary'));
       summary.className = 'announceItem__summary';
       const t = document.createElement('span');
       t.className = 'row__title';
@@ -3420,7 +3420,7 @@ function renderBulletins() {
     const actions = document.createElement('div');
     actions.className = 'row__actions';
 
-    const open = document.createElement('a');
+    const open = window.MMAdminControl("admin.js:renderBulletins:open:a:1",document.createElement('a'));
     open.className = 'btn';
     open.href = b.url;
     open.target = '_blank';
@@ -3429,7 +3429,7 @@ function renderBulletins() {
     setActionIconButton(open, 'view', 'View bulletin');
 
     if (editingBulletinId === b.id) {
-      const save = document.createElement('button');
+      const save = window.MMAdminControl("admin.js:renderBulletins:save:button:1",document.createElement('button'));
       save.className = 'btn btn--primary';
       save.type = 'button';
       save.textContent = 'Save';
@@ -3456,7 +3456,7 @@ function renderBulletins() {
         await loadBulletins();
       });
 
-      const cancel = document.createElement('button');
+      const cancel = window.MMAdminControl("admin.js:renderBulletins:cancel:button:1",document.createElement('button'));
       cancel.className = 'btn';
       cancel.type = 'button';
       cancel.textContent = 'Cancel';
@@ -3470,7 +3470,7 @@ function renderBulletins() {
       actions.appendChild(save);
       actions.appendChild(cancel);
     } else {
-      const edit = document.createElement('button');
+      const edit = window.MMAdminControl("admin.js:renderBulletins:edit:button:1",document.createElement('button'));
       edit.className = 'btn';
       edit.type = 'button';
       setActionIconButton(edit, 'edit', 'Edit bulletin');
@@ -3483,7 +3483,7 @@ function renderBulletins() {
       actions.appendChild(edit);
     }
 
-    const del = document.createElement('button');
+    const del = window.MMAdminControl("admin.js:renderBulletins:del:button:1",document.createElement('button'));
     del.className = 'btn';
     del.type = 'button';
     setActionIconButton(del, 'delete', 'Delete bulletin');
@@ -3913,8 +3913,8 @@ function renderNewsletterRecordsList(container, records, { emptyLabel, includeSt
           ${statusText}
         </div>
         <div class="toolbar">
-          <button class="btn" type="button" data-action="load" data-newsletter-record-id="${id}">Load</button>
-          <button class="btn actionIconBtn" type="button" data-action="delete" data-newsletter-record-id="${id}" aria-label="Delete newsletter record" title="Delete newsletter record"><span class="srOnly">Delete newsletter record</span>${actionIconSvg('delete')}</button>
+          <button data-training-control="admin.js:renderNewsletterRecordsList:html-button:1" class="btn" type="button" data-action="load" data-newsletter-record-id="${id}">Load</button>
+          <button data-training-control="admin.js:renderNewsletterRecordsList:html-button:2" class="btn actionIconBtn" type="button" data-action="delete" data-newsletter-record-id="${id}" aria-label="Delete newsletter record" title="Delete newsletter record"><span class="srOnly">Delete newsletter record</span>${actionIconSvg('delete')}</button>
         </div>
       </div>
     `;
@@ -4098,7 +4098,7 @@ function settingsRoleAccess(role, row) {
 }
 
 function settingsRoleSelect(selectedKey, ariaLabel) {
-  const select = document.createElement('select');
+  const select = window.MMAdminControl("admin.js:settingsRoleSelect:select:select:1",document.createElement('select'));
   select.className = 'select settingsRoleSelect';
   select.setAttribute('aria-label', ariaLabel);
   for (const role of settingsState.roles) {
@@ -4248,7 +4248,7 @@ function renderSettingsUsers(data) {
       revoked: ['reactivate']
     }[String(user.status || '').toLowerCase()] || [];
     for (const action of actions) {
-      const button = document.createElement('button');
+      const button = window.MMAdminControl("admin.js:renderSettingsUsers:button:button:1",document.createElement('button'));
       button.type = 'button';
       button.className = action === 'revoke' ? 'btn btn--danger' : 'btn';
       button.textContent = action.replace(/\b\w/g, (character) => character.toUpperCase());
@@ -4846,7 +4846,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       chip.className = 'newsletterRecipientChip';
       chip.textContent = email;
 
-      const removeBtn = document.createElement('button');
+      const removeBtn = window.MMAdminControl("admin.js:module:removeBtn:button:1",document.createElement('button'));
       removeBtn.type = 'button';
       removeBtn.className = 'newsletterRecipientChipRemove';
       removeBtn.setAttribute('aria-label', `Remove ${email}`);

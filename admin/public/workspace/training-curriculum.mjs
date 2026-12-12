@@ -73,14 +73,14 @@ export function configurationLessons(session) {
  practice('directory-group','directory','directory.manage','Create a directory group',6,'Church Directory → Groups → Add Directory Group',[
   'Open Groups in Church Directory, then Add Directory Group.',
   'Enter name “'+p+' Group”, review its category/description/status fields, and save.',
-  'Use the group’s membership controls to add your assigned Visitor. Save the membership.',
-  'Reopen the group and verify its membership, then check your work.'
- ],'Your training group contains your assigned Visitor.','group-create');
+  'In the prompts set Category to “ministry”, Description to “Practice group”, and Status to “active”. This release has no group-membership editor in this view.',
+  'Choose Edit group to inspect the saved name, category, description and status. Cancel unassigned changes, then check your work.'
+ ],'Your uniquely named active group has category ministry and description Practice group.','group-create');
  practice('directory-list','directory','directory.manage','Create an email list',6,'Church Directory → Groups → Add Email List',[
   'Use the wizard’s Prepare additional practice records action first to create your fictional active subscriber.',
   'Open Groups, then Add Email List. Enter name “'+p+' List”, inspect description/status, and save.',
-  'Use the list membership controls to add “visitor-'+session.id+'@example.com”.',
-  'Save, reopen the list, and verify the assigned subscriber is included.'
+  'Open Subscribers and find “visitor-'+session.id+'@example.com”. Choose Add to List and enter the displayed number or exact name of your training list.',
+  'Return to Subscribers and choose Check My Work. The saved-result check verifies list membership; Edit list opens metadata prompts, not a membership table.'
  ],'Your training email list contains your fictional subscriber.','list-create');
  add('directory-files','directory','directory.manage','Import and export contacts',6,[
   quiz('Understand import validation and export scope','Church Directory → Import Contacts / Export',[

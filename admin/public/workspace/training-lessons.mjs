@@ -1,5 +1,6 @@
 import {trainingPrefix} from './training-navigation.mjs';
 import {trainingTargets} from './training-targets.mjs';
+import {controlReferenceLessons} from './training-reference-lessons.mjs';
 import {configurationLessons} from './training-curriculum.mjs';
 export function trainingLessons(session, permissions) {
   const prefix=trainingPrefix(session), id='train-'+session.id;
@@ -77,7 +78,7 @@ export function trainingLessons(session, permissions) {
       'Use Filter Album to find your album if needed. Open the uploaded thumbnail to inspect the image, then choose Check My Work.'
     ], target:'The image exists in storage and its gallery record has the assigned album and caption.'}
   };
-  return lessons.map(lesson=>({...lesson,targets:trainingTargets(lesson),guides:lesson.guides||lesson.steps.map(step=>guides[step[3]]),requires:({'finance-edit':['finance-income'],'finance-void':['finance-edit'],'access-restore':['access-change'],'calendar-edit':['calendar-create'],'directory-fields':['directory'],'directory-group':['directory'],'directory-list':['directory'],'content-management':['announcement-create','bulletin-create']})[lesson.id]||[]}));
+  return lessons.concat(controlReferenceLessons(permissions)).map(lesson=>({...lesson,targets:lesson.targets||trainingTargets(lesson),guides:lesson.guides||lesson.steps.map(step=>guides[step[3]]),requires:({'finance-edit':['finance-income'],'finance-void':['finance-edit'],'access-restore':['access-change'],'calendar-edit':['calendar-create'],'directory-fields':['directory'],'directory-group':['directory'],'directory-list':['directory'],'content-management':['announcement-create','bulletin-create']})[lesson.id]||[]}));
 }
 export function progressAfterCheck(progress, lesson, result) {
   if(!result.ok)return progress;

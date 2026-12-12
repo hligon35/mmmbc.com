@@ -1,0 +1,4402 @@
+{
+  "static": [
+    {
+      "id": "adminSkipLink",
+      "module": "global",
+      "tag": "a",
+      "label": "Skip to content",
+      "selector": "#adminSkipLink",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "adminDrawerBackdrop",
+      "tag": "button",
+      "label": "Close menu",
+      "selector": "#adminDrawerBackdrop",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "headerThemeToggle:button:Light mode",
+      "tag": "button",
+      "label": "Light mode",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "headerThemeToggle:button:Use device appearance",
+      "tag": "button",
+      "label": "Use device appearance",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "headerThemeToggle:button:Dark mode",
+      "tag": "button",
+      "label": "Dark mode",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "navDrawerToggle",
+      "tag": "button",
+      "label": "Open Menu",
+      "selector": "#navDrawerToggle",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "logoutBtn",
+      "tag": "button",
+      "label": "Log out",
+      "selector": "#logoutBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-home",
+      "tag": "button",
+      "label": "Home",
+      "selector": "#tabBtn-home",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-content",
+      "tag": "button",
+      "label": "Announcements",
+      "selector": "#tabBtn-content",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-events",
+      "tag": "button",
+      "label": "Events",
+      "selector": "#tabBtn-events",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-photos",
+      "tag": "button",
+      "label": "Photos",
+      "selector": "#tabBtn-photos",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-submissions",
+      "tag": "button",
+      "label": "Website Messages",
+      "selector": "#tabBtn-submissions",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-newsletter",
+      "tag": "button",
+      "label": "Newsletter",
+      "selector": "#tabBtn-newsletter",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-directory",
+      "tag": "button",
+      "label": "Directory",
+      "selector": "#tabBtn-directory",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-support",
+      "tag": "button",
+      "label": "Help & Support",
+      "selector": "#tabBtn-support",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tabBtn-settings",
+      "tag": "button",
+      "label": "Settings",
+      "selector": "#tabBtn-settings",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "dashboardRefreshBtn",
+      "tag": "button",
+      "label": "Refresh",
+      "selector": "#dashboardRefreshBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "tab-photos:button:Add Photos",
+      "module": "photos",
+      "tag": "button",
+      "label": "Add Photos",
+      "selector": "[data-training-control=\"tab-photos:button:Add Photos\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoHelpBtn",
+      "module": "photos",
+      "tag": "a",
+      "label": "Photo upload instructions",
+      "selector": "#photoHelpBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "exportBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Refresh Website Gallery",
+      "selector": "#exportBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoBulkEditBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Edit selected photos",
+      "selector": "#photoBulkEditBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoBulkDeleteBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Delete selected photos",
+      "selector": "#photoBulkDeleteBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoHelpDialog:a:a",
+      "module": "photos",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "photoHelpCloseBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#photoHelpCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoViewDialog:a:a",
+      "module": "photos",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "photoViewCloseBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#photoViewCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoUploadForm:input:album:Album name",
+      "module": "photos",
+      "tag": "input",
+      "label": "Album name",
+      "selector": "#photoUploadForm [name=\"album\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoUploadForm:input:label:Caption",
+      "module": "photos",
+      "tag": "input",
+      "label": "Caption",
+      "selector": "#photoUploadForm [name=\"label\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoUploadForm:input:tags:Tags (comma-separated)",
+      "module": "photos",
+      "tag": "input",
+      "label": "Tags (comma-separated)",
+      "selector": "#photoUploadForm [name=\"tags\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoUploadForm:input:images:Choose photos",
+      "module": "photos",
+      "tag": "input",
+      "label": "Choose photos",
+      "selector": "#photoUploadForm [name=\"images\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "accept": "image/*",
+        "multiple": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "photoSort",
+      "module": "photos",
+      "tag": "select",
+      "label": "Sort",
+      "selector": "#photoSort",
+      "options": [
+        {
+          "value": "date-desc",
+          "label": "Date (newest)"
+        },
+        {
+          "value": "date-asc",
+          "label": "Date (oldest)"
+        },
+        {
+          "value": "name-asc",
+          "label": "Name (A–Z)"
+        },
+        {
+          "value": "name-desc",
+          "label": "Name (Z–A)"
+        },
+        {
+          "value": "manual",
+          "label": "Manual (arranged)"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoArrangeAlbum",
+      "module": "photos",
+      "tag": "select",
+      "label": "Arrange Album",
+      "selector": "#photoArrangeAlbum",
+      "options": [
+        {
+          "value": "",
+          "label": "(Pick an album)"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoAlbumFilter",
+      "module": "photos",
+      "tag": "input",
+      "label": "Filter Album",
+      "selector": "#photoAlbumFilter",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoTagFilter",
+      "module": "photos",
+      "tag": "input",
+      "label": "Search tags",
+      "selector": "#photoTagFilter",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoShowImageNames",
+      "module": "photos",
+      "tag": "input",
+      "label": "Show image names on live gallery",
+      "selector": "#photoShowImageNames",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoPrevPageBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Prev",
+      "selector": "#photoPrevPageBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoNextPageBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Next",
+      "selector": "#photoNextPageBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoPrevPageBtnBottom",
+      "module": "photos",
+      "tag": "button",
+      "label": "Prev",
+      "selector": "#photoPrevPageBtnBottom",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "photoNextPageBtnBottom",
+      "module": "photos",
+      "tag": "button",
+      "label": "Next",
+      "selector": "#photoNextPageBtnBottom",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "advancedPhotoTools:summary:Advanced Photo Tools",
+      "module": "photos",
+      "tag": "summary",
+      "label": "Advanced Photo Tools",
+      "selector": "[data-training-control=\"advancedPhotoTools:summary:Advanced Photo Tools\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "r2RefreshBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Refresh",
+      "selector": "#r2RefreshBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "r2UpBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Up",
+      "selector": "#r2UpBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "r2SyncFolderBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Refresh This Folder",
+      "selector": "#r2SyncFolderBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "r2PrefixInput",
+      "module": "photos",
+      "tag": "input",
+      "label": "Folder",
+      "selector": "#r2PrefixInput",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "r2GoBtn",
+      "module": "photos",
+      "tag": "button",
+      "label": "Go",
+      "selector": "#r2GoBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "subTabBtn-content-announcements",
+      "module": "announcements",
+      "tag": "button",
+      "label": "Announcements",
+      "selector": "#subTabBtn-content-announcements",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "subTabBtn-content-bulletins",
+      "module": "announcements",
+      "tag": "button",
+      "label": "Bulletins",
+      "selector": "#subTabBtn-content-bulletins",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "announceForm:input:title:Title",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Title",
+      "selector": "#announceForm [name=\"title\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "120"
+      },
+      "excluded": null
+    },
+    {
+      "id": "announceForm:textarea:body:Message",
+      "module": "announcements",
+      "tag": "textarea",
+      "label": "Message",
+      "selector": "#announceForm [name=\"body\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "5000"
+      },
+      "excluded": null
+    },
+    {
+      "id": "announceForm:input:expiresInDays:30:Expires in days",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Expires in days",
+      "selector": "#announceForm [name=\"expiresInDays\"][value=\"30\"]",
+      "options": [],
+      "constraints": {
+        "min": "1",
+        "max": "365"
+      },
+      "excluded": null
+    },
+    {
+      "id": "announceForm:input:neverExpires:Never expires",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Never expires",
+      "selector": "#announceForm [name=\"neverExpires\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "announceForm:button:Post Announcement",
+      "module": "announcements",
+      "tag": "button",
+      "label": "Post Announcement",
+      "selector": "[data-training-control=\"announceForm:button:Post Announcement\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:input:title:Bulletin title",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Bulletin title",
+      "selector": "#bulletinForm [name=\"title\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "120"
+      },
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:input:file:File",
+      "module": "announcements",
+      "tag": "input",
+      "label": "File",
+      "selector": "#bulletinForm [name=\"file\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "accept": "application/pdf,image/*"
+      },
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:input:startsAt:Show from",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Show from",
+      "selector": "#bulletinForm [name=\"startsAt\"]",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:input:endsAt:Show until",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Show until",
+      "selector": "#bulletinForm [name=\"endsAt\"]",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:input:createAnnouncement:Create matching announcement",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Create matching announcement",
+      "selector": "#bulletinForm [name=\"createAnnouncement\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:input:announcementTitle:Announcement title (optional)",
+      "module": "announcements",
+      "tag": "input",
+      "label": "Announcement title (optional)",
+      "selector": "#bulletinForm [name=\"announcementTitle\"]",
+      "options": [],
+      "constraints": {
+        "maxlength": "120"
+      },
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:textarea:announcementBody:Announcement message (optional)",
+      "module": "announcements",
+      "tag": "textarea",
+      "label": "Announcement message (optional)",
+      "selector": "#bulletinForm [name=\"announcementBody\"]",
+      "options": [],
+      "constraints": {
+        "maxlength": "5000"
+      },
+      "excluded": null
+    },
+    {
+      "id": "bulletinForm:button:Upload Bulletin",
+      "module": "announcements",
+      "tag": "button",
+      "label": "Upload Bulletin",
+      "selector": "[data-training-control=\"bulletinForm:button:Upload Bulletin\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryImportBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Import Contacts",
+      "selector": "#directoryImportBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryExportBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Export",
+      "selector": "#directoryExportBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryAddContactBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Add Contact",
+      "selector": "#directoryAddContactBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "subTabBtn-directory-contacts",
+      "module": "directory",
+      "tag": "button",
+      "label": "Contacts",
+      "selector": "#subTabBtn-directory-contacts",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "subTabBtn-directory-subscribers",
+      "module": "directory",
+      "tag": "button",
+      "label": "Subscribers",
+      "selector": "#subTabBtn-directory-subscribers",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "subTabBtn-directory-groups",
+      "module": "directory",
+      "tag": "button",
+      "label": "Groups",
+      "selector": "#subTabBtn-directory-groups",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsFiltersToggle",
+      "module": "directory",
+      "tag": "summary",
+      "label": "Filters",
+      "selector": "#directoryContactsFiltersToggle",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsSearch",
+      "module": "directory",
+      "tag": "input",
+      "label": "Search",
+      "selector": "#directoryContactsSearch",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsStatus",
+      "module": "directory",
+      "tag": "select",
+      "label": "Status",
+      "selector": "#directoryContactsStatus",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "inactive",
+          "label": "Inactive"
+        },
+        {
+          "value": "archived",
+          "label": "Archived"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsType",
+      "module": "directory",
+      "tag": "select",
+      "label": "Contact type",
+      "selector": "#directoryContactsType",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "member",
+          "label": "Member"
+        },
+        {
+          "value": "visitor",
+          "label": "Visitor"
+        },
+        {
+          "value": "one_time_donor",
+          "label": "One-Time Donor"
+        },
+        {
+          "value": "repeat_donor",
+          "label": "Repeat Donor"
+        },
+        {
+          "value": "sponsor",
+          "label": "Sponsor"
+        },
+        {
+          "value": "volunteer",
+          "label": "Volunteer"
+        },
+        {
+          "value": "staff",
+          "label": "Staff"
+        },
+        {
+          "value": "ministry_leader",
+          "label": "Ministry Leader"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsGroup",
+      "module": "directory",
+      "tag": "select",
+      "label": "Group",
+      "selector": "#directoryContactsGroup",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsNewsletter",
+      "module": "directory",
+      "tag": "select",
+      "label": "Newsletter",
+      "selector": "#directoryContactsNewsletter",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "subscribed",
+          "label": "Subscribed"
+        },
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "unsubscribed",
+          "label": "Unsubscribed"
+        },
+        {
+          "value": "not_subscribed",
+          "label": "Not Subscribed"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsMissing",
+      "module": "directory",
+      "tag": "select",
+      "label": "Missing information",
+      "selector": "#directoryContactsMissing",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "missing_email",
+          "label": "Missing Email"
+        },
+        {
+          "value": "missing_phone",
+          "label": "Missing Phone"
+        },
+        {
+          "value": "missing_both",
+          "label": "Missing Email and Phone"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsClearFiltersBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Clear filters",
+      "selector": "#directoryContactsClearFiltersBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsSearchDesktop",
+      "module": "directory",
+      "tag": "input",
+      "label": "Search",
+      "selector": "#directoryContactsSearchDesktop",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsStatusDesktop",
+      "module": "directory",
+      "tag": "select",
+      "label": "Status",
+      "selector": "#directoryContactsStatusDesktop",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "inactive",
+          "label": "Inactive"
+        },
+        {
+          "value": "archived",
+          "label": "Archived"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsTypeDesktop",
+      "module": "directory",
+      "tag": "select",
+      "label": "Contact type",
+      "selector": "#directoryContactsTypeDesktop",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "member",
+          "label": "Member"
+        },
+        {
+          "value": "visitor",
+          "label": "Visitor"
+        },
+        {
+          "value": "one_time_donor",
+          "label": "One-Time Donor"
+        },
+        {
+          "value": "repeat_donor",
+          "label": "Repeat Donor"
+        },
+        {
+          "value": "sponsor",
+          "label": "Sponsor"
+        },
+        {
+          "value": "volunteer",
+          "label": "Volunteer"
+        },
+        {
+          "value": "staff",
+          "label": "Staff"
+        },
+        {
+          "value": "ministry_leader",
+          "label": "Ministry Leader"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsGroupDesktop",
+      "module": "directory",
+      "tag": "select",
+      "label": "Group",
+      "selector": "#directoryContactsGroupDesktop",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsNewsletterDesktop",
+      "module": "directory",
+      "tag": "select",
+      "label": "Newsletter",
+      "selector": "#directoryContactsNewsletterDesktop",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "subscribed",
+          "label": "Subscribed"
+        },
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "unsubscribed",
+          "label": "Unsubscribed"
+        },
+        {
+          "value": "not_subscribed",
+          "label": "Not Subscribed"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsMissingDesktop",
+      "module": "directory",
+      "tag": "select",
+      "label": "Missing information",
+      "selector": "#directoryContactsMissingDesktop",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "missing_email",
+          "label": "Missing Email"
+        },
+        {
+          "value": "missing_phone",
+          "label": "Missing Phone"
+        },
+        {
+          "value": "missing_both",
+          "label": "Missing Email and Phone"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsClearFiltersBtnDesktop",
+      "module": "directory",
+      "tag": "button",
+      "label": "Clear filters",
+      "selector": "#directoryContactsClearFiltersBtnDesktop",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsPrevBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Prev",
+      "selector": "#directoryContactsPrevBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactsNextBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Next",
+      "selector": "#directoryContactsNextBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersSearch",
+      "module": "directory",
+      "tag": "input",
+      "label": "Search",
+      "selector": "#directorySubscribersSearch",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersStatus",
+      "module": "directory",
+      "tag": "select",
+      "label": "Status",
+      "selector": "#directorySubscribersStatus",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "active",
+          "label": "active"
+        },
+        {
+          "value": "pending",
+          "label": "pending"
+        },
+        {
+          "value": "unsubscribed",
+          "label": "unsubscribed"
+        },
+        {
+          "value": "bounced",
+          "label": "bounced"
+        },
+        {
+          "value": "complained",
+          "label": "complained"
+        },
+        {
+          "value": "suppressed",
+          "label": "suppressed"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersSource",
+      "module": "directory",
+      "tag": "select",
+      "label": "Source",
+      "selector": "#directorySubscribersSource",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "website_signup",
+          "label": "Website Signup"
+        },
+        {
+          "value": "written_form",
+          "label": "Written Form"
+        },
+        {
+          "value": "verbal_permission",
+          "label": "Verbal Permission"
+        },
+        {
+          "value": "event_registration",
+          "label": "Event Registration"
+        },
+        {
+          "value": "imported_documented_consent",
+          "label": "Imported with Documented Consent"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersList",
+      "module": "directory",
+      "tag": "select",
+      "label": "Email list",
+      "selector": "#directorySubscribersList",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersClearFiltersBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Clear filters",
+      "selector": "#directorySubscribersClearFiltersBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersPrevBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Prev",
+      "selector": "#directorySubscribersPrevBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directorySubscribersNextBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Next",
+      "selector": "#directorySubscribersNextBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryAddGroupBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Add Directory Group",
+      "selector": "#directoryAddGroupBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryAddListBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Add Email List",
+      "selector": "#directoryAddListBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactDrawer:a:a",
+      "module": "directory",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "directoryDrawerEditBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Edit contact",
+      "selector": "#directoryDrawerEditBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactDrawerCloseBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Close contact details",
+      "selector": "#directoryContactDrawerCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactDialog:a:a",
+      "module": "directory",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "directoryContactDialogCloseBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#directoryContactDialogCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactFirstName",
+      "module": "directory",
+      "tag": "input",
+      "label": "First name",
+      "selector": "#directoryContactFirstName",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactLastName",
+      "module": "directory",
+      "tag": "input",
+      "label": "Last name",
+      "selector": "#directoryContactLastName",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactPreferredName",
+      "module": "directory",
+      "tag": "input",
+      "label": "Preferred name",
+      "selector": "#directoryContactPreferredName",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactAccountNumber",
+      "module": "directory",
+      "tag": "input",
+      "label": "Account number",
+      "selector": "#directoryContactAccountNumber",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactType",
+      "module": "directory",
+      "tag": "select",
+      "label": "Contact type",
+      "selector": "#directoryContactType",
+      "options": [
+        {
+          "value": "member",
+          "label": "Member"
+        },
+        {
+          "value": "visitor",
+          "label": "Visitor"
+        },
+        {
+          "value": "one_time_donor",
+          "label": "One-Time Donor"
+        },
+        {
+          "value": "repeat_donor",
+          "label": "Repeat Donor"
+        },
+        {
+          "value": "sponsor",
+          "label": "Sponsor"
+        },
+        {
+          "value": "volunteer",
+          "label": "Volunteer"
+        },
+        {
+          "value": "staff",
+          "label": "Staff"
+        },
+        {
+          "value": "ministry_leader",
+          "label": "Ministry Leader"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactStatus",
+      "module": "directory",
+      "tag": "select",
+      "label": "Status",
+      "selector": "#directoryContactStatus",
+      "options": [
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "inactive",
+          "label": "Inactive"
+        },
+        {
+          "value": "archived",
+          "label": "Archived"
+        }
+      ],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactPrimaryEmail",
+      "module": "directory",
+      "tag": "input",
+      "label": "Primary email",
+      "selector": "#directoryContactPrimaryEmail",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactSecondaryEmail",
+      "module": "directory",
+      "tag": "input",
+      "label": "Secondary email",
+      "selector": "#directoryContactSecondaryEmail",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactMobilePhone",
+      "module": "directory",
+      "tag": "input",
+      "label": "Mobile phone",
+      "selector": "#directoryContactMobilePhone",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactHomePhone",
+      "module": "directory",
+      "tag": "input",
+      "label": "Home phone",
+      "selector": "#directoryContactHomePhone",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactPreferredMethod",
+      "module": "directory",
+      "tag": "select",
+      "label": "Preferred contact method",
+      "selector": "#directoryContactPreferredMethod",
+      "options": [
+        {
+          "value": "",
+          "label": "Not set"
+        },
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "mobile_phone",
+          "label": "Mobile phone"
+        },
+        {
+          "value": "home_phone",
+          "label": "Home phone"
+        },
+        {
+          "value": "mail",
+          "label": "Mail"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactMembershipStatus",
+      "module": "directory",
+      "tag": "input",
+      "label": "Membership status",
+      "selector": "#directoryContactMembershipStatus",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactMemberSince",
+      "module": "directory",
+      "tag": "input",
+      "label": "Member since",
+      "selector": "#directoryContactMemberSince",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactMinistry",
+      "module": "directory",
+      "tag": "input",
+      "label": "Ministry or group",
+      "selector": "#directoryContactMinistry",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactRole",
+      "module": "directory",
+      "tag": "input",
+      "label": "Role",
+      "selector": "#directoryContactRole",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactAddress1",
+      "module": "directory",
+      "tag": "input",
+      "label": "Address line 1",
+      "selector": "#directoryContactAddress1",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactAddress2",
+      "module": "directory",
+      "tag": "input",
+      "label": "Address line 2",
+      "selector": "#directoryContactAddress2",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactCity",
+      "module": "directory",
+      "tag": "input",
+      "label": "City",
+      "selector": "#directoryContactCity",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactState",
+      "module": "directory",
+      "tag": "input",
+      "label": "State",
+      "selector": "#directoryContactState",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactPostalCode",
+      "module": "directory",
+      "tag": "input",
+      "label": "Postal code",
+      "selector": "#directoryContactPostalCode",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactBirthMonth",
+      "module": "directory",
+      "tag": "input",
+      "label": "Birth month",
+      "selector": "#directoryContactBirthMonth",
+      "options": [],
+      "constraints": {
+        "min": "1",
+        "max": "12"
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactBirthDay",
+      "module": "directory",
+      "tag": "input",
+      "label": "Birth day",
+      "selector": "#directoryContactBirthDay",
+      "options": [],
+      "constraints": {
+        "min": "1",
+        "max": "31"
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactAnniversaryMonth",
+      "module": "directory",
+      "tag": "input",
+      "label": "Anniversary month",
+      "selector": "#directoryContactAnniversaryMonth",
+      "options": [],
+      "constraints": {
+        "min": "1",
+        "max": "12"
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactAnniversaryDay",
+      "module": "directory",
+      "tag": "input",
+      "label": "Anniversary day",
+      "selector": "#directoryContactAnniversaryDay",
+      "options": [],
+      "constraints": {
+        "min": "1",
+        "max": "31"
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactNotes",
+      "module": "directory",
+      "tag": "textarea",
+      "label": "Internal notes",
+      "selector": "#directoryContactNotes",
+      "options": [],
+      "constraints": {
+        "maxlength": "2500"
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryContactNewsletterStatus",
+      "module": "directory",
+      "tag": "select",
+      "label": "Newsletter status",
+      "selector": "#directoryContactNewsletterStatus",
+      "options": [
+        {
+          "value": "not_subscribed",
+          "label": "Not Subscribed"
+        },
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "subscribed",
+          "label": "Subscribed with Recorded Consent"
+        },
+        {
+          "value": "unsubscribed",
+          "label": "Unsubscribed"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactConsentSource",
+      "module": "directory",
+      "tag": "select",
+      "label": "Consent source",
+      "selector": "#directoryContactConsentSource",
+      "options": [
+        {
+          "value": "",
+          "label": "Not set"
+        },
+        {
+          "value": "website_signup",
+          "label": "Website Signup"
+        },
+        {
+          "value": "written_form",
+          "label": "Written Form"
+        },
+        {
+          "value": "verbal_permission",
+          "label": "Verbal Permission"
+        },
+        {
+          "value": "event_registration",
+          "label": "Event Registration"
+        },
+        {
+          "value": "imported_documented_consent",
+          "label": "Imported with Documented Consent"
+        },
+        {
+          "value": "other",
+          "label": "Other"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactConsentDate",
+      "module": "directory",
+      "tag": "input",
+      "label": "Consent date",
+      "selector": "#directoryContactConsentDate",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactSaveBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Save Contact",
+      "selector": "#directoryContactSaveBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryContactCancelBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Cancel",
+      "selector": "#directoryContactCancelBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryImportDialog:a:a",
+      "module": "directory",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "directoryImportCloseBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#directoryImportCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryImportFile",
+      "module": "directory",
+      "tag": "input",
+      "label": "Choose file",
+      "selector": "#directoryImportFile",
+      "options": [],
+      "constraints": {
+        "accept": ".csv,text/csv"
+      },
+      "excluded": null
+    },
+    {
+      "id": "directoryExportDialog:a:a",
+      "module": "directory",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "directoryExportCloseBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#directoryExportCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryExportForm:input:scope:all_contacts:All contacts",
+      "module": "directory",
+      "tag": "input",
+      "label": "All contacts",
+      "selector": "#directoryExportForm [name=\"scope\"][value=\"all_contacts\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryExportForm:input:scope:filtered_contacts:Current filtered contacts",
+      "module": "directory",
+      "tag": "input",
+      "label": "Current filtered contacts",
+      "selector": "#directoryExportForm [name=\"scope\"][value=\"filtered_contacts\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryExportForm:input:scope:selected_contacts:Selected contacts",
+      "module": "directory",
+      "tag": "input",
+      "label": "Selected contacts",
+      "selector": "#directoryExportForm [name=\"scope\"][value=\"selected_contacts\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryExportForm:input:scope:subscribers_only:Subscribers only",
+      "module": "directory",
+      "tag": "input",
+      "label": "Subscribers only",
+      "selector": "#directoryExportForm [name=\"scope\"][value=\"subscribers_only\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "directoryExportGenerateBtn",
+      "module": "directory",
+      "tag": "button",
+      "label": "Generate Export",
+      "selector": "#directoryExportGenerateBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "ministriesRefreshBtn",
+      "tag": "button",
+      "label": "Refresh ministry profiles",
+      "selector": "#ministriesRefreshBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministriesAddProfileBtn",
+      "tag": "button",
+      "label": "Add ministry profile",
+      "selector": "#ministriesAddProfileBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministriesPageTitle",
+      "tag": "input",
+      "label": "Page heading",
+      "selector": "#ministriesPageTitle",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "100"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministriesPageIntro",
+      "tag": "textarea",
+      "label": "Intro text",
+      "selector": "#ministriesPageIntro",
+      "options": [],
+      "constraints": {
+        "maxlength": "2000"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministriesSaveDraftBtn",
+      "tag": "button",
+      "label": "Save Draft",
+      "selector": "#ministriesSaveDraftBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministriesPublishBtn",
+      "tag": "button",
+      "label": "Publish to Website",
+      "selector": "#ministriesPublishBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministriesRestoreBtn",
+      "tag": "button",
+      "label": "Restore Previous Publish",
+      "selector": "#ministriesRestoreBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileDialog:a:a",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "ministryProfileDialogCloseBtn",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#ministryProfileDialogCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileName",
+      "tag": "input",
+      "label": "Name",
+      "selector": "#ministryProfileName",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "120"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileTitle",
+      "tag": "input",
+      "label": "Title or role",
+      "selector": "#ministryProfileTitle",
+      "options": [],
+      "constraints": {
+        "maxlength": "160"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfilePage",
+      "tag": "input",
+      "label": "Page key",
+      "selector": "#ministryProfilePage",
+      "options": [],
+      "constraints": {
+        "maxlength": "120",
+        "readonly": ""
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileGroup",
+      "tag": "select",
+      "label": "Leadership section",
+      "selector": "#ministryProfileGroup",
+      "options": [
+        {
+          "value": "staff",
+          "label": "Leadership & Staff"
+        },
+        {
+          "value": "deacons",
+          "label": "Deacons"
+        },
+        {
+          "value": "deaconesses",
+          "label": "Deaconesses"
+        },
+        {
+          "value": "official_team",
+          "label": "Official Team & Trustees"
+        }
+      ],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileSection",
+      "tag": "input",
+      "label": "Section",
+      "selector": "#ministryProfileSection",
+      "options": [],
+      "constraints": {
+        "maxlength": "120",
+        "readonly": ""
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileBio",
+      "tag": "textarea",
+      "label": "Biography",
+      "selector": "#ministryProfileBio",
+      "options": [],
+      "constraints": {
+        "maxlength": "4000"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileImageFile",
+      "tag": "input",
+      "label": "Photo file",
+      "selector": "#ministryProfileImageFile",
+      "options": [],
+      "constraints": {
+        "accept": "image/jpeg,image/png,image/webp,image/gif"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileImageUrl",
+      "tag": "input",
+      "label": "Photo URL",
+      "selector": "#ministryProfileImageUrl",
+      "options": [],
+      "constraints": {
+        "maxlength": "500"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileImageAlt",
+      "tag": "input",
+      "label": "Photo description",
+      "selector": "#ministryProfileImageAlt",
+      "options": [],
+      "constraints": {
+        "maxlength": "200"
+      },
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileCancelBtn",
+      "tag": "button",
+      "label": "Cancel",
+      "selector": "#ministryProfileCancelBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "ministryProfileForm:button:Save Profile",
+      "tag": "button",
+      "label": "Save Profile",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "eventsPrintMenu:summary:Print events",
+      "module": "calendar",
+      "tag": "summary",
+      "label": "Print events",
+      "selector": "[data-training-control=\"eventsPrintMenu:summary:Print events\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "printEventsAllBtn",
+      "module": "calendar",
+      "tag": "button",
+      "label": "All events",
+      "selector": "#printEventsAllBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "printEventsGroupTitle",
+      "module": "calendar",
+      "tag": "select",
+      "label": "Group (same title)",
+      "selector": "#printEventsGroupTitle",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "printEventsGroupBtn",
+      "module": "calendar",
+      "tag": "button",
+      "label": "Print group",
+      "selector": "#printEventsGroupBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "printEventId",
+      "module": "calendar",
+      "tag": "select",
+      "label": "Single event",
+      "selector": "#printEventId",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "printEventBtn",
+      "module": "calendar",
+      "tag": "button",
+      "label": "Print event",
+      "selector": "#printEventBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "eventForm:input:title:Title",
+      "module": "calendar",
+      "tag": "input",
+      "label": "Title",
+      "selector": "#eventForm [name=\"title\"]",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "eventForm:input:date:Date",
+      "module": "calendar",
+      "tag": "input",
+      "label": "Date",
+      "selector": "#eventForm [name=\"date\"]",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "eventTime",
+      "module": "calendar",
+      "tag": "input",
+      "label": "Time",
+      "selector": "#eventTime",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "eventForm:button:Add Event",
+      "module": "calendar",
+      "tag": "button",
+      "label": "Add Event",
+      "selector": "[data-training-control=\"eventForm:button:Add Event\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "submissionsRefreshBtn",
+      "tag": "button",
+      "label": "Refresh website messages",
+      "selector": "#submissionsRefreshBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionsSearch",
+      "tag": "input",
+      "label": "submissionsSearch",
+      "selector": "#submissionsSearch",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionsTypeFilters:button:All 0",
+      "tag": "button",
+      "label": "All 0",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionsTypeFilters:button:Contact 0",
+      "tag": "button",
+      "label": "Contact 0",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionsTypeFilters:button:Facility Rental 0",
+      "tag": "button",
+      "label": "Facility Rental 0",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionsPrevBtn",
+      "tag": "button",
+      "label": "Previous page",
+      "selector": "#submissionsPrevBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionsNextBtn",
+      "tag": "button",
+      "label": "Next page",
+      "selector": "#submissionsNextBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "submissionDialogCloseBtn",
+      "tag": "button",
+      "label": "Close message",
+      "selector": "#submissionDialogCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": "Not mounted in the authenticated workspace"
+    },
+    {
+      "id": "newsletterGroupSelect",
+      "module": "newsletter",
+      "tag": "select",
+      "label": "Filter by group",
+      "selector": "#newsletterGroupSelect",
+      "options": [
+        {
+          "value": "",
+          "label": "All groups"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterRecipients",
+      "module": "newsletter",
+      "tag": "select",
+      "label": "Subscriber list",
+      "selector": "#newsletterRecipients",
+      "options": [
+        {
+          "value": "__all__",
+          "label": "All subscribers in selected group"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterSubject",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "Subject line",
+      "selector": "#newsletterSubject",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "140"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterWeekOfDate",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "Week of date",
+      "selector": "#newsletterWeekOfDate",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionHeader",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "01. Header (centered)",
+      "selector": "#newsletterSectionHeader",
+      "options": [],
+      "constraints": {
+        "maxlength": "400"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionWelcome",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "02. Welcome (left-aligned body)",
+      "selector": "#newsletterSectionWelcome",
+      "options": [],
+      "constraints": {
+        "maxlength": "2500"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionAnnouncements",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "03. Announcements",
+      "selector": "#newsletterSectionAnnouncements",
+      "options": [],
+      "constraints": {
+        "maxlength": "2500"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionEvents",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "04. Events",
+      "selector": "#newsletterSectionEvents",
+      "options": [],
+      "constraints": {
+        "maxlength": "2500"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionMinistryUpdates",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "05. Ministry updates",
+      "selector": "#newsletterSectionMinistryUpdates",
+      "options": [],
+      "constraints": {
+        "maxlength": "2500"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionPastorMessage",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "06. Pastor message",
+      "selector": "#newsletterSectionPastorMessage",
+      "options": [],
+      "constraints": {
+        "maxlength": "2500"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionContactLine",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "07. Contact line (footer left)",
+      "selector": "#newsletterSectionContactLine",
+      "options": [],
+      "constraints": {
+        "maxlength": "200"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSectionFooterLine",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "08. Footer line (footer right)",
+      "selector": "#newsletterSectionFooterLine",
+      "options": [],
+      "constraints": {
+        "maxlength": "200"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterForm:summary:Advanced: raw message body",
+      "module": "newsletter",
+      "tag": "summary",
+      "label": "Advanced: raw message body",
+      "selector": "[data-training-control=\"newsletterForm:summary:Advanced: raw message body\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterMessage",
+      "module": "newsletter",
+      "tag": "textarea",
+      "label": "Message body template",
+      "selector": "#newsletterMessage",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "12000"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterScheduleDate",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "Date to send",
+      "selector": "#newsletterScheduleDate",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterScheduleTime",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "Time to send",
+      "selector": "#newsletterScheduleTime",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterScheduleTimezone",
+      "module": "newsletter",
+      "tag": "select",
+      "label": "Time zone Your browser time zone will be selected automatically.",
+      "selector": "#newsletterScheduleTimezone",
+      "options": [
+        {
+          "value": "America/Chicago",
+          "label": "America/Chicago"
+        },
+        {
+          "value": "America/New_York",
+          "label": "America/New_York"
+        },
+        {
+          "value": "America/Los_Angeles",
+          "label": "America/Los_Angeles"
+        },
+        {
+          "value": "UTC",
+          "label": "UTC"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterTestRecipientsInput",
+      "module": "newsletter",
+      "tag": "input",
+      "label": "Test email address(es) Use commas or Enter to add each address. Leave blank to send the test to your signed-in email.",
+      "selector": "#newsletterTestRecipientsInput",
+      "options": [],
+      "constraints": {
+        "maxlength": "800"
+      },
+      "excluded": null
+    },
+    {
+      "id": "newsletterSendTestBtn",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "Send Test",
+      "selector": "#newsletterSendTestBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterSendNowBtn",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "Send Now",
+      "selector": "#newsletterSendNowBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterSaveDraftBtn",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "Save Draft",
+      "selector": "#newsletterSaveDraftBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterScheduleBtn",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "Schedule for Later",
+      "selector": "#newsletterScheduleBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterRecordsToggle",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "View Records",
+      "selector": "#newsletterRecordsToggle",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterRecordsTabDrafts",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "Drafts",
+      "selector": "#newsletterRecordsTabDrafts",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterRecordsTabScheduled",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "Scheduled",
+      "selector": "#newsletterRecordsTabScheduled",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "newsletterRecordsTabHistory",
+      "module": "newsletter",
+      "tag": "button",
+      "label": "History",
+      "selector": "#newsletterRecordsTabHistory",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "adminStorageHealthRefreshBtn",
+      "module": "settings",
+      "tag": "button",
+      "label": "Refresh Diagnostics",
+      "selector": "#adminStorageHealthRefreshBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "appearanceSelect",
+      "module": "settings",
+      "tag": "select",
+      "label": "Appearance setting",
+      "selector": "#appearanceSelect",
+      "options": [
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "system",
+          "label": "Use Device Setting"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "supportForm:input:subject:Subject line",
+      "module": "settings",
+      "tag": "input",
+      "label": "Subject line",
+      "selector": "#supportForm [name=\"subject\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "140"
+      },
+      "excluded": null
+    },
+    {
+      "id": "supportForm:textarea:message:Message",
+      "module": "settings",
+      "tag": "textarea",
+      "label": "Message",
+      "selector": "#supportForm [name=\"message\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "5000"
+      },
+      "excluded": null
+    },
+    {
+      "id": "supportForm:input:replyTo:Your email address (optional)",
+      "module": "settings",
+      "tag": "input",
+      "label": "Your email address (optional)",
+      "selector": "#supportForm [name=\"replyTo\"]",
+      "options": [],
+      "constraints": {
+        "maxlength": "254"
+      },
+      "excluded": null
+    },
+    {
+      "id": "supportForm:button:Send Message",
+      "module": "settings",
+      "tag": "button",
+      "label": "Send Message",
+      "selector": "[data-training-control=\"supportForm:button:Send Message\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsRolesBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Standard role permissions",
+      "selector": "#settingsRolesBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsRefreshBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Refresh",
+      "selector": "#settingsRefreshBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsAddUserForm:input:fullName:Full name",
+      "module": "access",
+      "tag": "input",
+      "label": "Full name",
+      "selector": "#settingsAddUserForm [name=\"fullName\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "120"
+      },
+      "excluded": null
+    },
+    {
+      "id": "settingsAddUserForm:input:email:Email",
+      "module": "access",
+      "tag": "input",
+      "label": "Email",
+      "selector": "#settingsAddUserForm [name=\"email\"]",
+      "options": [],
+      "constraints": {
+        "required": "",
+        "maxlength": "254"
+      },
+      "excluded": null
+    },
+    {
+      "id": "settingsAddRole",
+      "module": "access",
+      "tag": "select",
+      "label": "Role",
+      "selector": "#settingsAddRole",
+      "options": [],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "settingsAddStatus",
+      "module": "access",
+      "tag": "select",
+      "label": "Status",
+      "selector": "#settingsAddStatus",
+      "options": [
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "suspended",
+          "label": "Suspended"
+        }
+      ],
+      "constraints": {
+        "required": ""
+      },
+      "excluded": null
+    },
+    {
+      "id": "settingsAddUserForm:button:Add administrator",
+      "module": "access",
+      "tag": "button",
+      "label": "Add administrator",
+      "selector": "[data-training-control=\"settingsAddUserForm:button:Add administrator\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsUserSearch",
+      "module": "access",
+      "tag": "input",
+      "label": "Search by name or email",
+      "selector": "#settingsUserSearch",
+      "options": [],
+      "constraints": {
+        "maxlength": "120"
+      },
+      "excluded": null
+    },
+    {
+      "id": "settingsRoleFilter",
+      "module": "access",
+      "tag": "select",
+      "label": "Role",
+      "selector": "#settingsRoleFilter",
+      "options": [
+        {
+          "value": "",
+          "label": "All roles"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsStatusFilter",
+      "module": "access",
+      "tag": "select",
+      "label": "Status",
+      "selector": "#settingsStatusFilter",
+      "options": [
+        {
+          "value": "",
+          "label": "All statuses"
+        },
+        {
+          "value": "pending",
+          "label": "Pending"
+        },
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "suspended",
+          "label": "Suspended"
+        },
+        {
+          "value": "revoked",
+          "label": "Revoked"
+        }
+      ],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsUserFilters:button:Apply filters",
+      "module": "access",
+      "tag": "button",
+      "label": "Apply filters",
+      "selector": "[data-training-control=\"settingsUserFilters:button:Apply filters\"]",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsUsersPrevBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Previous",
+      "selector": "#settingsUsersPrevBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsUsersNextBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Next",
+      "selector": "#settingsUsersNextBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsRolesDialog:a:a",
+      "module": "access",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "settingsRolesDialogCloseBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Close",
+      "selector": "#settingsRolesDialogCloseBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsConfirmDialog:a:a",
+      "module": "access",
+      "tag": "a",
+      "label": "a",
+      "selector": null,
+      "options": [],
+      "constraints": {},
+      "excluded": "Decorative, untabbable dialog backdrop; Close/Escape is documented"
+    },
+    {
+      "id": "settingsConfirmCancelBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Cancel",
+      "selector": "#settingsConfirmCancelBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    },
+    {
+      "id": "settingsConfirmApplyBtn",
+      "module": "access",
+      "tag": "button",
+      "label": "Confirm change",
+      "selector": "#settingsConfirmApplyBtn",
+      "options": [],
+      "constraints": {},
+      "excluded": null
+    }
+  ],
+  "source": [
+    {
+      "id": "admin-structure-overrides.js:module:html-a:1",
+      "signature": "56a25545da45d3ac",
+      "topic": null,
+      "excluded": "Legacy header breadcrumb remains hidden behind the workspace shell."
+    },
+    {
+      "id": "admin.js:confirmUnsavedChanges:native-dialog:native-dialog:1",
+      "signature": "4369cf1f2060381a",
+      "topic": "session",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:showToast:dismiss:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:confirmWrite:native-dialog:native-dialog:1",
+      "signature": "65de5e484b2850fa",
+      "topic": null,
+      "excluded": "Native dialog primitive; every visible caller is audited separately."
+    },
+    {
+      "id": "admin.js:initTimePicker:hour:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:initTimePicker:minute:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:initTimePicker:ampm:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:syncHeaderBreadcrumbs:homeLink:a:1",
+      "signature": "57f318c5f1ce1b58",
+      "topic": null,
+      "excluded": "Legacy breadcrumb is replaced by the workspace header."
+    },
+    {
+      "id": "admin.js:loadWebsiteSubmissions:native-dialog:native-dialog:1",
+      "signature": "06e56e1e9e1f76bf",
+      "topic": null,
+      "excluded": "Legacy submissions list is replaced by Mailbox/Facility Rentals."
+    },
+    {
+      "id": "admin.js:photoPromptJumpToPage:raw:native-dialog:1",
+      "signature": "819d17aaaf894e1a",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:bindPhotoPageJump:interaction:interaction:1",
+      "signature": "48a6f2c01c22556c",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:cb:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:visibilityCheck:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:view:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:edit:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:nextLabel:native-dialog:1",
+      "signature": "350883ed8da72eb9",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:nextAlbum:native-dialog:1",
+      "signature": "2815121f80c10a2d",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:nextTags:native-dialog:1",
+      "signature": "ba8eed44aa05b0a4",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:del:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderPhotoGrid:ok:native-dialog:1",
+      "signature": "ce50f6903b5a47f2",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderR2Breadcrumb:btn:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-storage",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderR2Tree:openBtn:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-storage",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderR2Tree:viewBtn:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-storage",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderR2Tree:delBtn:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "photo-storage",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderR2Tree:native-dialog:native-dialog:1",
+      "signature": "7f184988ad0e28e4",
+      "topic": "photo-storage",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:syncFromR2:ok:native-dialog:1",
+      "signature": "495398060f8a54a4",
+      "topic": "photo-storage",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:titleInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:bodyInput:textarea:1",
+      "signature": "409bdf245f13c29b",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:startsInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:endsInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:neverInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:summary:summary:1",
+      "signature": "5b4b2be3e1762f56",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:save:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:native-dialog:native-dialog:1",
+      "signature": "d81f4c9359823609",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:cancel:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:edit:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:del:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderAnnouncements:native-dialog:native-dialog:2",
+      "signature": "4bbcaf7d232b583d",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:titleInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:dateInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:timeInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:summary:summary:1",
+      "signature": "5b4b2be3e1762f56",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:save:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:native-dialog:native-dialog:1",
+      "signature": "feddd4435809ef66",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:cancel:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:edit:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:del:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderEvents:native-dialog:native-dialog:2",
+      "signature": "68e2499ea562e502",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:titleInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:startsInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:endsInput:input:1",
+      "signature": "cf131e269b67a64a",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:summary:summary:1",
+      "signature": "5b4b2be3e1762f56",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:open:a:1",
+      "signature": "57f318c5f1ce1b58",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:save:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:native-dialog:native-dialog:1",
+      "signature": "517d031ef8e33d3d",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:cancel:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:edit:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:del:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderBulletins:native-dialog:native-dialog:2",
+      "signature": "7080c4c89fd1e8c4",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderUsers:del:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": null,
+      "excluded": "Retired user list; current Access Management uses renderSettingsUsers."
+    },
+    {
+      "id": "admin.js:renderUsers:native-dialog:native-dialog:1",
+      "signature": "d98c2e04a46f358a",
+      "topic": null,
+      "excluded": "Retired user list; current Access Management uses renderSettingsUsers."
+    },
+    {
+      "id": "admin.js:settingsRoleSelect:select:select:1",
+      "signature": "1fef20ef2cfb8a90",
+      "topic": "access",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderSettingsUsers:button:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "access",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:removeBtn:button:1",
+      "signature": "20d8070192db3fb9",
+      "topic": "newsletter-send",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:1",
+      "signature": "f37b1420a49bd212",
+      "topic": "newsletter-send",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:2",
+      "signature": "e007400659c0c9df",
+      "topic": "newsletter-send",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:3",
+      "signature": "56edc732754d2b55",
+      "topic": "newsletter-send",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:4",
+      "signature": "50ccf70c0a5887f0",
+      "topic": "newsletter-send",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:wireRecordsActions:native-dialog:1",
+      "signature": "2bb5685995c81a5f",
+      "topic": "newsletter-records",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:5",
+      "signature": "5324a0152be5d015",
+      "topic": null,
+      "excluded": "Account profile editor is not mounted in the current workspace."
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:6",
+      "signature": "1c305295fe9feab5",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:nextAlbum:native-dialog:1",
+      "signature": "0f79e7f90eedde4f",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:nextTags:native-dialog:1",
+      "signature": "1c89fcb7b328fb59",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:7",
+      "signature": "421211449e204a70",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:confirmed:native-dialog:1",
+      "signature": "7962e535a69a6e87",
+      "topic": "photo-library",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:8",
+      "signature": "84b0e022c46dfcdb",
+      "topic": "announcement",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:9",
+      "signature": "6837e5133a1462b0",
+      "topic": "events",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:module:native-dialog:native-dialog:10",
+      "signature": "e8d9446303efa769",
+      "topic": "bulletin",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:ensureSessionWarningUi:html-button:1",
+      "signature": "7dbb387d26b1838f",
+      "topic": "session",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:ensureSessionWarningUi:html-button:2",
+      "signature": "33663085a15d7e95",
+      "topic": "session",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:syncHeaderBreadcrumbs:html-a:1",
+      "signature": "56a25545da45d3ac",
+      "topic": null,
+      "excluded": "Legacy breadcrumb is replaced by the workspace header."
+    },
+    {
+      "id": "admin.js:submissionRowHtml:html-button:1",
+      "signature": "cb3a0c0179ac2894",
+      "topic": null,
+      "excluded": "Legacy submissions table is not mounted by the workspace."
+    },
+    {
+      "id": "admin.js:submissionRowHtml:html-button:2",
+      "signature": "55919005ca80cd99",
+      "topic": null,
+      "excluded": "Legacy submissions table is not mounted by the workspace."
+    },
+    {
+      "id": "admin.js:renderNewsletterRecordsList:html-button:1",
+      "signature": "c9707555255bd33a",
+      "topic": "newsletter-records",
+      "excluded": null
+    },
+    {
+      "id": "admin.js:renderNewsletterRecordsList:html-button:2",
+      "signature": "021fe51bb35b5e17",
+      "topic": "newsletter-records",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptText:raw:native-dialog:1",
+      "signature": "a2f849a14df8454d",
+      "topic": null,
+      "excluded": "Native dialog primitive; every visible caller is audited separately."
+    },
+    {
+      "id": "admin-directory.js:promptPageNumber:raw:promptText:1",
+      "signature": "8e8118b944cf99ca",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:bindPageInfoJump:interaction:interaction:1",
+      "signature": "82905b65dcd19bb8",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:triggerFileDownload:link:a:1",
+      "signature": "57f318c5f1ce1b58",
+      "topic": null,
+      "excluded": "Programmatic download anchor; export trigger and output inspection are documented."
+    },
+    {
+      "id": "admin-directory.js:pickListByPrompt:raw:promptText:1",
+      "signature": "856b290a8d33c0cd",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:submitContactForm:proceed:native-dialog:1",
+      "signature": "6d4f83846784900d",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:1",
+      "signature": "5dbc7fbcbe5118c3",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:2",
+      "signature": "4f93365ac3e97d74",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:3",
+      "signature": "7f86ed1ba91f2298",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:4",
+      "signature": "5dbc7fbcbe5118c3",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:5",
+      "signature": "4f93365ac3e97d74",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:6",
+      "signature": "7f86ed1ba91f2298",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:actionIconButtonHtml:actionIconButtonHtml:1",
+      "signature": "e152e017aea18334",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:actionIconButtonHtml:actionIconButtonHtml:2",
+      "signature": "e152e017aea18334",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderGroupsAndLists:actionIconButtonHtml:actionIconButtonHtml:1",
+      "signature": "12c99751157d0343",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderGroupsAndLists:actionIconButtonHtml:actionIconButtonHtml:2",
+      "signature": "6ad0697a5e3af827",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:archiveContact:ok:native-dialog:1",
+      "signature": "b51b22a9dc3544ed",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:updateSubscriberLists:choice:pickListByPrompt:1",
+      "signature": "89c1e6dbcb09f17a",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveGroup:name:promptText:1",
+      "signature": "0f4a436eba71aa6d",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveGroup:category:promptText:1",
+      "signature": "8f481ec38c086d20",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveGroup:description:promptText:1",
+      "signature": "b0e5054cae763100",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveGroup:status:promptText:1",
+      "signature": "71930758f615aef4",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveList:name:promptText:1",
+      "signature": "fa1920a74333bc13",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveList:description:promptText:1",
+      "signature": "bf51e7937f6ed735",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:promptAndSaveList:status:promptText:1",
+      "signature": "69008c1a47a50058",
+      "topic": "groups",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:bindSubscribersEvents:ok:native-dialog:1",
+      "signature": "c319ac5f221c4e63",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:actionIconButtonHtml:html-button:1",
+      "signature": "f2880e838cba9c50",
+      "topic": null,
+      "excluded": "HTML button primitive; every row-action caller is audited separately."
+    },
+    {
+      "id": "admin-directory.js:renderContacts:html-input:1",
+      "signature": "1ded1b9b9467e9c6",
+      "topic": "directory-filters",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-input:1",
+      "signature": "e392df4d984db4bb",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:1",
+      "signature": "1c9db22f4af6c6d0",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:2",
+      "signature": "2da5c3f19ad038ec",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:3",
+      "signature": "90fbb3fecaa815bc",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:4",
+      "signature": "505700ebb3c12a1d",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:5",
+      "signature": "3cd07cff11e65e30",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:6",
+      "signature": "7abbb9d85f7e6011",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:7",
+      "signature": "e4e0b8d2cc825ada",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "admin-directory.js:renderSubscribers:html-button:8",
+      "signature": "f1700b1ab81ee68a",
+      "topic": "subscribers",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:back:button:1",
+      "signature": "18b2717d1264132e",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:toggle:button:1",
+      "signature": "a642cd90d27ee299",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:notice:button:button:1",
+      "signature": "17ef90556b1a8ac4",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:notice:button:button:2",
+      "signature": "4fac2a702a9916a1",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:search:input:1",
+      "signature": "f556160b7cb4450c",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:header:button:1",
+      "signature": "4943d7edfd41a3c9",
+      "topic": "session",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:button:button:1",
+      "signature": "18f62d98c52fb65b",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:link:a:1",
+      "signature": "7acdecd3c2eff8e1",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:button:button:2",
+      "signature": "32023f803cf940c8",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:button:button:3",
+      "signature": "5d875d68a5720ed3",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shell.mjs:start:button:button:4",
+      "signature": "4ba738748270b248",
+      "topic": "session",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shared.mjs:module:button:button:1",
+      "signature": "5e5f7a5d42c0ae4e",
+      "topic": null,
+      "excluded": "Shared button primitive; every visible call site is audited separately."
+    },
+    {
+      "id": "workspace/shared.mjs:showError:button:button:1",
+      "signature": "c1b4b2ccd0fa7484",
+      "topic": "navigation",
+      "excluded": null
+    },
+    {
+      "id": "workspace/shared.mjs:download:a:a:1",
+      "signature": "7613907468de0246",
+      "topic": null,
+      "excluded": "Programmatic download anchor; the visible export action is documented."
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:sort:select:1",
+      "signature": "4ed723b4cb4b114a",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:chips:button:1",
+      "signature": "f0024b43c31e9e0a",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:search:input:1",
+      "signature": "f511da20da191100",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:row:button:1",
+      "signature": "83d9632be7689b26",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:button:button:1",
+      "signature": "2dc59e4536071468",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:button:button:2",
+      "signature": "e29abb278e422a64",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:load:button:button:3",
+      "signature": "b5f32408e0b5b380",
+      "topic": "mail-list",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:toolbar:button:1",
+      "signature": "a4fde4b834ebafe7",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:1",
+      "signature": "0ac4ebee716c1550",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:2",
+      "signature": "628689ce022eb386",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:3",
+      "signature": "ccb940577fbc0343",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:4",
+      "signature": "50a3c0f2702f1635",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:5",
+      "signature": "847a94c7ad884962",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:6",
+      "signature": "dce1d0e1d3eefbc3",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:native-dialog:native-dialog:1",
+      "signature": "0403eb061dca0591",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:7",
+      "signature": "364bce664a740039",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:8",
+      "signature": "3fd915bfc7ab29e0",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:9",
+      "signature": "9b8f80f48e67aa8c",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:read:button:button:10",
+      "signature": "0537ecca2d52ddfe",
+      "topic": "mail-reader",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:renderRental:button:button:1",
+      "signature": "bb7cd913fec6c79e",
+      "topic": "rentals",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:renderRental:button:button:2",
+      "signature": "538a354dd3233e7c",
+      "topic": "rentals",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:renderRental:button:button:3",
+      "signature": "a9eaa7b84eccc213",
+      "topic": "rentals",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:renderRental:summary:summary:1",
+      "signature": "1bc5752289b3a382",
+      "topic": "rentals",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:decide:native-dialog:native-dialog:1",
+      "signature": "5e20d1eb46e6206c",
+      "topic": "rentals",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:input:input:1",
+      "signature": "df1299e6fd8a145d",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:input:input:2",
+      "signature": "95c9d7ba12221d46",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:textarea:textarea:1",
+      "signature": "dda5b3a8b4ee15eb",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:form:button:1",
+      "signature": "cff417a4763274e2",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:button:button:1",
+      "signature": "fd16df25e0c72c34",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:discard:button:1",
+      "signature": "8ab14e3675af8d53",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:compose:discard:native-dialog:1",
+      "signature": "5e689e8b320a3313",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/mailbox.mjs:saveDraft:button:button:1",
+      "signature": "960b6242d12b08e8",
+      "topic": "mail-compose",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:calendar:month:input:1",
+      "signature": "9e0c2c1cd2641e23",
+      "topic": "calendar-browse",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:load:button:button:1",
+      "signature": "d739ecfbc0578122",
+      "topic": "calendar-browse",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:load:button:button:2",
+      "signature": "9c5ae40dd700443e",
+      "topic": "calendar-browse",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:calendar:button:button:1",
+      "signature": "e72da066570faf72",
+      "topic": "calendar-browse",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:calendar:button:button:2",
+      "signature": "f971fa44e77074ae",
+      "topic": "calendar-browse",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:reports:range:select:1",
+      "signature": "326be353c4d30a38",
+      "topic": "reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:reports:from:input:1",
+      "signature": "1980639cbf24f4ec",
+      "topic": "reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:reports:to:input:1",
+      "signature": "d45539032bc11752",
+      "topic": "reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:load:summary:summary:1",
+      "signature": "5f8a61050e01bc6e",
+      "topic": "reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:reports:button:button:1",
+      "signature": "e72da066570faf72",
+      "topic": "reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/views.mjs:reports:button:button:2",
+      "signature": "b317d92e1c2856c5",
+      "topic": "reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:financeRecorder:btn:button:1",
+      "signature": "5b014d9e4a1d1ce8",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:confirmDialog:input:textarea:1",
+      "signature": "b3ec943be20e13d2",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:confirmDialog:cancel:button:1",
+      "signature": "ca23658238e94017",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:confirmDialog:ok:button:1",
+      "signature": "34898e5d3c123a1d",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:selectControl:select:select:1",
+      "signature": "6f719cc3120fe909",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:progress:btn:button:1",
+      "signature": "bf3c25654adb861a",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:received:button:1",
+      "signature": "364e3038d6da3b38",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:spent:button:1",
+      "signature": "861262e78030ae70",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:1",
+      "signature": "b63262fc74b8414a",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:date:input:1",
+      "signature": "7076fa4388aa59c1",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:category:selectControl:1",
+      "signature": "d2b78d12b4c2b6e1",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:fund:selectControl:1",
+      "signature": "5b72af402ae48f42",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:amount:input:1",
+      "signature": "0774da6c33eb66e6",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:actions:button:1",
+      "signature": "0e6512b58d5e0e87",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:2",
+      "signature": "18a0b056fb8fa804",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:3",
+      "signature": "fec0c589e73d19e8",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:method:selectControl:1",
+      "signature": "b3654e2a5428691c",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:party:input:1",
+      "signature": "3a3cb3e99dfce6d0",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:memo:textarea:1",
+      "signature": "b1487cb8ae4b76c7",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:4",
+      "signature": "1f18b9e828f73382",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:5",
+      "signature": "c30f2ca46647d7e1",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:6",
+      "signature": "539f6fbe75f4f4ec",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderRecord:button:button:7",
+      "signature": "0c206c67ea194745",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderSaved:button:button:1",
+      "signature": "3553a075f7042083",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderSaved:button:button:2",
+      "signature": "c95cb32f37db05b0",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderSaved:button:button:3",
+      "signature": "9275947efcf44bda",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:section:input:input:1",
+      "signature": "9d58310d76252125",
+      "topic": "finance-lists",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:draw:remove:button:1",
+      "signature": "2a4b41a2f6c645e5",
+      "topic": "finance-lists",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:section:button:button:1",
+      "signature": "61030f9c12645223",
+      "topic": "finance-lists",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openListManager:cancel:button:1",
+      "signature": "b7ad373c30f9f969",
+      "topic": "finance-lists",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openListManager:save:button:1",
+      "signature": "e4a4fdf39f2bcadb",
+      "topic": "finance-lists",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:search:input:1",
+      "signature": "5e6d0b7205122f7e",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:1",
+      "signature": "d4a17a8bec502b62",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:filters:summary:1",
+      "signature": "72b62f3b86592033",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:from:input:1",
+      "signature": "cc993fb64623b426",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:to:input:1",
+      "signature": "b0c598e673bfd6b4",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:cat:selectControl:1",
+      "signature": "2a8db3339e6f6503",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:fund:selectControl:1",
+      "signature": "a95a6c18322b167e",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:method:selectControl:1",
+      "signature": "174859ea2cfaa77c",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:2",
+      "signature": "d62d7e938c207a77",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:3",
+      "signature": "0c0d33ee1000c311",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:4",
+      "signature": "69c80a2e6c03899d",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:5",
+      "signature": "921e12217b7d4130",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:6",
+      "signature": "fc3bbd0858201415",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:button:button:7",
+      "signature": "51693a2f0369798e",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:tools:button:1",
+      "signature": "ab85ea26fb971b40",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:view:button:1",
+      "signature": "9c7bf7dc7cea6a3d",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:edit:button:1",
+      "signature": "9303fb9bfee0420e",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:receipt:button:1",
+      "signature": "256c47b3c6514269",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:voidBtn:button:1",
+      "signature": "96951c5eb1554b79",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:view:button:2",
+      "signature": "23e72f8ddde2854d",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:edit:button:2",
+      "signature": "f6e2acaa57d6aaaa",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:receipt:button:2",
+      "signature": "256c47b3c6514269",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReview:voidBtn:button:2",
+      "signature": "96951c5eb1554b79",
+      "topic": "finance-history",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openReceiptSelector:search:input:1",
+      "signature": "ca493735f96fa82f",
+      "topic": "finance-receipts",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:draw:cb:input:1",
+      "signature": "e8e18e931365ea4e",
+      "topic": "finance-receipts",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openReceiptSelector:button:button:1",
+      "signature": "8d5bc8e311228f92",
+      "topic": "finance-receipts",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openReceiptSelector:button:button:2",
+      "signature": "856abf04dd28a05c",
+      "topic": "finance-receipts",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openReceiptSelector:button:button:3",
+      "signature": "b7ad373c30f9f969",
+      "topic": "finance-receipts",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:openReceiptSelector:button:button:4",
+      "signature": "cbb2de698e21732f",
+      "topic": "finance-receipts",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReports:rangeButtons:button:1",
+      "signature": "5266402fcf3886ea",
+      "topic": "finance-reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReports:rangeButtons:button:2",
+      "signature": "0470d65afce2df26",
+      "topic": "finance-reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReports:exportControls:button:1",
+      "signature": "f437d08ce6b7cdc2",
+      "topic": "finance-reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReports:exportControls:button:2",
+      "signature": "a4d2b8c9e7c3e001",
+      "topic": "finance-reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReports:actions:button:1",
+      "signature": "6b71d04e624b91f1",
+      "topic": "finance-reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:renderReports:actions:button:2",
+      "signature": "9361e6cb07ab8efd",
+      "topic": "finance-reports",
+      "excluded": null
+    },
+    {
+      "id": "workspace/finance.mjs:financeRecorder:button:button:1",
+      "signature": "3a6319101984841b",
+      "topic": "finance-record",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:campaigns:close:button:1",
+      "signature": "cdb01cd1d8534ab6",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:next:more:button:1",
+      "signature": "379e8e43b68e9852",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:next:button:button:1",
+      "signature": "ed40d250ca6902fc",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:syncBtn:button:1",
+      "signature": "7ed854b76fabf3ae",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:button:button:1",
+      "signature": "cf1d0bd7668f712f",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:search:input:1",
+      "signature": "53b66cf96644fc27",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:select:select:1",
+      "signature": "afcf3663a6a2f384",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:filters:button:1",
+      "signature": "3a4786afe9c4d621",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:details:summary:1",
+      "signature": "215b06557f277acb",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:previous:button:1",
+      "signature": "a6676f303be1437d",
+      "topic": "zeffy",
+      "excluded": null
+    },
+    {
+      "id": "workspace/zeffy.mjs:render:next:button:1",
+      "signature": "b00948a5f979b1d2",
+      "topic": "zeffy",
+      "excluded": null
+    }
+  ],
+  "files": {
+    "admin/public/admin-dashboard.js": "20945c486463cc831f33b9fc8c763e90f0e93249681a84119aa5720a3417882f",
+    "admin/public/admin-directory.js": "d9b7957afec9d652427b422e663e1f65cd9f6d5b1b453e3c331db81c6a05c73d",
+    "admin/public/admin-ministry-profiles.js": "92a7885ceb5694086d2766735b456255b8b7775bfcdefff9fd928f52261c289e",
+    "admin/public/admin-structure-overrides.js": "1b9ef67db2c7cd04bd98253d2864619831c619ad11ce0ff4b822e830709364e2",
+    "admin/public/admin.js": "792695e3987553ae918295b9beba03f553af72210712d5ec0f525a59c0e62346",
+    "admin/public/control-contracts.js": "6d1fd57b83e59f2cd3c49add8a785ddb7676f1944fab7b8fe5823606749a44e8",
+    "admin/public/index.html": "36d64b8a741d0c557c6718e40d7fdc4e3848e96599dea6b453ad38e258996d88",
+    "admin/public/workspace/finance.mjs": "6c73854250da99ea498e5d9f56cb6b376131e2fe1452d68a9bff0e8bb196acb5",
+    "admin/public/workspace/mailbox.mjs": "0510892f78de51a71f1c84cefab39ff5285952d22527842d4da069ef674617c1",
+    "admin/public/workspace/modules.mjs": "ca4daaf43c65edc6800abf74b6e62db0a3d678ccbba64b1e75d20e55282e84b9",
+    "admin/public/workspace/shared.mjs": "a591dfd03f62b6e6c6ab74cc9f60a378e34aca98bf584749653d64fd2e8af687",
+    "admin/public/workspace/shell.mjs": "c2aa9e96582de360c17b0044694ee402e82099d8ab1f7e38061d3850fdf84f45",
+    "admin/public/workspace/views.mjs": "aab8bd7bf658c5e214017230bc7e1d77856d8d060d1e1848d90317e5c414de26",
+    "admin/public/workspace/zeffy.mjs": "0a2dcb340b1ba71ad7909fb961558ac0f8e2b0497340b5eed861fbddf4a43ed5"
+  },
+  "excludedFiles": {
+    "admin/public/admin-ministry-profiles.js": "Profile Manager is explicitly disabled/inert and absent from workspace navigation.",
+    "admin/public/workspace/training.mjs": "Training UI/curriculum itself: its icon legend and lessons describe these controls; admin-field coverage does not recursively audit its own renderer.",
+    "admin/public/admin-dashboard.js": "Dormant Home dashboard; current workspace starts in Mailbox."
+  }
+}

@@ -8,6 +8,7 @@ const html = `<head>
 <link href="/admin/admin-style.css?v=old" rel="stylesheet">
 <link href="/admin/workspace/workspace.css?v=old" rel="stylesheet">
 </head><body>
+<script src="/admin/control-contracts.js" defer></script>
 <script id="mmmbc-admin-structure-js" src="/admin/admin-structure-overrides.js?v=old" defer></script>
 <script src="/admin/admin.js?v=old" defer></script>
 <script type="module" src="/admin/workspace/shell.mjs?v=old"></script>
@@ -16,6 +17,7 @@ const assets = {
   '/admin/index.html': html,
   '/admin/admin-style.css': 'body{}',
   '/admin/admin.js': 'boot()',
+  '/admin/control-contracts.js': 'tagControls()',
   '/admin/admin-structure-overrides.js': 'refine()',
   '/admin/workspace/workspace.css': '.ws-shell{}',
   '/admin/workspace/shell.mjs': 'import "./modules.mjs";',
@@ -25,7 +27,7 @@ const assets = {
   '/admin/workspace/views.mjs': 'export const calendar=()=>{};',
   '/admin/workspace/finance.mjs': 'export const financeRecorder=()=>{};'
 };
-for(const file of ['zeffy.mjs','training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs'])assets['/admin/workspace/'+file]='fixture '+file;
+for(const file of ['zeffy.mjs','training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs','training-control-reference.mjs','training-reference-lessons.mjs'])assets['/admin/workspace/'+file]='fixture '+file;
 const source = async url => {if(!(url in assets))throw Error('Missing '+url);return assets[url];};
 
 test('admin build fingerprints the mailbox workspace and all nested shell assets', async () => {
@@ -63,7 +65,7 @@ test('live build diagnostics identify the shipped mailbox workspace', async () =
 
 test('training-only assets change the fingerprint and missing/stale training dependencies fail verification',async()=>{
  const first=await createAdminDelivery(html,source);
- for(const file of ['training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs']){
+ for(const file of ['training.mjs','training.css','training-navigation.mjs','training-requests.mjs','training-text.mjs','training-targets.mjs','training-lessons.mjs','training-curriculum.mjs','training-control-reference.mjs','training-reference-lessons.mjs']){
   const url='/admin/workspace/'+file;
   const changed=await createAdminDelivery(html,async path=>path===url?'changed':source(path));
   assert.notEqual(first.manifest.fingerprint,changed.manifest.fingerprint,file);
@@ -71,4 +73,11 @@ test('training-only assets change the fingerprint and missing/stale training dep
   const output={...assets,'/admin/index.html':first.html,'/admin/build-info.json':JSON.stringify(first.manifest)};
   await assert.rejects(verifyAdminDelivery(source,async path=>path===url?'stale':output[path]),/Stale admin/);
  }
+});
+
+
+test('control contract helper is required before scripts that render audited controls',async()=>{
+ await assert.rejects(createAdminDelivery(html.replace('<script src="/admin/control-contracts.js" defer></script>',''),source),/control contracts/);
+ const late=html.replace('<script src="/admin/control-contracts.js" defer></script>','').replace('</body>','<script src="/admin/control-contracts.js" defer></script></body>');
+ await assert.rejects(createAdminDelivery(late,source),/control contracts/);
 });

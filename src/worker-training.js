@@ -79,8 +79,8 @@ export async function checkTrainingStep(env,actor,session,check) {
   return {ok,message:ok?'Exactly one bulletin has a stored file and a currently active display window. Public-page appearance requires trainer observation.':'Check the exact title, Show from/until window containing the current time, and successful file upload.'};
  }
  if(check==='group-create') {
-  const row=await env.DB.prepare(`SELECT g.id FROM directory_groups g JOIN directory_group_members m ON m.group_id=g.id WHERE g.name=? AND m.contact_id=? AND m.ended_at IS NULL`).bind(prefix+' Group',id+'-visitor').first();
-  return {ok:Boolean(row),message:row?'Your group includes your assigned Visitor.':'Save the uniquely named group and add your assigned Visitor using membership controls.'};
+  const row=await env.DB.prepare(`SELECT id FROM directory_groups WHERE name=? AND category='ministry' AND description='Practice group' AND status='active'`).bind(prefix+' Group').first();
+  return {ok:Boolean(row),message:row?'Your active group has the assigned name, category ministry and description Practice group.':'Save the uniquely named group with Category ministry, Description Practice group and Status active. This view does not offer a group-membership editor.'};
  }
  if(check==='list-create') {
   const row=await env.DB.prepare(`SELECT l.id FROM newsletter_lists l JOIN newsletter_list_members m ON m.list_id=l.id JOIN newsletter_subscribers s ON s.id=m.subscriber_id WHERE l.name=? AND s.email=? AND m.removed_at IS NULL`).bind(prefix+' List','visitor-'+session.id+'@example.com').first();

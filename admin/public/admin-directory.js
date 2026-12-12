@@ -122,7 +122,7 @@
 
     el.dataset.pageJumpBound = '1';
     el.classList.add('pageJumpInfo');
-    el.setAttribute('role', 'button');
+    window.MMAdminControl("admin-directory.js:bindPageInfoJump:interaction:interaction:1",el).setAttribute('role', 'button');
     el.tabIndex = 0;
 
     const trigger = () => {
@@ -960,7 +960,7 @@
       const newsletter = String(item.newsletterStatus || 'not_subscribed').replace(/_/g, ' ');
       return `
         <tr>
-          <td><input type="checkbox" class="checkbox directoryContactSelect" data-contact-id="${escapeHtml(item.id)}" /></td>
+          <td><input data-training-control="admin-directory.js:renderContacts:html-input:1" type="checkbox" class="checkbox directoryContactSelect" data-contact-id="${escapeHtml(item.id)}" /></td>
           <td>
             <div class="directoryPersonCell">
               <div class="directoryAvatar">${escapeHtml(initialsOf(item))}</div>
@@ -984,9 +984,9 @@
           <td>${escapeHtml(formatDateTime(item.updatedAt))}</td>
           <td>
             <div class="directoryActionGroup">
-              ${actionIconButtonHtml('view', 'View contact', `data-contact-view="${escapeHtml(item.id)}"`)}
-              ${actionIconButtonHtml('edit', 'Edit contact', `data-contact-edit="${escapeHtml(item.id)}"`)}
-              ${actionIconButtonHtml('delete', 'Archive contact', `data-contact-archive="${escapeHtml(item.id)}"`, { danger: true })}
+              ${window.MMAdminControl("admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:1",actionIconButtonHtml('view', 'View contact', `data-contact-view="${escapeHtml(item.id)}"`))}
+              ${window.MMAdminControl("admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:2",actionIconButtonHtml('edit', 'Edit contact', `data-contact-edit="${escapeHtml(item.id)}"`))}
+              ${window.MMAdminControl("admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:3",actionIconButtonHtml('delete', 'Archive contact', `data-contact-archive="${escapeHtml(item.id)}"`, { danger: true }))}
             </div>
           </td>
         </tr>
@@ -1013,9 +1013,9 @@
             <span>${statusChip(item.newsletterStatus || 'not_subscribed')} ${statusChip(item.status)}</span>
           </div>
           <div class="directoryActionGroup">
-            ${actionIconButtonHtml('view', 'View contact', `data-contact-view="${escapeHtml(item.id)}"`)}
-            ${actionIconButtonHtml('edit', 'Edit contact', `data-contact-edit="${escapeHtml(item.id)}"`)}
-            ${actionIconButtonHtml('delete', 'Archive contact', `data-contact-archive="${escapeHtml(item.id)}"`, { danger: true })}
+            ${window.MMAdminControl("admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:4",actionIconButtonHtml('view', 'View contact', `data-contact-view="${escapeHtml(item.id)}"`))}
+            ${window.MMAdminControl("admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:5",actionIconButtonHtml('edit', 'Edit contact', `data-contact-edit="${escapeHtml(item.id)}"`))}
+            ${window.MMAdminControl("admin-directory.js:renderContacts:actionIconButtonHtml:actionIconButtonHtml:6",actionIconButtonHtml('delete', 'Archive contact', `data-contact-archive="${escapeHtml(item.id)}"`, { danger: true }))}
           </div>
         </article>
       `;
@@ -1057,7 +1057,7 @@
       const lists = Array.isArray(item.listNames) && item.listNames.length ? item.listNames.join(', ') : 'None';
       return `
         <tr>
-          <td><input type="checkbox" class="checkbox" data-subscriber-id="${escapeHtml(item.id)}" /></td>
+          <td><input data-training-control="admin-directory.js:renderSubscribers:html-input:1" type="checkbox" class="checkbox" data-subscriber-id="${escapeHtml(item.id)}" /></td>
           <td>${escapeHtml(item.email)}${item.displayName ? `<div class="directoryMuted">${escapeHtml(item.displayName)}</div>` : ''}</td>
           <td>${statusChip(item.status)}</td>
           <td>${escapeHtml(maybeText(item.consentSource, 'Not set'))}</td>
@@ -1066,11 +1066,11 @@
           <td>${escapeHtml(formatDateTime(item.lastEmailedAt))}</td>
           <td>
             <div class="directoryActionGroup">
-              ${actionIconButtonHtml('view', 'View subscriber', `data-subscriber-view="${escapeHtml(item.id)}"`)}
-              <button class="btn btn--sm" type="button" data-subscriber-resend="${escapeHtml(item.id)}">Resend Confirmation</button>
-              <button class="btn btn--sm" type="button" data-subscriber-unsubscribe="${escapeHtml(item.id)}">Unsubscribe</button>
-              <button class="btn btn--sm" type="button" data-subscriber-add-list="${escapeHtml(item.id)}">Add to List</button>
-              <button class="btn btn--sm" type="button" data-subscriber-remove-list="${escapeHtml(item.id)}">Remove from List</button>
+              ${window.MMAdminControl("admin-directory.js:renderSubscribers:actionIconButtonHtml:actionIconButtonHtml:1",actionIconButtonHtml('view', 'View subscriber', `data-subscriber-view="${escapeHtml(item.id)}"`))}
+              <button data-training-control="admin-directory.js:renderSubscribers:html-button:1" class="btn btn--sm" type="button" data-subscriber-resend="${escapeHtml(item.id)}">Resend Confirmation</button>
+              <button data-training-control="admin-directory.js:renderSubscribers:html-button:2" class="btn btn--sm" type="button" data-subscriber-unsubscribe="${escapeHtml(item.id)}">Unsubscribe</button>
+              <button data-training-control="admin-directory.js:renderSubscribers:html-button:3" class="btn btn--sm" type="button" data-subscriber-add-list="${escapeHtml(item.id)}">Add to List</button>
+              <button data-training-control="admin-directory.js:renderSubscribers:html-button:4" class="btn btn--sm" type="button" data-subscriber-remove-list="${escapeHtml(item.id)}">Remove from List</button>
             </div>
           </td>
         </tr>
@@ -1087,11 +1087,11 @@
           <p class="directoryMuted">Source: ${escapeHtml(maybeText(item.consentSource, 'Not set'))}</p>
           <p class="directoryMuted">Lists: ${escapeHtml(lists)}</p>
           <div class="directoryActionGroup">
-            ${actionIconButtonHtml('view', 'View subscriber', `data-subscriber-view="${escapeHtml(item.id)}"`)}
-            <button class="btn btn--sm" type="button" data-subscriber-resend="${escapeHtml(item.id)}">Resend Confirmation</button>
-            <button class="btn btn--sm" type="button" data-subscriber-unsubscribe="${escapeHtml(item.id)}">Unsubscribe</button>
-            <button class="btn btn--sm" type="button" data-subscriber-add-list="${escapeHtml(item.id)}">Add to List</button>
-            <button class="btn btn--sm" type="button" data-subscriber-remove-list="${escapeHtml(item.id)}">Remove from List</button>
+            ${window.MMAdminControl("admin-directory.js:renderSubscribers:actionIconButtonHtml:actionIconButtonHtml:2",actionIconButtonHtml('view', 'View subscriber', `data-subscriber-view="${escapeHtml(item.id)}"`))}
+            <button data-training-control="admin-directory.js:renderSubscribers:html-button:5" class="btn btn--sm" type="button" data-subscriber-resend="${escapeHtml(item.id)}">Resend Confirmation</button>
+            <button data-training-control="admin-directory.js:renderSubscribers:html-button:6" class="btn btn--sm" type="button" data-subscriber-unsubscribe="${escapeHtml(item.id)}">Unsubscribe</button>
+            <button data-training-control="admin-directory.js:renderSubscribers:html-button:7" class="btn btn--sm" type="button" data-subscriber-add-list="${escapeHtml(item.id)}">Add to List</button>
+            <button data-training-control="admin-directory.js:renderSubscribers:html-button:8" class="btn btn--sm" type="button" data-subscriber-remove-list="${escapeHtml(item.id)}">Remove from List</button>
           </div>
         </article>
       `;
@@ -1132,7 +1132,7 @@
           </div>
           <div class="row__actions">
             ${statusChip(group.status || 'active')}
-            ${actionIconButtonHtml('edit', 'Edit group', `data-group-edit="${escapeHtml(group.id)}"`)}
+            ${window.MMAdminControl("admin-directory.js:renderGroupsAndLists:actionIconButtonHtml:actionIconButtonHtml:1",actionIconButtonHtml('edit', 'Edit group', `data-group-edit="${escapeHtml(group.id)}"`))}
           </div>
         </div>
       `;
@@ -1147,7 +1147,7 @@
           </div>
           <div class="row__actions">
             ${statusChip(list.status || 'active')}
-            ${actionIconButtonHtml('edit', 'Edit list', `data-list-edit="${escapeHtml(list.id)}"`)}
+            ${window.MMAdminControl("admin-directory.js:renderGroupsAndLists:actionIconButtonHtml:actionIconButtonHtml:2",actionIconButtonHtml('edit', 'Edit list', `data-list-edit="${escapeHtml(list.id)}"`))}
           </div>
         </div>
       `;
